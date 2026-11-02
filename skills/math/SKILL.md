@@ -16,8 +16,10 @@ workflow entries are not auto-invoked as skills):
 | Perform symbolic or numerical calculations, experiments, or modeling | [math-compute](../math-compute/SKILL.md) |
 | Produce or repair a proof-assistant artifact or check a certificate | [math-formalize](../math-formalize/SKILL.md) |
 | Connect mathematical reasoning to software design, verification, debugging, or optimization | [math-code](../math-code/SKILL.md) |
+| Explain a result, proof, or concept in plain language for a non-expert | [math-explain](../math-explain/SKILL.md) |
 
 For work spanning several branches, start with math-solve. Follow the selected
 entry's links as the live obligation requires, carrying the user's target,
-assumptions, and evidence forward. Read only the relevant entry and supporting
+assumptions, and evidence forward. When the user is not an expert or asks what a result means, finish with
+math-explain. Read only the relevant entry and supporting
 guides. Paths are relative to the file containing the link.

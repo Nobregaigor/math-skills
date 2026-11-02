@@ -3,8 +3,8 @@
 [Lean: proofs, mathematics, and verified algorithms](docs/lean/README.md)
 
 A portable mathematical reasoning library with **one automatic entrypoint, `math`,
-and six directly invocable workflows**,
-22 method guides, and 61 focused/shared references. Start broad, narrow to the live
+and seven directly invocable workflows**,
+22 method guides, and 62 focused/shared references. Start broad, narrow to the live
 obligation, and follow cross-links when another method is needed.
 
 | Entry | Use it for |
@@ -16,6 +16,7 @@ obligation, and follow cross-links when another method is needed.
 | [math-compute](skills/math-compute/SKILL.md) | Symbolic and numerical work, experiments, inference, and models |
 | [math-formalize](skills/math-formalize/SKILL.md) | Exact statement translation and proof-assistant checking |
 | [math-code](skills/math-code/SKILL.md) | Software design exploration, verification, debugging, and resource optimization |
+| [math-explain](skills/math-explain/SKILL.md) | Plain-language explanation of a result for a non-expert, without changing the claim or its certainty |
 
 ## Three levels, with cross-links
 
@@ -84,7 +85,7 @@ python3 scripts/install_skills.py --dest /path/to/harness/skills
 ```
 
 The installer needs Python 3.10 or later and its standard library. It copies
-all seven sibling directories and their resources, preserves existing identical
+all eight sibling directories and their resources, preserves existing identical
 copies, and refuses conflicting paths before writing. It does not overwrite
 skills, download packages, or change harness configuration. Ordinary copy errors
 roll back newly created directories; interruption and concurrent writers are
@@ -104,20 +105,20 @@ The new math router and invocation policies have structural checks; live discove
 with these policies, and Claude and Hermes discovery, remain untested.
 
 Install the whole bundle: sibling links are intentional. The entry format uses
-`name` and `description`, plus `disable-model-invocation: true` on the six
+`name` and `description`, plus `disable-model-invocation: true` on the seven
 workflow entries for Claude Code; Codex invocation policy lives in separate
 `agents/openai.yaml` files, with no hooks.
 
 In Codex, each entry's `agents/openai.yaml` sets its invocation policy: `math`
-allows implicit invocation; the six workflow entries set
+allows implicit invocation; the seven workflow entries set
 `allow_implicit_invocation: false`. Their metadata stays out of default model
 context, while users can invoke them explicitly and the router can read their
 files through relative links. Installing only the `math/` directory is insufficient.
 
 Claude Code reads the same policy from frontmatter: `disable-model-invocation:
-true` keeps the six workflow descriptions out of model context while `/math-prove`
+true` keeps the seven workflow descriptions out of model context while `/math-prove`
 and the other names stay user-invocable, and the `math` router opens them by
-file read. Hermes may still expose all seven entries; its context filtering has
+file read. Hermes may still expose all eight entries; its context filtering has
 not been verified.
 
 An agent with file access can also read an entry directly if its harness has

@@ -1,13 +1,13 @@
 # A hierarchy for loading, a graph for navigation
 
 The library separates **what an agent discovers** from **what it can reach**.
-Only `math` appears in Codex's default discovery context. It routes to six
+Only `math` appears in Codex's default discovery context. It routes to seven
 workflow entries whose `agents/openai.yaml` policies disable implicit invocation.
-All seven remain manually invocable; file links let the agent read workflow
+All eight remain manually invocable; file links let the agent read workflow
 instructions on demand. Other hosts may expose all entries because this policy
 is Codex-specific.
 
-The expanded implementation has 22 method guides and 61 references, including
+The expanded implementation has 22 method guides and 62 references, including
 41 new focused domain leaves. Reference count is governed by meaningful method
 coverage; only entry files participate in discovery. The
 [coverage matrix](domain-coverage.md) records implemented scope and evaluation
@@ -22,7 +22,7 @@ each choice reduces the question: kind of work, method, then concrete obligation
 
 | Level | Representation | Question answered | Loading rule |
 | --- | --- | --- | --- |
-| 1: Entry | `math/SKILL.md` and six workflow `SKILL.md` files | What kind of work is needed? | Codex discovers math automatically; users may select any entry |
+| 1: Entry | `math/SKILL.md` and seven workflow `SKILL.md` files | What kind of work is needed? | Codex discovers math automatically; users may select any entry |
 | 2: Method | `methods/*.md` | What workflow addresses the current obstacle? | Read the selected method |
 | 3: Reference | `references/*.md` | What domain, tool, or trust conditions matter here? | Read only when the live obligation calls for it |
 
@@ -156,6 +156,14 @@ statuses. Certificate checking is a verification branch. Seven focused reference
 cover correspondence, design tradeoffs, program semantics, state/concurrency,
 numerical behavior, resource models, and measurement. Existing certificate and
 mathematical guides remain their owners; the new entry links to them.
+
+## Plain-language explanation
+
+`math-explain` is a terminal step, not a proof method. Other entries hand it a
+finished result; it returns the same claim in simpler words. It reads the shared
+contract so that assumptions, quantifier order, and evidence status survive the
+rewrite, and its single reference lists safe and unsafe simplifications. It adds
+no mathematical content of its own.
 
 The implementation remains language-independent by discovering relevant source,
 build, and runtime semantics. No universal language translator or installed

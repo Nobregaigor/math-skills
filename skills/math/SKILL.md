@@ -5,7 +5,8 @@ description: "Solve mathematical problems, construct proofs, design algorithms, 
 
 # Choose a mathematical workflow
 
-Read the entry that addresses the current task:
+Open the entry that addresses the current task by reading its linked file (the
+workflow entries are not auto-invoked as skills):
 
 | Need | Entry |
 | --- | --- |

@@ -48,6 +48,9 @@ class LibraryTests(unittest.TestCase):
                 policy = (ROOT / name / "agents/openai.yaml").read_text(encoding="utf-8")
                 expected = "true" if name == "math" else "false"
                 self.assertEqual(policy, f"policy:\n  allow_implicit_invocation: {expected}\n")
+                frontmatter = (ROOT / name / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
+                # Claude Code ignores agents/openai.yaml; its equivalent lives in frontmatter.
+                self.assertEqual("\ndisable-model-invocation: true\n" in frontmatter, name != "math")
 
     def test_every_guide_and_asset_is_reachable_from_math(self):
         reached = reachable(self.graph, (ROOT / "math/SKILL.md").resolve())

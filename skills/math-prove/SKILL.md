@@ -1,6 +1,7 @@
 ---
 name: math-prove
 description: "Construct and assess deductive mathematical proofs, existence arguments, and sharp bounds. Use when the main result is a theorem or rigorous argument, rather than primarily an executable algorithm or numerical answer."
+disable-model-invocation: true
 ---
 
 # Prove a precise claim

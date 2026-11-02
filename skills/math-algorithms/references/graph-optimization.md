@@ -16,8 +16,10 @@ self-loops, weights, and whether the output is a walk, simple path, or flow.
 A negative cycle reachable from the source makes some distances unbounded.
 The source-to-target value is unbounded below only if such a cycle can also
 reach the target. A cycle in another branch does not establish that claim.
-For rational capacities, use a variant with a justified termination bound;
-arbitrary augmenting-path choices do not yield a useful universal bound.
+With integer or rational capacities, arbitrary augmenting paths terminate, but
+only within a bound depending on the capacity values; with irrational
+capacities they may fail to terminate. Use Edmonds–Karp or capacity scaling
+for a polynomial bound.
 
 ## Reachability invariant and negative certificate
 
@@ -93,9 +95,9 @@ Bellman–Ford takes `O(nm)` relaxations. These are operation counts, not bit-co
 bounds for arbitrary large exact weights. Label additions and comparisons can
 cost more as numerator or denominator bit lengths grow.
 
-The flow certificate takes `O(n+m)` arithmetic checks. Edmonds–Karp gives a
-specific `O(n m^2)` augmentation algorithm bound; attach that bound to that
-variant, rather than to every residual-path method. Input parsing, exact
+The flow certificate takes `O(n+m)` arithmetic checks. Edmonds–Karp uses
+`O(nm)` shortest augmentations of `O(m)` each, `O(n m^2)` total; attach that
+bound to that variant, rather than to every residual-path method. Input parsing, exact
 arithmetic, and representation refinement remain separate implementation work.
 
 Return a route and lower potential, a flow and cut, or a closed-set obstruction

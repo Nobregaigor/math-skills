@@ -103,8 +103,8 @@ equation is insufficient to prove completeness of its solutions.
 
 For a concrete instability of inversion, on `l^2` define `K e_n=2^(-n)e_n`.
 It is injective and bounded. Yet `||K e_n||=2^(-n)` while `||e_n||=1`.
-No finite bound `||u||<=C||Ku||` holds. Thus vanishing residual does not alone
-control solution error for this first-kind equation.
+No finite bound `||u||<=C||Ku||` holds. Thus a residual tending to zero does not
+alone force the solution error to zero for this first-kind equation.
 
 ## Verification route
 

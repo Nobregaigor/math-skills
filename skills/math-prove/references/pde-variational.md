@@ -106,7 +106,7 @@ regularity and mesh-shape assumptions. Nonconforming spaces or quadrature
 errors add consistency terms; mixed spaces need an inf-sup argument.
 
 For the periodic explicit one-dimensional heat update, weights
-`r,1-2r,r` are nonnegative and sum to one exactly for `0<=r<=1/2`, where
+`r,1-2r,r` always sum to one and are nonnegative exactly for `0<=r<=1/2`, where
 `r=kappa*Delta_t/h^2`. This gives a maximum-norm stability estimate by convexity.
 It does not prove convergence without consistency and an appropriate stability
 to error argument for the actual boundary stencil.

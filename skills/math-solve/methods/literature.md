@@ -32,7 +32,7 @@ extra condition is a conditional route, not a completed proof of the target.
 
 When sources disagree, compare versions and definitions before choosing one.
 An unavailable lemma in a local library may be a version or import mismatch;
-use [formalization discovery](../../math-formalize/SKILL.md) for that case.
+use [formalization discovery](../../math-formalize/references/discovery-and-repair.md) for that case.
 If applicability depends on a source language, runtime, or translator's supported
 features, use [program semantics](../../math-code/references/program-semantics.md)
 and [correspondence](../../math-code/references/correspondence.md). Return the

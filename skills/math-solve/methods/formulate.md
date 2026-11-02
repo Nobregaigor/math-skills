@@ -17,7 +17,7 @@ everywhere versus everywhere; equality versus equality up to isomorphism.
 
 For a construction, specify the allowed input and legal output. Require the
 relationship that rules out trivial wrong answers: feasibility with optimality,
-permutation with sortedness, or coverage with enumeration cardinality.
+permutation with sortedness, or coverage with distinctness for an enumeration.
 
 For a model, identify the measured quantities, latent state, observation
 map, and regime of intended use. Continue with

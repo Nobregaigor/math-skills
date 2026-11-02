@@ -28,7 +28,8 @@ method is needed. State normalization assumptions and how to undo them.
   or a weak formulation, then integrate the resulting inequality. Monotone
   energy alone need not give the requested rate or convergence of states.
 - **Fixed point:** specify a self-map and the space. Contraction arguments
-  require a complete metric setting and a contraction factor below one.
+  require a nonempty complete metric space and a uniform factor `q < 1` with
+  `d(Tx, Ty) <= q d(x, y)`; `d(Tx, Ty) < d(x, y)` alone does not suffice.
   Compactness-based fixed-point theorems give different hypotheses and usually
   different uniqueness and computational guarantees.
 - **Compactness:** prove boundedness in the correct space, extract the needed

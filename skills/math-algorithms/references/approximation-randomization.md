@@ -14,7 +14,8 @@ For maximization a convenient convention is `value(output)>=alpha*OPT` for
 `0<=alpha<=1`. Specify another convention explicitly.
 
 An LP relaxation supplies a comparison bound only after every integral
-feasible answer is represented by a fractional feasible answer. The rounded
+feasible answer is represented by a fractional feasible answer with no worse
+objective value. The rounded
 output must then be feasible and its value related to that relaxation.
 An unconstrained fractional value alone is not a discrete solution.
 

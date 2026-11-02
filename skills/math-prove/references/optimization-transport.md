@@ -112,8 +112,8 @@ f(x+s) <= f(x)+<gradient f(x),s>+(L/2)||s||^2.
 ```
 
 For `s=-eta*gradient f(x)` with `0<eta<=1/L`, this yields a decrease of at
-least `(eta/2)||gradient f(x)||^2`. Existence of a useful iterate or a rate
-needs additional assumptions such as a lower objective bound, convexity, or
+least `(eta/2)||gradient f(x)||^2`. A gradient-norm guarantee, iterate convergence,
+or a rate needs additional assumptions such as a lower objective bound, convexity, or
 strong convexity. A numerically guessed `L` is not the verified constant.
 
 Small displacement can reflect an arbitrarily tiny step while the gradient

@@ -45,7 +45,7 @@ full empirical spectral distribution or a largest-eigenvalue bound.
 If only second moments are assumed, keep the expectation identity and do not
 reuse this variance calculation without its fourth moment.
 
-Bulk convergence can miss outliers. The diagonal matrices
+Bulk convergence can miss outliers. The `n by n` diagonal matrices
 `diag(n,0,...,0)` have empirical laws converging weakly to `delta_0`, since
 the exceptional atom has mass `1/n`, while their operator norms equal `n`.
 This directly separates an empirical-measure limit from edge control.

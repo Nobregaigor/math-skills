@@ -74,7 +74,8 @@ lake env lean path/to/Target.lean
 lake build Project.Target
 ```
 
-For a standalone bundled-library file, invoke the selected Lean compiler
+`lake env lean` does not rebuild imported modules; build changed imports (or
+the target) first. For a standalone bundled-library file, invoke the selected Lean compiler
 directly. Use project instructions when they provide guarded commands. Read
 exit status and diagnostics; later editor output does not repair earlier errors.
 Resolve errors, proof holes, and invalid declarations. Explain material warnings

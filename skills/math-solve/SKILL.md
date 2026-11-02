@@ -34,7 +34,8 @@ Choose the branch that addresses the current obstacle:
 
 There are three loading levels:
 
-1. **Entry:** one of six `SKILL.md` files selects a kind of work.
+1. **Entry:** one of seven `SKILL.md` files (the `math` router or one of six
+   workflow entries) selects a kind of work.
 2. **Method:** a plain guide in `methods/` describes that workflow.
 3. **Reference:** a plain guide in `references/` supplies a specific domain,
    tool, or verification obligation. Assets are runnable or reusable data.

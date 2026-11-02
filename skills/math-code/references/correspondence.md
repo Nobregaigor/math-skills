@@ -19,8 +19,11 @@ For a deterministic pure function, a useful shape is
 `Rin(x, a) and pre(a) -> Rout(run(x), model(a))`.
 Specify how failures and nontermination are represented; a theorem conditional
 on successful return is not a termination theorem. Stateful or nondeterministic
-code may need simulation or trace refinement. Refinement permits any specified
-behavior; equivalence requires the chosen relation in both directions. State
+code may need simulation or trace refinement. Refinement requires every
+implementation behavior to be allowed by the specification; equivalence requires
+the chosen relation in both directions. Trace inclusion alone is satisfied by
+code that does nothing or never responds, so progress and termination need
+separate obligations. State
 which observations matter before comparing implementations.
 
 ## Select an approach

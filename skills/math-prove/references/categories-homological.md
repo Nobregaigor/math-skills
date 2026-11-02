@@ -7,7 +7,7 @@ objects; equal dimensions or isomorphic graded modules can conceal different map
 ## Universal constructions
 
 A candidate product needs projections and a unique mediating map for every test
-object with a compatible pair of arrows. An equalizer needs the corresponding
+object with a pair of arrows to the factors (no compatibility condition). An equalizer needs the corresponding
 equation and factorization property. State the ambient category and permitted
 maps; a set-theoretic construction may fail a continuity or linearity condition.
 

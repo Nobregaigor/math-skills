@@ -45,8 +45,14 @@ is generally not well-defined on an almost-everywhere class. Trace or evaluation
 requires the additional structure or regularity of its theorem.
 
 For a mean-zero Neumann problem, choose the gauge or quotient by constants.
-Establish boundedness and coercivity of the bilinear form on that carrier,
-then solve the weak equation through the available Hilbert-space theorem.
+Establish boundedness and coercivity of the bilinear form on that carrier;
+coercivity uses a Poincaré–Wirtinger inequality, which needs hypotheses such as
+a bounded connected Lipschitz domain (on a disconnected domain, a function that
+is a different constant on each component can have mean zero and zero gradient).
+Then solve the weak equation through the available Hilbert-space theorem.
+The data must satisfy the compatibility condition (for `-Δu=f`, `∂u/∂n=g`:
+`∫_Ω f + ∫_∂Ω g = 0`); without it the right-hand side is not defined on the
+quotient and the equation holds only against mean-zero test functions.
 Transport the solution back and prove the gauge and weak equation. Solving a
 problem on a closed constraint subspace does not automatically produce a
 representative with an unrelated trace condition.

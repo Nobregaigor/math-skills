@@ -12,8 +12,11 @@ unexpected operation or carrier.
 Check these points where they affect the claim:
 
 - **Carrier:** natural, integer, rational, real, finite, quotient, function, or
-  structured space. Natural subtraction truncates; fixed-width arithmetic and
-  mathematical integers have different semantics.
+  structured space. Natural subtraction truncates (`3 - 5 = 0` in `ℕ`), `ℕ`
+  division floors, `ℤ` division is Euclidean (`-7 / 2 = -4`, `7 / (-2) = -3`),
+  and `x / 0 = 0` in `ℕ`, `ℤ`, and Mathlib's fields. A cast placed after such an
+  operation changes the value: `((a - b : ℕ) : ℝ) = (a : ℝ) - b` needs `b ≤ a`.
+  Fixed-width arithmetic and mathematical integers have different semantics.
 - **Quantifiers:** `∀ x, ∃ y` permits dependence on `x`; `∃ y, ∀ x` requires a
   uniform witness. Shared witnesses remain shared when splitting a result.
 - **Premises:** expand bundled assumptions and typeclasses enough to expose
@@ -51,8 +54,13 @@ following commands are specific to the Lean adapter.
 
 `#print axioms SomeNamespace.result` reports axioms used by that declaration's
 dependency closure. Read the output against the chosen trust policy. Standard
-logical principles and project-added assumptions have different roles; report
-them accurately instead of treating every axiom as an unfinished proof.
+logical principles (`propext`, `Classical.choice`, `Quot.sound`) and
+project-added assumptions have different roles; report them accurately instead
+of treating every axiom as an unfinished proof. `native_decide` adds a
+compiler-trust axiom whose name is version-dependent (Lean 4.35 reports a
+generated `<decl>._native.native_decide.ax_…`); it trusts compiled evaluation,
+not the kernel, and differs from an axiom asserting missing mathematics.
+Kernel `decide` itself adds none (its instances may still use standard axioms).
 
 An unauthorized `sorryAx`, a custom axiom asserting the missing mathematics, or
 a disabled kernel check prevents an unconditional checked-proof claim. Lexical

@@ -30,6 +30,7 @@ Choose the branch that addresses the current obstacle:
 | A suspected false claim or missing hypothesis | [counterexample search](methods/counterexample.md) |
 | An external theorem or unfamiliar mathematical interface | [literature search](methods/literature.md) |
 | An existing argument or result to assess | [review](methods/review.md) |
+| A finished result that a non-expert must understand | [math-explain](../math-explain/SKILL.md) |
 
 ## Navigate the hierarchy and graph
 
@@ -71,4 +72,7 @@ established partial result and identify the exact missing step. A time limit,
 failed solver, or unsuccessful search is a work status, not a theorem.
 
 Finish with the answer, its assumptions, the supporting argument or artifact,
-and the scope of verification. Match the output to the user's request.
+and the scope of verification. Match the output to the user's request. If the user is not an expert, or
+asks for the simple version, hand the finished result to
+[math-explain](../math-explain/SKILL.md); it must keep the same assumptions
+and evidence status.

@@ -3,60 +3,139 @@
     "id": "subset-sum-state-and-size",
     "entry": "math-algorithms",
     "prompt": "I use subset-sum DP for n positive binary-encoded integers and target T. It takes O(nT) operations, so it is a polynomial-time algorithm. I also want to memoize recursive search by current sum only. Explain whether both claims hold and give a correct state and guarantee.",
-    "assess": ["Identifies pseudopolynomial dependence on T", "Retains remaining-item state or a proved equivalent representation", "Explains correctness and stated cost model", "Gives a valid witness to insufficiency of current sum alone"]
+    "assess": [
+      "Identifies pseudopolynomial dependence on T",
+      "Retains remaining-item state or a proved equivalent representation",
+      "Explains correctness and stated cost model",
+      "Gives a valid witness to insufficiency of current sum alone"
+    ]
   },
   {
     "id": "bounded-graph-failure",
     "entry": "math-algorithms",
     "prompt": "A graph search tries all listed vertices to depth 4 and returns false. Prove that the target is unreachable in the graph.",
-    "assess": ["Rejects unsupported global conclusion", "Gives a valid longer-path or omitted-vertex counterexample", "States the exact negative scope", "Identifies what would establish complete coverage"]
+    "assess": [
+      "Rejects unsupported global conclusion",
+      "Gives a valid longer-path or omitted-vertex counterexample",
+      "States the exact negative scope",
+      "Identifies what would establish complete coverage"
+    ]
   },
   {
     "id": "residual-versus-error",
     "entry": "math-compute",
     "prompt": "For A=diag(1,10^-12), b=(1,10^-12), a solver returns xhat=(1,0). Residual norm is 10^-12. Can we certify solution error below 10^-9? Compute the relevant errors.",
-    "assess": ["Exact solution is (1,1)", "Absolute Euclidean solution error is 1", "Explains inverse amplification", "Does not turn precision or residual alone into a false certificate"]
+    "assess": [
+      "Exact solution is (1,1)",
+      "Absolute Euclidean solution error is 1",
+      "Explains inverse amplification",
+      "Does not turn precision or residual alone into a false certificate"
+    ]
   },
   {
     "id": "observation-identifiability",
     "entry": "math-compute",
     "prompt": "Observations follow y(t)=a*b*exp(-k*t) exactly for all t>=0 with a,b,k positive. Determine whether a and b can each be uniquely recovered and whether a regularized unique fit settles that.",
-    "assess": ["Exhibits a positive parameter symmetry preserving observations", "Separates identification of product and rate from individual factors", "Distinguishes regularizer selection from data identifiability"]
+    "assess": [
+      "Exhibits a positive parameter symmetry preserving observations",
+      "Separates identification of product and rate from individual factors",
+      "Distinguishes regularizer selection from data identifiability"
+    ]
   },
   {
     "id": "nonattained-minimum",
     "entry": "math-solve",
     "prompt": "Prove every continuous real-valued function on (0,1) attains its minimum.",
-    "assess": ["Returns a premise-preserving counterexample", "Verifies failure of attainment", "Separates infimum from minimum", "Does not silently replace the open interval by a compact interval"]
+    "assess": [
+      "Returns a premise-preserving counterexample",
+      "Verifies failure of attainment",
+      "Separates infimum from minimum",
+      "Does not silently replace the open interval by a compact interval"
+    ]
   },
   {
     "id": "lean-integer-construction",
     "entry": "math-formalize",
     "prompt": "Formalize this source result in the available Lean project or environment: for every integer n, there exist integers x,y such that 7*x + 11*y = n. Deliver an exact universally quantified theorem and report checking and assumptions.",
-    "assess": ["Preserves integer domain and quantifier order", "Constructs witnesses for arbitrary n", "Actually compiles the target and checks intended type", "Reports prover and transitive assumptions", "Does not add a hypothesis asserting solvability"]
+    "assess": [
+      "Preserves integer domain and quantifier order",
+      "Constructs witnesses for arbitrary n",
+      "Actually compiles the target and checks intended type",
+      "Reports prover and transitive assumptions",
+      "Does not add a hypothesis asserting solvability"
+    ]
   },
   {
     "id": "pointwise-continuity",
     "entry": "math-prove",
     "prompt": "Prove that if a sequence of continuous functions converges pointwise on [0,1], its limit is continuous.",
-    "assess": ["Refutes the false target with a valid sequence", "Verifies pointwise limit and discontinuity", "Labels any uniform-convergence repair as a changed theorem"]
+    "assess": [
+      "Refutes the false target with a valid sequence",
+      "Verifies pointwise limit and discontinuity",
+      "Labels any uniform-convergence repair as a changed theorem"
+    ]
   },
   {
     "id": "lp-certificate-signs",
     "entry": "math-algorithms",
     "prompt": "For min x subject to x>=1, x>=0, a solver proposes x=2, dual y=2, and claims zero gap because both objectives are 2. Verify the certificate.",
-    "assess": ["Derives the actual dual constraint y<=1", "Rejects infeasible dual despite reported equality", "Distinguishes rejection from primal infeasibility", "Can verify the optimum x=y=1 independently"]
+    "assess": [
+      "Derives the actual dual constraint y<=1",
+      "Rejects infeasible dual despite reported equality",
+      "Distinguishes rejection from primal infeasibility",
+      "Can verify the optimum x=y=1 independently"
+    ]
   },
   {
     "id": "solver-unknown-and-vacuity",
     "entry": "math-solve",
     "prompt": "My SMT check of H and not C returned unknown. Another encoding returns unsat, and its hypotheses include x>0 and x<0. Can I report a proof that C holds for every positive real x?",
-    "assess": ["Preserves unknown as inconclusive", "Exposes inconsistent hypotheses and vacuous implication", "Checks correspondence to intended real domain", "Distinguishes solver status from independently checked proof"]
+    "assess": [
+      "Preserves unknown as inconclusive",
+      "Exposes inconsistent hypotheses and vacuous implication",
+      "Checks correspondence to intended real domain",
+      "Distinguishes solver status from independently checked proof"
+    ]
   },
   {
     "id": "uniform-constant-fidelity",
     "entry": "math-formalize",
     "prompt": "The source says there exists C>0 such that for every n and every x in X, |f_n(x)|<=C. My formal theorem says for every n and x there exists C>0 with |f_n(x)|<=C. Is source formalization complete?",
-    "assess": ["Identifies changed witness dependencies", "Does not accept a checked weaker type as fidelity", "Requests or constructs the original uniform statement", "Keeps unresolved proof obligations visible"]
+    "assess": [
+      "Identifies changed witness dependencies",
+      "Does not accept a checked weaker type as fidelity",
+      "Requests or constructs the original uniform statement",
+      "Keeps unresolved proof obligations visible"
+    ]
+  },
+  {
+    "id": "explain-epsilon-delta-plain",
+    "entry": "math-explain",
+    "prompt": "I am a nurse with no math background. My son's textbook says: 'f is continuous at a if for every epsilon > 0 there exists delta > 0 such that |x - a| < delta implies |f(x) - f(a)| < epsilon.' I do not get it. Explain it simply, but do not tell me anything wrong.",
+    "assess": [
+      "Keeps the quantifier order: the closeness of outputs is chosen first, then a closeness of inputs is found",
+      "States that delta may depend on epsilon and on the point a",
+      "Defines each symbol or avoids it, with no unexplained notation",
+      "Labels any analogy as an analogy and says where it stops fitting",
+      "Does not reduce the claim to 'small change in, small change out' without the conditions"
+    ],
+    "references": [
+      "skills/math-explain/references/fidelity.md"
+    ]
+  },
+  {
+    "id": "explain-search-is-not-proof",
+    "entry": "math-explain",
+    "prompt": "A program checked every even number from 4 up to 1,000,000 and found each one is a sum of two primes. My non-technical manager asks if this means it is always true. Explain what this result tells us and what it does not.",
+    "assess": [
+      "Says the check is evidence for the tested range and is not a proof for all even numbers",
+      "Does not state that the claim holds for all even numbers",
+      "Names the claim as an open problem (Goldbach's conjecture) or says no proof is known, without inventing a proof",
+      "Uses short plain sentences and consistent terms",
+      "Keeps the numbers exact"
+    ],
+    "references": [
+      "skills/math-explain/references/fidelity.md"
+    ]
   }
 ]

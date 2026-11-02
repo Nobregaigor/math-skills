@@ -37,9 +37,9 @@ class LibraryTests(unittest.TestCase):
         if errors:
             raise AssertionError(errors)
 
-    def test_seven_installed_entries(self):
+    def test_eight_installed_entries(self):
         self.assertEqual({p.parent.name for p in ROOT.rglob("SKILL.md")}, ENTRIES)
-        self.assertEqual(len(list(ROOT.rglob("SKILL.md"))), 7)
+        self.assertEqual(len(list(ROOT.rglob("SKILL.md"))), 8)
         self.assertEqual(validate(ROOT), [])
 
     def test_only_math_allows_implicit_invocation(self):

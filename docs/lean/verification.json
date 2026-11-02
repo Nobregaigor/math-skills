@@ -1,0 +1,104 @@
+{
+  "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lean_path": "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+  "lean_sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+  "contract": "ordered Lean fences per chapter, import Std, namespace ChapterNN",
+  "chapters": [
+    {
+      "chapter": "01-start-here.md",
+      "lines": 513,
+      "lean_blocks": 12,
+      "markdown_sha256": "63ba03d5b8c27d34f1dc2d73ad42d2fe143be4a870ca2a186dccf32044de9c00",
+      "lean_source_sha256": "5278e8fc0bb6d865f49ff3fadb8e39a9daa92f8832561d97e50b5f60de93e6d4",
+      "status": "passed"
+    },
+    {
+      "chapter": "02-types-elaboration-and-kernel.md",
+      "lines": 539,
+      "lean_blocks": 21,
+      "markdown_sha256": "619a9598d34850b811237a86bd8d0c3a9cf2013025763995a2653265564e8786",
+      "lean_source_sha256": "0ad46a5a7d0459d3384fc57ebcd5889b12220bc3a913ea3d911253ab0af7cd47",
+      "status": "passed"
+    },
+    {
+      "chapter": "03-logic-and-proofs.md",
+      "lines": 584,
+      "lean_blocks": 18,
+      "markdown_sha256": "3f6d4ef87b438753f6b0cfb1fca6351876aa74ae0e7852b1189340cf04b12231",
+      "lean_source_sha256": "ebf169b79753eba4527d7e6d890ec78fc102d23ee5457857eef56e07a5366acd",
+      "status": "passed"
+    },
+    {
+      "chapter": "04-induction-and-data.md",
+      "lines": 560,
+      "lean_blocks": 18,
+      "markdown_sha256": "6c90ef6611ad554d22380c6e48037ca71b53f70d6de0e437cdba94e6de1f273a",
+      "lean_source_sha256": "416c62a7090bd549cc5e8141327022b2f4bc96b4423dda314c5c8018f15cad47",
+      "status": "passed"
+    },
+    {
+      "chapter": "05-sets-relations-and-finite-search.md",
+      "lines": 575,
+      "lean_blocks": 19,
+      "markdown_sha256": "e9032167f77d7bf98c5289d1e72bee676551d2e45c87e7c67651c681cec2c19e",
+      "lean_source_sha256": "088cdaefd5c3618f9736bcff11edf79e15b406a3665278ef5cedf0b334df517a",
+      "status": "passed"
+    },
+    {
+      "chapter": "06-recursion-and-termination.md",
+      "lines": 568,
+      "lean_blocks": 10,
+      "markdown_sha256": "33d757c8fb1be5c270bbe96251fbc7f39e446d0d1f689861ed851d11bf0dc529",
+      "lean_source_sha256": "d87cb89f4a33ebc9415915010f2db7e7420682be45787baa0e7292be30618f24",
+      "status": "passed"
+    },
+    {
+      "chapter": "07-verified-list-algorithms.md",
+      "lines": 523,
+      "lean_blocks": 12,
+      "markdown_sha256": "8d96cdf4c2a05d7620277e6d228fea40eb1b0d37bc2a4a9da7a54e0a605bfc8e",
+      "lean_source_sha256": "72a6c7d000dbeee6c76d95a9ee86a6152290810153813df38f3e8e8c903bbf43",
+      "status": "passed"
+    },
+    {
+      "chapter": "08-number-theory-and-certificates.md",
+      "lines": 534,
+      "lean_blocks": 11,
+      "markdown_sha256": "c74607558e9279bfd7e1615b51bddbf3032414b513e7b7b95c97a6006d6bd626",
+      "lean_source_sha256": "478550fffb8b8fcc9817dd760742662635fea2359559ba4fa147d343e8672551",
+      "status": "passed"
+    },
+    {
+      "chapter": "09-algebra-and-linear-algebra.md",
+      "lines": 545,
+      "lean_blocks": 13,
+      "markdown_sha256": "a416e849351f1dee5536f3bc705dfe6c22b97ffb2227cabc34a741d3f1cf0ab7",
+      "lean_source_sha256": "a2c5dcec44acde9ce99634e019daa0ba6caed97a07bd4588b628b50c50ac48f4",
+      "status": "passed"
+    },
+    {
+      "chapter": "10-analysis-and-optimization.md",
+      "lines": 513,
+      "lean_blocks": 11,
+      "markdown_sha256": "a44ed8bafebe64e30bca660602faa587e0db8232c966e5eab9aa080bd07019d0",
+      "lean_source_sha256": "f0f09340e8e188c66608067be69a137c32b4be5a92d41fc5add4796296a7f9b7",
+      "status": "passed"
+    },
+    {
+      "chapter": "11-combinatorics-probability-and-graphs.md",
+      "lines": 530,
+      "lean_blocks": 13,
+      "markdown_sha256": "11110299923f35335d47e9b96d783c86f50636c7353dd63b281fc2df13d94c8a",
+      "lean_source_sha256": "49b5ee0dc1fd72874e18d5ed818a199b9a1e8ceef9fa479f4b263be6c66b073a",
+      "status": "passed"
+    },
+    {
+      "chapter": "12-research-workflow-and-reference.md",
+      "lines": 545,
+      "lean_blocks": 5,
+      "markdown_sha256": "821eb434d15ddd01c625e403fbca7c4149d09d3ac9be094b0ab52df5260d8507",
+      "lean_source_sha256": "563baec7fcc84a0e6f2d4479b1f555282ca75de6215fa82ce89c9e6a08fb7ffd",
+      "status": "passed"
+    }
+  ]
+}

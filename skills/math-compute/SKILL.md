@@ -1,6 +1,7 @@
 ---
 name: math-compute
 description: "Use symbolic, exact, numerical, or stochastic computation to investigate mathematical problems and models. Use for computational evidence, validated bounds, simulations, inverse problems, and tool-assisted mathematical calculations."
+disable-model-invocation: true
 ---
 
 # Compute with a stated mathematical meaning

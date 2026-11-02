@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Check this bundle's portable text-resource and metadata conventions.
 
-Frontmatter deliberately supports only two single-line fields: an unquoted
-hyphenated `name` and a JSON-quoted `description`. This is a YAML subset, not
+Frontmatter deliberately supports only single-line fields: an unquoted
+hyphenated `name`, a JSON-quoted `description`, and an optional
+`disable-model-invocation: true` (Claude Code's invocation policy). This is a YAML subset, not
 a general YAML parser. agents/openai.yaml supports only the invocation policy.
 Markdown checks cover inline links, link definitions,
 and resource reachability, allowing cyclic navigation. Heading fragments and
@@ -41,10 +42,12 @@ def _metadata(path: Path, lines: list[str], errors: list[str]) -> None:
     fields: dict[str, str] = {}
     for line in lines[1:end]:
         key, separator, value = line.partition(": ")
-        if not separator or key not in {"name", "description"} or key in fields:
+        if not separator or key not in {"name", "description", "disable-model-invocation"} or key in fields:
             errors.append(f"{label}/SKILL.md: unsupported or duplicate frontmatter field: {line!r}")
             continue
         fields[key] = value
+    if fields.get("disable-model-invocation", "true") != "true":
+        errors.append(f"{label}/SKILL.md: disable-model-invocation may only be true")
     name = fields.get("name", "")
     if not NAME.fullmatch(name) or len(name) > 64 or name != label:
         errors.append(f"{label}/SKILL.md: name must match its folder and use lowercase words with hyphens")

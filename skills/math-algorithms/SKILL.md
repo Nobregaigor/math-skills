@@ -1,6 +1,7 @@
 ---
 name: math-algorithms
 description: "Design algorithms and prove their correctness, termination, complexity, approximation, or randomized guarantees. Use for computational constructions and reductions, including problems without an implementation requirement."
+disable-model-invocation: true
 ---
 
 # Design and justify an algorithm

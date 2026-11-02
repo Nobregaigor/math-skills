@@ -1,6 +1,7 @@
 ---
 name: math-formalize
 description: "Translate precise mathematical claims into a proof assistant, repair formal proofs, or verify certificates; use for requested machine-checked evidence or existing formal developments."
+disable-model-invocation: true
 ---
 
 # Formalize a mathematical claim

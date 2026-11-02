@@ -104,7 +104,8 @@ The new math router and invocation policies have structural checks; live discove
 with these policies, and Claude and Hermes discovery, remain untested.
 
 Install the whole bundle: sibling links are intentional. The entry format uses
-only `name` and `description`; Codex invocation policy lives in separate
+`name` and `description`, plus `disable-model-invocation: true` on the six
+workflow entries for Claude Code; Codex invocation policy lives in separate
 `agents/openai.yaml` files, with no hooks.
 
 In Codex, each entry's `agents/openai.yaml` sets its invocation policy: `math`
@@ -113,8 +114,11 @@ allows implicit invocation; the six workflow entries set
 context, while users can invoke them explicitly and the router can read their
 files through relative links. Installing only the `math/` directory is insufficient.
 
-This discovery policy is Codex-specific. Claude Code and Hermes may expose all
-seven entries; equivalent context filtering has not been verified there.
+Claude Code reads the same policy from frontmatter: `disable-model-invocation:
+true` keeps the six workflow descriptions out of model context while `/math-prove`
+and the other names stay user-invocable, and the `math` router opens them by
+file read. Hermes may still expose all seven entries; its context filtering has
+not been verified.
 
 An agent with file access can also read an entry directly if its harness has
 no skill discovery. Tools, execution permissions, and available mathematical

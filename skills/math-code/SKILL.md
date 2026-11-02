@@ -1,6 +1,7 @@
 ---
 name: math-code
 description: "Explore software designs, verify properties, debug failures, or optimize resource use by connecting requirements, mathematical models, experiments, and code. Use for proposed or existing features needing mathematical reasoning about behavior or performance."
+disable-model-invocation: true
 ---
 
 # Connect reasoning to software

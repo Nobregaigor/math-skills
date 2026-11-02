@@ -1,6 +1,7 @@
 ---
 name: math-solve
 description: "Solve mathematical problems by choosing a precise claim, a method, and evidence. Use for open-ended investigations, ambiguous statements, or work spanning proof, algorithms, computation, and formalization."
+disable-model-invocation: true
 ---
 
 # Solve a mathematical problem

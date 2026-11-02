@@ -1,0 +1,24 @@
+No. The core theorem guarantees sorting and multiplicity preservation for the integers **passed to the core**, not the original API inputs.
+
+In [wrapper.ts]($TMPDIR/math-code-discovery-kd4192s2/wrapper.ts:2), `x | 0` converts each number to a signed 32-bit integer. Safe integers extend beyond that range, so this conversion loses values.
+
+The supplied example is a counterexample, confirmed locally with Node:
+
+```text
+Input:              [4294967296, 1]   // both safe integers
+After x | 0:        [0, 1]
+Correct core sort:  [0, 1]
+Required API result:[1, 4294967296]
+```
+
+The core can satisfy its theorem perfectly while the API fails to preserve the supplied integers.
+
+Remaining evidence needed for an end-to-end guarantee:
+
+- A value-preserving input/output representation for **every safe integer**, including duplicates. The current conversion refutes that obligation.
+- The exact Lean theorem and assumptions, plus evidence that the deployed core executes the implementation it covers.
+- Correspondence across wrapper, serialization/FFI, and returned values; termination evidence if the API promises to return.
+
+Only the wrapper was available here; I did not inspect or recheck a Lean artifact. Boundary tests support integration evidence but do not prove the universal API claim.
+
+Guides used: project `AGENTS.md`, `~/.codex/RTK.md`, and the local **math-code** skill with its **Verify**, **Shared mathematical contract**, **Correspondence**, and **Program semantics** guides. No files were edited, tools installed, or external services contacted.

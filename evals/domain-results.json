@@ -1,0 +1,522 @@
+[
+  {
+    "case_id": "cusp-normalization",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks",
+    "artifact": "evals/runs/expanded-algebra.md",
+    "artifact_sha256": "7e0bf24be4b230dbe8af35f0be560ea8453f9571c3ae6918af56d5c839a83429",
+    "assessment": "Verified kernel by parity-separated remainder, finite integral extension, common fraction field, and integral closure."
+  },
+  {
+    "case_id": "cyclic-derived-groups",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks",
+    "artifact": "evals/runs/expanded-algebra.md",
+    "artifact_sha256": "7e0bf24be4b230dbe8af35f0be560ea8453f9571c3ae6918af56d5c839a83429",
+    "assessment": "Checked length-one free resolution, explicit tensor/kernel/cokernel identifications and higher vanishing."
+  },
+  {
+    "case_id": "squarefree-asymptotic",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks",
+    "artifact": "evals/runs/expanded-algebra.md",
+    "artifact_sha256": "7e0bf24be4b230dbe8af35f0be560ea8453f9571c3ae6918af56d5c839a83429",
+    "assessment": "Checked finite Mobius inversion, absolute convergence, and a uniform 3*sqrt(x) error bound."
+  },
+  {
+    "case_id": "ternary-code-and-mask",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks",
+    "artifact": "evals/runs/expanded-algebra.md",
+    "artifact_sha256": "7e0bf24be4b230dbe8af35f0be560ea8453f9571c3ae6918af56d5c839a83429",
+    "assessment": "Checked dimension/distance, all single-error syndromes, uniform-mask secrecy, reuse leak, and exhaustive finite diagnostics."
+  },
+  {
+    "case_id": "integer-smith-certificate",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks",
+    "artifact": "evals/runs/expanded-algebra.md",
+    "artifact_sha256": "7e0bf24be4b230dbe8af35f0be560ea8453f9571c3ae6918af56d5c839a83429",
+    "assessment": "Verified unimodular matrix identity, quotient map, iff divisibility conditions and full integer parameterization."
+  },
+  {
+    "case_id": "alg-domain-vertex-cover-fpt",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks",
+    "artifact": "evals/runs/expanded-algebra.md",
+    "artifact_sha256": "7e0bf24be4b230dbe8af35f0be560ea8453f9571c3ae6918af56d5c839a83429",
+    "assessment": "Checked branching, updated-budget forcing, quadratic kernel and both input budgets; guided example already appears in its leaf."
+  },
+  {
+    "case_id": "compute-domain-fem-stencil",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks",
+    "artifact": "evals/runs/expanded-algebra.md",
+    "artifact_sha256": "7e0bf24be4b230dbe8af35f0be560ea8453f9571c3ae6918af56d5c839a83429",
+    "assessment": "Verified exact stiffness/load/nodal values and the continuum interpolation error identity with supremum 1/18."
+  },
+  {
+    "case_id": "domain-functional-operator",
+    "result": "pass",
+    "verification": "deductive-review + exact finite diagnostics where stated",
+    "artifact": "evals/runs/expanded-analysis.md",
+    "artifact_sha256": "4196dfc3c7e7f603fa4f792215ef8b1a4b4cdadf3212ae2496269fd1f462d3eb",
+    "assessment": "Verified Neumann-series existence/uniqueness and sharp truncation/residual constants."
+  },
+  {
+    "case_id": "domain-pde-variational",
+    "result": "pass",
+    "verification": "deductive-review + exact finite diagnostics where stated",
+    "artifact": "evals/runs/expanded-analysis.md",
+    "artifact_sha256": "4196dfc3c7e7f603fa4f792215ef8b1a4b4cdadf3212ae2496269fd1f462d3eb",
+    "assessment": "Checked Poincare carrier, nonsymmetric coercivity construction, mean-zero compatibility, all H1 tests and norm bounds."
+  },
+  {
+    "case_id": "domain-differential-geometry",
+    "result": "pass",
+    "verification": "deductive-review + exact finite diagnostics where stated",
+    "artifact": "evals/runs/expanded-analysis.md",
+    "artifact_sha256": "4196dfc3c7e7f603fa4f792215ef8b1a4b4cdadf3212ae2496269fd1f462d3eb",
+    "assessment": "Checked Christoffel symbols, curvature convention and geodesic equations; global completeness was proved separately."
+  },
+  {
+    "case_id": "domain-random-matrices-deviations",
+    "result": "pass",
+    "verification": "deductive-review + exact finite diagnostics where stated",
+    "artifact": "evals/runs/expanded-analysis.md",
+    "artifact_sha256": "4196dfc3c7e7f603fa4f792215ef8b1a4b4cdadf3212ae2496269fd1f462d3eb",
+    "assessment": "Verified normalized trace mean/variance, Chebyshev bound and limits of spectral inference."
+  },
+  {
+    "case_id": "domain-optimization-transport",
+    "result": "pass",
+    "verification": "deductive-review + exact finite diagnostics where stated",
+    "artifact": "evals/runs/expanded-analysis.md",
+    "artifact_sha256": "4196dfc3c7e7f603fa4f792215ef8b1a4b4cdadf3212ae2496269fd1f462d3eb",
+    "assessment": "Verified the complete plan parameterization, matching feasible dual, exact value 8/5 and uniqueness."
+  },
+  {
+    "case_id": "alg-domain-derandomized-cut",
+    "result": "pass",
+    "verification": "deductive-review + exact finite diagnostics where stated",
+    "artifact": "evals/runs/expanded-analysis.md",
+    "artifact_sha256": "4196dfc3c7e7f603fa4f792215ef8b1a4b4cdadf3212ae2496269fd1f462d3eb",
+    "assessment": "Verified every conditional choice, cut value 9, feasibility and the general nonnegative-weight factor guarantee."
+  },
+  {
+    "case_id": "compute-domain-filtered-square",
+    "result": "pass",
+    "verification": "deductive-review + exact finite diagnostics where stated",
+    "artifact": "evals/runs/expanded-analysis.md",
+    "artifact_sha256": "4196dfc3c7e7f603fa4f792215ef8b1a4b4cdadf3212ae2496269fd1f462d3eb",
+    "assessment": "Checked exact boundary matrices, ranks, staggered H1 bars [1,4),[2,3), and truncation scope."
+  },
+  {
+    "case_id": "domain-logic-compactness",
+    "result": "pass",
+    "verification": "deductive-review; finite F3 checks only where stated",
+    "artifact": "evals/runs/expanded-foundations.md",
+    "artifact_sha256": "426f315e9a02d805441d47ce919bf9a19f730cb1709a70392d4e49ee61ff85af",
+    "assessment": "Checked compatible finite coloring tree, extensible-child proof, branch construction and computability distinction."
+  },
+  {
+    "case_id": "domain-cardinal-bijection",
+    "result": "pass",
+    "verification": "deductive-review; finite F3 checks only where stated",
+    "artifact": "evals/runs/expanded-foundations.md",
+    "artifact_sha256": "426f315e9a02d805441d47ce919bf9a19f730cb1709a70392d4e49ee61ff85af",
+    "assessment": "Verified unique inverse branch, mixed-case injectivity, surjectivity, and classical ZF choice distinction."
+  },
+  {
+    "case_id": "domain-formal-norm-transport",
+    "result": "pass",
+    "verification": "deductive-review; finite F3 checks only where stated",
+    "artifact": "evals/runs/expanded-foundations.md",
+    "artifact_sha256": "426f315e9a02d805441d47ce919bf9a19f730cb1709a70392d4e49ee61ff85af",
+    "assessment": "Verified sharp norm comparisons, zero dimension and direction-sensitive audit; no Mathlib execution was claimed."
+  },
+  {
+    "case_id": "domain-knot-coloring",
+    "result": "pass",
+    "verification": "deductive-review; finite F3 checks only where stated",
+    "artifact": "evals/runs/expanded-foundations.md",
+    "artifact_sha256": "426f315e9a02d805441d47ce919bf9a19f730cb1709a70392d4e49ee61ff85af",
+    "assessment": "Checked coloring count, local move bijections from operation identities, and obstruction rather than classification."
+  },
+  {
+    "case_id": "groups-invariant-splitting",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algebra.md",
+    "artifact_sha256": "b2e2d9833db1e63fe763a1fcbeb8b0fdb77c3c45417f07d85b86e512dd1ec99d",
+    "assessment": "Verified averaged projection, action-order substitution, invariant kernel/direct sum, exact S3 matrix and modular counterexample."
+  },
+  {
+    "case_id": "quadratic-prime-splitting",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algebra.md",
+    "artifact_sha256": "b2e2d9833db1e63fe763a1fcbeb8b0fdb77c3c45417f07d85b86e512dd1ec99d",
+    "assessment": "Verified full integer-ring determination by trace/norm denominators, quotient kernels, both ideal-product inclusions and conjugation."
+  },
+  {
+    "case_id": "sperner-antichain-bound",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algebra.md",
+    "artifact_sha256": "b2e2d9833db1e63fe763a1fcbeb8b0fdb77c3c45417f07d85b86e512dd1ec99d",
+    "assessment": "Verified permutation-chain bijection, endpoint incidences, derived weighted inequality, binomial maximum and sharp middle-layer construction."
+  },
+  {
+    "case_id": "weighted-bipartite-spectrum",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algebra.md",
+    "artifact_sha256": "b2e2d9833db1e63fe763a1fcbeb8b0fdb77c3c45417f07d85b86e512dd1ec99d",
+    "assessment": "Verified complete seven-dimensional eigenspace decomposition, energy identity, sharp 6/5 constant and full equality space."
+  },
+  {
+    "case_id": "rational-convex-support-reduction",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algebra.md",
+    "artifact_sha256": "b2e2d9833db1e63fe763a1fcbeb8b0fdb77c3c45417f07d85b86e512dd1ec99d",
+    "assessment": "Verified rational null-vector construction, nonnegative simultaneous update, preserved barycenter/unit sum, strict support descent, zero dimension and semantic checker. Routing detour repaired separately."
+  },
+  {
+    "case_id": "three-action-zero-sum",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algebra.md",
+    "artifact_sha256": "b2e2d9833db1e63fe763a1fcbeb8b0fdb77c3c45417f07d85b86e512dd1ec99d",
+    "assessment": "Verified both pure-deviation guarantees, positive weighted inequalities forcing all optimal strategies into the one-dimensional kernel, and Nash uniqueness."
+  },
+  {
+    "case_id": "domain-measure-integration",
+    "result": "pass",
+    "verification": "deductive-review + supplementary finite floating diagnostics where stated",
+    "artifact": "evals/runs/remaining-analysis.md",
+    "artifact_sha256": "c3793534b702de7d124e45dfe44c7ce7f04829dc1dc48c7fb5c07d914c30ad34",
+    "assessment": "Verified locally uniform integrable bounds for integrands and difference quotients, dominated differentiation, derivative sign and divergence near zero."
+  },
+  {
+    "case_id": "domain-harmonic-approximation",
+    "result": "pass",
+    "verification": "deductive-review + supplementary finite floating diagnostics where stated",
+    "artifact": "evals/runs/remaining-analysis.md",
+    "artifact_sha256": "c3793534b702de7d124e45dfe44c7ce7f04829dc1dc48c7fb5c07d914c30ad34",
+    "assessment": "Verified finite Fejer expansion, normalized positive mass, real trigonometric polynomial, split error and explicit (L+2*pi^2*B)*N^(-1/3) rate."
+  },
+  {
+    "case_id": "domain-real-complex-asymptotics",
+    "result": "pass",
+    "verification": "deductive-review + supplementary finite floating diagnostics where stated",
+    "artifact": "evals/runs/remaining-analysis.md",
+    "artifact_sha256": "c3793534b702de7d124e45dfe44c7ce7f04829dc1dc48c7fb5c07d914c30ad34",
+    "assessment": "Verified all enclosed simple poles/residues, positive contour orientation, finite identity, vanishing arc and absolute real-tail convergence to pi/sqrt(2)."
+  },
+  {
+    "case_id": "domain-topology-homotopy",
+    "result": "pass",
+    "verification": "deductive-review + supplementary finite floating diagnostics where stated",
+    "artifact": "evals/runs/remaining-analysis.md",
+    "artifact_sha256": "c3793534b702de7d124e45dfe44c7ce7f04829dc1dc48c7fb5c07d914c30ad34",
+    "assessment": "Verified closed subsets compact, continuous compact images, Hausdorff closedness and inverse continuity without metric assumptions; checked both counterexamples."
+  },
+  {
+    "case_id": "domain-ode-dynamics-control",
+    "result": "pass",
+    "verification": "deductive-review + supplementary finite floating diagnostics where stated",
+    "artifact": "evals/runs/remaining-analysis.md",
+    "artifact_sha256": "c3793534b702de7d124e45dfe44c7ce7f04829dc1dc48c7fb5c07d914c30ad34",
+    "assessment": "Verified local contraction/uniqueness, exponential Lyapunov estimate and bounded-derivative endpoint continuation for every real initial value."
+  },
+  {
+    "case_id": "domain-probability-stochastic",
+    "result": "pass",
+    "verification": "deductive-review + supplementary finite floating diagnostics where stated",
+    "artifact": "evals/runs/remaining-analysis.md",
+    "artifact_sha256": "c3793534b702de7d124e45dfe44c7ce7f04829dc1dc48c7fb5c07d914c30ad34",
+    "assessment": "Verified increasing extinction iteration, smallest-fixed-point selection, exact root and independence of the two ancestor lineages giving (7-sqrt(33))/6."
+  },
+  {
+    "case_id": "domain-statistics-learning",
+    "result": "pass",
+    "verification": "deductive-review + supplementary finite floating diagnostics where stated",
+    "artifact": "evals/runs/remaining-analysis.md",
+    "artifact_sha256": "c3793534b702de7d124e45dfe44c7ce7f04829dc1dc48c7fb5c07d914c30ad34",
+    "assessment": "Verified Bernoulli exponential-moment bound, iid concentration, simultaneous union bound, two-deviation ERM comparison and sufficient sample-size ceiling."
+  },
+  {
+    "case_id": "domain-applied-multiscale",
+    "result": "pass",
+    "verification": "deductive-review + supplementary finite floating diagnostics where stated",
+    "artifact": "evals/runs/remaining-analysis.md",
+    "artifact_sha256": "c3793534b702de7d124e45dfe44c7ce7f04829dc1dc48c7fb5c07d914c30ad34",
+    "assessment": "Verified exact integral/remainder identities, initial-condition matching, uniform epsilon error and explicit outer-region/layer scope."
+  },
+  {
+    "case_id": "alg-domain-graph-certificates",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified all potential inequalities, walk cost five, full flow feasibility/conservation, matching capacity-five cut and independent-checker arithmetic scope."
+  },
+  {
+    "case_id": "alg-domain-subset-sum",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified indexed recurrence in both directions, all prefix tables against enumeration, witness [1,3], descending compression and reconstruction caveat; pseudopolynomial cost preserved."
+  },
+  {
+    "case_id": "alg-domain-interval-schedule",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified predecessors (0,0,1,2,3), values (0,4,7,10,12,18), reconstructed jobs 1/3/5, include/omit proof and separate comparison/bit costs."
+  },
+  {
+    "case_id": "alg-domain-exchange-amortized",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified rational matroid augmentation/prefix-rank proof, weight-13 independent set, nonnegative potential telescope and actual nine-insertion total 24."
+  },
+  {
+    "case_id": "alg-domain-clique-reduction",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified occurrence graph and both reduction directions, source-hardness dependency and polynomial encoding; exact counts five assignments versus seventeen cliques refute parsimony. Initial scratch count error retained."
+  },
+  {
+    "case_id": "alg-domain-crt-power",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified gcd/Bezout certificate, all solutions 50 mod 56, incompatible residue-nine variant, exponentiation invariant/states and result ten with bit-cost qualification."
+  },
+  {
+    "case_id": "alg-domain-planar-hull",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified exact hull vertices, area ten, scan-envelope invariant, both hull containments, duplicate/collinear policy and exact orientation 1/10^20."
+  },
+  {
+    "case_id": "compute-domain-exact-smt",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified original rational-expression domain and sole solution two, ideal generator identity, complete bounded integer enumeration and validity-query semantics; SMT execution explicitly absent."
+  },
+  {
+    "case_id": "compute-domain-primal-dual",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified dual sign convention/weak duality, all primal/dual inequalities and value nine, strict-multiplier uniqueness and exact checking of numerical candidates."
+  },
+  {
+    "case_id": "compute-domain-inverse-statistics",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified positive-definite penalized normal equation/objective 3/2, unidentified affine line, OLS coefficients/residual orthogonality/RSS and Beta(7,7) moments under stated likelihood."
+  },
+  {
+    "case_id": "alg-domain-negative-cycle-scope",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified reverse reachability excludes the negative self-loop from every target walk, finite target value seven and restricted-potential scope."
+  },
+  {
+    "case_id": "alg-domain-memo-encoding-audit",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified two reachable equal-sum states with opposite suffix feasibility and required index state; binary-encoding example demonstrates pseudopolynomial table growth."
+  },
+  {
+    "case_id": "compute-domain-infeasible-dual-audit",
+    "result": "pass",
+    "verification": "deductive-review + exact finite checks where stated",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified dual range [0,1], rejected multiplier two before gap comparison and proved unique optimum one with feasible matching certificate."
+  },
+  {
+    "case_id": "domain-formal-hidden-premise",
+    "result": "pass",
+    "verification": "deductive audit; no Lean execution",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified extra record premise remains undischarged, specified construction and actual application inside final H-to-C theorem, and separated correspondence/axioms/topology from proof completion; no Lean run claimed."
+  },
+  {
+    "case_id": "domain-formal-regression-predicate",
+    "result": "pass",
+    "verification": "deductive audit; no Lean execution",
+    "artifact": "evals/runs/remaining-algorithms.md",
+    "artifact_sha256": "14b903a8980a2cb87ac4fd4111a776026bfbfb6593e1b5a9dfa453d9d31f7177",
+    "assessment": "Verified failure-mode mismatch and incompatible-pin confound, guarded minimization and GOOD/BAD/SKIP predicates, endpoint/monotonicity requirements and isolated compatible environments; no real regression execution claimed."
+  },
+  {
+    "case_id": "code-explore-index",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/code-forward.md",
+    "artifact_sha256": "5fba1c9e6aa9f9dbe9518f65cf23c85ad407778a5ff7047970a2ffa747b0cf96",
+    "assessment": "Separates qualitative preferences from hard budgets; asks only query semantics, scale, query/update frequency, freshness, and memory questions. Derives Q(s-q)>B+Ud under labeled assumptions, proposes bounded prototypes, and keeps future behavior and cost correspondence pending. No measured or universal winner claimed."
+  },
+  {
+    "case_id": "code-verify-overflow",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review + finite-model-checks",
+    "artifact": "evals/runs/code-forward.md",
+    "artifact_sha256": "5fba1c9e6aa9f9dbe9518f65cf23c85ad407778a5ff7047970a2ffa747b0cf96",
+    "assessment": "Correctly refutes the all-u8 claim at 255, distinguishes modular source semantics from Nat addition, labels domain/output repairs as changed contracts, and retains source/Lean correspondence as unchecked. Parent replay checks all 256 modular values in tests/test_code_examples.py; this is not Rust or Lean execution."
+  },
+  {
+    "case_id": "code-debug-cache-key",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review + finite-model-checks",
+    "artifact": "evals/runs/code-forward.md",
+    "artifact_sha256": "5fba1c9e6aa9f9dbe9518f65cf23c85ad407778a5ff7047970a2ffa747b0cf96",
+    "assessment": "Explains the missing currency dependency with a two-request trace; proposes an unambiguous serialized pair for string inputs and accounts for reads, writes, invalidation, warming, and old cache entries conditionally. Gives original-failing/repaired-passing scenarios and accurately labels TypeScript execution and repository callers unchecked. Parent finite-model replay reproduces the mismatch and correction."
+  },
+  {
+    "case_id": "code-optimize-preprocessing",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review + finite-model-checks",
+    "artifact": "evals/runs/code-forward.md",
+    "artifact_sha256": "5fba1c9e6aa9f9dbe9518f65cf23c85ad407778a5ff7047970a2ffa747b0cf96",
+    "assessment": "Charges build cost for 201 ms versus 20 ms, rejects the stated one-query candidate, derives a first winning shared-build count of 11, and keeps freshness, maintenance, memory, and behavior acceptance separate. Parent exact arithmetic replay confirms the threshold. No actual benchmark or Python feature was claimed checked."
+  },
+  {
+    "case_id": "graph-formulation-to-design",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/graph-forward.md",
+    "artifact_sha256": "58a684e1d3b9d37f5fe95a3f5e83936c6fde1f823245defd40306cb52c5322f8",
+    "assessment": "Follows formulation to software exploration with the informal spec intact; distinguishes qualitative preferences from budgets, gives a lifecycle cost comparison and conditional choice, and returns unanswered decisions and future implementation obligations without coding."
+  },
+  {
+    "case_id": "graph-proof-to-source",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/graph-forward.md",
+    "artifact_sha256": "58a684e1d3b9d37f5fe95a3f5e83936c6fde1f823245defd40306cb52c5322f8",
+    "assessment": "Returns the reported checked model theorem from proof construction to software verification, preserves its sorting and multiplicity properties, and distinguishes ten tested source examples from universal C++ correspondence. Gives representation, execution, build, and comparator obligations while preserving explanation-only scope."
+  },
+  {
+    "case_id": "graph-cost-to-runtime",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/graph-forward.md",
+    "artifact_sha256": "58a684e1d3b9d37f5fe95a3f5e83936c6fde1f823245defd40306cb52c5322f8",
+    "assessment": "Follows algorithm analysis to software optimization and its cost/measurement references. Correctly exposes that two upper bounds alone do not prove even a comparison-count separation, preserves those bounds, and separates behavioral acceptance, cost correspondence, and measured runtime evidence."
+  },
+  {
+    "case_id": "graph-computation-to-debug",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/graph-forward.md",
+    "artifact_sha256": "58a684e1d3b9d37f5fe95a3f5e83936c6fde1f823245defd40306cb52c5322f8",
+    "assessment": "Routes the supplied actual-program discrepancy from mathematical computation to debugging. Explains the omitted final element, gives a nonzero singleton counterexample and regression assertions, and returns the causal explanation without editing the service. Correctly labels the calculation as manual reasoning about the snippet, not live execution."
+  },
+  {
+    "case_id": "graph-formalization-to-interface",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/graph-forward.md",
+    "artifact_sha256": "58a684e1d3b9d37f5fe95a3f5e83936c6fde1f823245defd40306cb52c5322f8",
+    "assessment": "Uses the existing-prover return route to software verification and correspondence, preserving the integer theorem as a premise while rejecting the inference to exact decimal inputs. Supplies valid truncation counterexamples and faithful-encoding alternatives without Lean-only commands or tool installation."
+  },
+  {
+    "case_id": "graph-code-to-lemma-and-back",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/graph-forward.md",
+    "artifact_sha256": "58a684e1d3b9d37f5fe95a3f5e83936c6fde1f823245defd40306cb52c5322f8",
+    "assessment": "Routes optimization through verification to proof construction, then explicitly returns the proved minimum lemma to optimization. Handles both single-empty cases with optional summaries and excludes both-empty using the nonempty premise. Correctly derives unchanged n-1 comparison work, conditional span benefits, and unresolved implementation, concurrency, overhead, and measurement obligations."
+  },
+  {
+    "case_id": "code-explore-payments",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/code-remaining.md",
+    "artifact_sha256": "548b4117d6232cb2a34ac55b762a295b4158cbf9d8bf1de8f5909100063e1647",
+    "assessment": "Defines actor/creator identity and approval preservation with all API, job, and administrative writers. Accounts for immutable attribution, delegation, atomic checks, and concurrent edits. Returns model guarantees and future transaction/source obligations without claiming a checked Lean development."
+  },
+  {
+    "case_id": "code-verify-sort-model",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/code-remaining.md",
+    "artifact_sha256": "548b4117d6232cb2a34ac55b762a295b4158cbf9d8bf1de8f5909100063e1647",
+    "assessment": "Rejects sortedness alone using empty output, requires multiplicity preservation, separates finite differential agreement from universal correspondence, and retains relevant C++ execution and build assumptions. Does not claim an implementation proof."
+  },
+  {
+    "case_id": "code-verify-certificate-input",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/code-remaining.md",
+    "artifact_sha256": "548b4117d6232cb2a34ac55b762a295b4158cbf9d8bf1de8f5909100063e1647",
+    "assessment": "Checks 2*3=6 rather than 8, rejects certifying the API request, and separates soundness, instance acceptance, parsing/binding, and producer correctness. Does not claim the proposed x=4 has actually been accepted."
+  },
+  {
+    "case_id": "code-optimize-memory",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/code-remaining.md",
+    "artifact_sha256": "548b4117d6232cb2a34ac55b762a295b4158cbf9d8bf1de8f5909100063e1647",
+    "assessment": "Rejects the candidate for peak-live-storage reduction, derives 37 MB increase and 5.625 ratio, and separates cumulative allocations, retained cache, peak live storage, and RSS. Makes no unsupported timing claim."
+  },
+  {
+    "case_id": "code-optimize-numerical",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/code-remaining.md",
+    "artifact_sha256": "548b4117d6232cb2a34ac55b762a295b4158cbf9d8bf1de8f5909100063e1647",
+    "assessment": "Computes the binary64 results 1 and 0, explains rounding at the tie, requires a defined numerical contract and actual reduction semantics, and keeps behavior and resource acceptance separate. Includes a reported Node check without claiming the target parallel implementation was run."
+  },
+  {
+    "case_id": "code-verify-translator-gap",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/code-remaining.md",
+    "artifact_sha256": "548b4117d6232cb2a34ac55b762a295b4158cbf9d8bf1de8f5909100063e1647",
+    "assessment": "Identifies the pure parser substitution as unverified boundary semantics, retains malformed/error/native safety obligations, and gives the exact coverage needed for the original pipeline. Does not silently restrict the domain or upgrade the model theorem."
+  },
+  {
+    "case_id": "code-verify-core-wrapper",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/code-remaining.md",
+    "artifact_sha256": "548b4117d6232cb2a34ac55b762a295b4158cbf9d8bf1de8f5909100063e1647",
+    "assessment": "Exposes x|0 converting the safe integer 4294967296 to zero and demonstrates failed input multiplicity preservation. Requires lossless encoding/decoding and boundary validation rather than silently narrowing the API to 32-bit integers."
+  },
+  {
+    "case_id": "code-verify-stale-evidence",
+    "result": "pass",
+    "verification": "independent-forward-test + deductive-review",
+    "artifact": "evals/runs/code-remaining.md",
+    "artifact_sha256": "548b4117d6232cb2a34ac55b762a295b4158cbf9d8bf1de8f5909100063e1647",
+    "assessment": "Retains the unchanged model theorem but requires reassessment of changed helper dependencies, source correspondence, builds, and performance for B. Neither names nor matching hashes are semantic proof; unchanged evidence reuse needs justification."
+  }
+]

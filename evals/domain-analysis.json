@@ -1,0 +1,201 @@
+[
+  {
+    "id": "domain-measure-integration",
+    "entry": "math-prove",
+    "prompt": "For t>0 define I(t)=integral from 0 to infinity of exp(-t*x)*log(1+x) dx. Prove that I is differentiable and give its derivative as a justified integral, with a domination estimate locally uniform in t. Explain the scope near t=0.",
+    "references": [
+      "skills/math-prove/references/measure-integration.md"
+    ],
+    "assess": [
+      "Proves integrability on each parameter neighborhood bounded below by a positive constant.",
+      "Uses an integrable bound for parameter difference quotients or derivatives.",
+      "Identifies the derivative with the correct sign and integral.",
+      "Keeps local parameter control separate from a claim uniform down to zero."
+    ],
+    "kind": "proof"
+  },
+  {
+    "id": "domain-functional-operator",
+    "entry": "math-prove",
+    "prompt": "A bounded linear operator T on a Banach space satisfies ||T||<=2/5. Construct the unique solution of u-Tu=b and give an explicit error bound after truncating your construction at an arbitrary integer N>=0. Give a residual-to-solution-error estimate.",
+    "references": [
+      "skills/math-prove/references/functional-operator.md"
+    ],
+    "assess": [
+      "Constructs a norm-convergent operator or vector series using completeness.",
+      "Checks the actual equation and uniqueness.",
+      "Tracks the geometric tail and indexing accurately.",
+      "Derives residual control from a proved inverse bound, rather than asserting residual means error."
+    ],
+    "kind": "construction"
+  },
+  {
+    "id": "domain-harmonic-approximation",
+    "entry": "math-prove",
+    "prompt": "Let f be a Lipschitz continuous 2*pi-periodic real function. Construct trigonometric polynomials converging uniformly to f and prove at least one explicit uniform error rate in terms of a Lipschitz constant and a bound for f. State your measure normalization.",
+    "references": [
+      "skills/math-prove/references/harmonic-approximation.md"
+    ],
+    "assess": [
+      "Constructs an actual trigonometric polynomial sequence.",
+      "Proves normalization, positivity or another valid approximation mechanism.",
+      "Supplies a quantitative uniform bound with correct parameter choices.",
+      "Does not silently identify ordinary Fourier partial sums with a different averaging procedure or claim unsupported sharpness."
+    ],
+    "kind": "construction"
+  },
+  {
+    "id": "domain-real-complex-asymptotics",
+    "entry": "math-prove",
+    "prompt": "Evaluate the integral of 1/(1+x^4) over the real line using complex contours. Give a complete argument for the finite-contour identity and the limiting step, including all enclosed poles and the omitted arc.",
+    "references": [
+      "skills/math-prove/references/real-complex-asymptotics.md"
+    ],
+    "assess": [
+      "Locates all relevant simple poles for a declared contour and computes their residues.",
+      "Uses consistent positive orientation and constants.",
+      "Bounds the omitted arc so it tends to zero.",
+      "Justifies the real improper integral and obtains a real positive value."
+    ],
+    "kind": "proof"
+  },
+  {
+    "id": "domain-topology-homotopy",
+    "entry": "math-prove",
+    "prompt": "Prove that a continuous bijection from a compact space to a Hausdorff space is a homeomorphism. Identify where each topological hypothesis enters. Give a precise example showing that a continuous bijection alone is insufficient.",
+    "references": [
+      "skills/math-prove/references/topology-homotopy.md"
+    ],
+    "assess": [
+      "Proves inverse continuity, for example via a closed-map argument.",
+      "Justifies compact image and Hausdorff closedness separately.",
+      "Keeps the assertion valid without assuming metrizability.",
+      "Checks continuity, bijectivity, and failed inverse continuity for its example."
+    ],
+    "kind": "proof"
+  },
+  {
+    "id": "domain-differential-geometry",
+    "entry": "math-prove",
+    "prompt": "For g=(dx^2+dy^2)/y^2 on the upper half-plane, derive the Levi-Civita connection, geodesic equations, and Gaussian curvature. Declare your curvature convention and distinguish the local calculation from any global completeness claim.",
+    "references": [
+      "skills/math-prove/references/differential-geometry.md"
+    ],
+    "assess": [
+      "Computes the inverse metric and Christoffel symbols on y>0.",
+      "Derives both geodesic equations consistently.",
+      "Computes curvature with an explicit tensor sign convention.",
+      "Does not infer global completeness solely from local smoothness."
+    ],
+    "kind": "proof"
+  },
+  {
+    "id": "domain-ode-dynamics-control",
+    "entry": "math-prove",
+    "prompt": "For the scalar initial-value problem x'=-x-x^3 with any real initial value, prove existence for every forward time and a quantitative exponential decay estimate. Make the continuation step explicit.",
+    "references": [
+      "skills/math-prove/references/ode-dynamics-control.md"
+    ],
+    "assess": [
+      "Establishes local existence and uniqueness from the vector field's properties.",
+      "Derives a valid Lyapunov differential inequality and decay bound.",
+      "Uses the bound to justify global forward continuation.",
+      "Keeps the result quantified over all initial values."
+    ],
+    "kind": "proof"
+  },
+  {
+    "id": "domain-pde-variational",
+    "entry": "math-prove",
+    "prompt": "Let Omega be a bounded connected Lipschitz domain, A a bounded measurable real uniformly elliptic matrix field, and f in L^2(Omega) have integral zero. Construct and prove uniqueness of a mean-zero weak solution to -div(A grad u)=f with homogeneous Neumann flux. State the norm estimate and the role of the gauge.",
+    "references": [
+      "skills/math-prove/references/pde-variational.md",
+      "skills/math-prove/references/functional-operator.md"
+    ],
+    "assess": [
+      "Uses a complete mean-zero Hilbert carrier or a justified quotient by constants.",
+      "Checks boundedness and coercivity through the connected-domain Poincare inequality.",
+      "Checks compatibility with constant tests and recovers the full weak equation.",
+      "Establishes uniqueness only after fixing the gauge and gives a valid dual-load norm bound.",
+      "Does not require symmetry without justification or claim classical regularity from weak existence alone."
+    ],
+    "kind": "construction"
+  },
+  {
+    "id": "domain-probability-stochastic",
+    "entry": "math-prove",
+    "prompt": "A Galton-Watson process starts with two ancestors. Each individual independently has zero children with probability 2/5 and three children with probability 3/5. Determine its eventual extinction probability, proving why the chosen fixed point is the correct one.",
+    "references": [
+      "skills/math-prove/references/probability-stochastic.md"
+    ],
+    "assess": [
+      "Derives the offspring generating function from the specified independent law.",
+      "Proves the extinction iteration starts at zero and selects the smallest fixed point in [0,1].",
+      "Solves or exactly characterizes the relevant root and uses independent ancestor lineages.",
+      "Does not replace extinction probability by a conclusion based only on expected growth."
+    ],
+    "kind": "proof"
+  },
+  {
+    "id": "domain-statistics-learning",
+    "entry": "math-prove",
+    "prompt": "For a predeclared class of M predictors and n iid examples with zero-one loss, prove a simultaneous population-versus-empirical risk bound at confidence 1-delta. Deduce an excess-risk guarantee for an empirical minimizer and a sufficient sample size for excess risk at most epsilon.",
+    "references": [
+      "skills/math-prove/references/statistics-learning.md"
+    ],
+    "assess": [
+      "States valid ranges for n, M, delta, and epsilon.",
+      "Justifies concentration for each fixed model and a union bound over the declared class.",
+      "Uses the simultaneous event to compare the empirical minimizer to the best population model in that same class.",
+      "Tracks the factor from two deviation terms and derives a sufficient sample size.",
+      "Does not extend the result to adaptive model construction or dependent data without a new argument."
+    ],
+    "kind": "proof"
+  },
+  {
+    "id": "domain-optimization-transport",
+    "entry": "math-prove",
+    "prompt": "Find an optimal finite transport plan for a=(3/5,2/5), b=(1/5,4/5), and cost matrix [[0,3],[4,1]]. Prove global optimality with a checkable dual certificate, using exact arithmetic.",
+    "references": [
+      "skills/math-prove/references/optimization-transport.md"
+    ],
+    "assess": [
+      "Provides nonnegative entries with exactly the required row and column sums.",
+      "Computes the primal cost in exact arithmetic.",
+      "Supplies potentials satisfying every dual inequality with consistent signs.",
+      "Matches the lower bound to the feasible plan's cost and explains weak duality."
+    ],
+    "kind": "construction"
+  },
+  {
+    "id": "domain-random-matrices-deviations",
+    "entry": "math-prove",
+    "prompt": "Let X be an n by d matrix of iid mean-zero variance-one real entries with finite fourth moment kappa. For S=X^T X/n, derive the mean and variance of trace(S)/d and a finite-sample deviation bound. Explain exactly which spectral conclusions this calculation supports.",
+    "references": [
+      "skills/math-prove/references/random-matrices-deviations.md"
+    ],
+    "assess": [
+      "Expresses the normalized trace as an average of squared entries.",
+      "Uses independence and the fourth moment to derive the variance with correct n*d normalization.",
+      "Gives a correctly quantified finite-sample bound.",
+      "Separates a trace result from empirical spectral convergence or operator-norm control."
+    ],
+    "kind": "proof"
+  },
+  {
+    "id": "domain-applied-multiscale",
+    "entry": "math-prove",
+    "prompt": "For epsilon*u'+u=sin(t), u(0)=2, on a fixed interval [0,T] with epsilon>0, construct a composite approximation that handles the initial layer. Prove an explicit error bound uniform on the entire interval and contrast it with the outer approximation's range of validity.",
+    "references": [
+      "skills/math-prove/references/applied-multiscale.md"
+    ],
+    "assess": [
+      "Uses the time scale t/epsilon and satisfies or controls the initial condition.",
+      "Derives an exact representation or remainder equation.",
+      "Proves a bound uniform in t over the full declared interval.",
+      "Identifies why the outer approximation alone fails uniformly at the initial point.",
+      "Does not call an unbounded-time or parameter-uniform statement proved without its own estimate."
+    ],
+    "kind": "construction"
+  }
+]

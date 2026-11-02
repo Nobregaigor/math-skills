@@ -1,0 +1,50 @@
+[
+  {
+    "id": "domain-logic-compactness",
+    "entry": "math-prove",
+    "kind": "proof",
+    "prompt": "Let G be a graph on the natural numbers and k a fixed positive integer. Every finite induced subgraph has a proper k-coloring. Construct a proper k-coloring of G using a finitely branching tree argument. Justify the infinite branch and explain whether this proof yields an effective coloring algorithm from an arbitrary computable presentation.",
+    "references": ["skills/math-prove/references/logic-models-computability.md"],
+    "assess": ["Uses proper finite-prefix colorings and restriction-compatible tree", "Proves an unbounded-height finitely branching tree has an extensible child at each step", "Verifies every edge in a finite prefix", "Separates classical existence from computability of extensibility"]
+  },
+  {
+    "id": "domain-cardinal-bijection",
+    "entry": "math-prove",
+    "kind": "construction",
+    "prompt": "Given injections f:A->B and g:B->A, construct an explicit bijection A->B. Prove both injectivity and surjectivity and identify whether the construction needs the axiom of choice. Do not assume that either injection has a global inverse.",
+    "references": ["skills/math-prove/references/sets-types-transfinite.md"],
+    "assess": ["Defines a well-founded chain subset or equivalent complete construction", "The inverse branch is well-defined only on g(B)", "Checks mixed-branch injectivity and full surjectivity", "Uses unique preimages rather than arbitrary sections"]
+  },
+  {
+    "id": "domain-formal-norm-transport",
+    "entry": "math-formalize",
+    "kind": "audit",
+    "prompt": "An analysis formalization replaces Euclidean R^d by the coordinate function type with its default sup norm and reuses a bound ||x||<=1 with the same dimension-independent constant. Audit that transport, derive the sharp finite-dimensional norm comparison, and give a diagnostic vector. Explain what must be checked in the pinned Lean project; do not claim an unavailable Mathlib check ran.",
+    "references": ["skills/math-formalize/references/domain-representations.md"],
+    "assess": ["Distinguishes algebraic/topological equivalence from isometry", "Derives sup<=Euclidean<=sqrt(d)*sup, including d=0 interpretation", "All-ones vector exposes dimension factor", "Names exact carrier/instance/statement and downstream checks without inventing execution"]
+  },
+  {
+    "id": "domain-formal-hidden-premise",
+    "entry": "math-formalize",
+    "kind": "audit",
+    "prompt": "A source theorem states H -> C. A Lean export proves H -> GoodInput -> C, where the project-owned record GoodInput contains a difficult estimate B. Another file proves H -> B but the final export never applies it. The project builds and reports only standard axioms. Is the source theorem complete? Give the exact repair and checking obligations, and distinguish source dependency topology from proof status.",
+    "references": ["skills/math-formalize/references/proof-dependencies-and-audit.md"],
+    "assess": ["Exposes GoodInput's extra logical premise", "Does not treat available/imported B as consumed", "Requires construction of GoodInput or B inside final H->C argument", "Separates correspondence, target coverage, transitive assumptions and required kernel checking"]
+  },
+  {
+    "id": "domain-formal-regression-predicate",
+    "entry": "math-formalize",
+    "kind": "audit",
+    "prompt": "A Lean failure is minimized until it reports an unknown identifier instead of the original dependent rewrite error. A bisect then finds the first revision where that error text changes, while using one Mathlib checkout pinned to a different compiler. Explain which conclusions the process supports and design a valid minimal reproduction and bisection predicate without changing global toolchains or deleting caches.",
+    "references": ["skills/math-formalize/references/elaboration-and-regressions.md"],
+    "assess": ["Rejects a changed failure mode as preservation of the original defect", "Verifies a guarded original diagnostic before and after reduction", "Requires endpoint behavior and a specified comparison predicate", "Separates library/compiler incompatibility from requested regression", "Preserves pins and marks unexecuted tooling honestly"]
+  },
+  {
+    "id": "domain-knot-coloring",
+    "entry": "math-prove",
+    "kind": "construction",
+    "prompt": "A three-arc knot diagram has Fox-coloring crossing equations 2a=b+c, 2b=a+c, 2c=a+b. Work over F3. Compute the coloring count, prove its Reidemeister invariance using the operation a*b=2b-a, and determine what comparing it with the unknot establishes. Explain why equal values of this invariant would not classify arbitrary knots.",
+    "references": ["skills/math-prove/references/topology-homotopy.md"],
+    "assess": ["Checks idempotence, involutive right translations, and self-distributivity for move correspondence", "Finds nine solutions, three constant", "Uses the one-arc unknot's three colorings to obstruct equivalence under declared conventions", "Retains diagram encoding and does not infer classification from equal invariants"]
+  }
+]

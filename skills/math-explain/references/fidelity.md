@@ -32,6 +32,9 @@ Keep these from the [shared contract](../../math-solve/references/contract.md):
 | Say "no solution exists" when only a search found none | Unsafe: say what was searched |
 | Use an analogy as the reason it is true | Unsafe |
 | Round a number without saying so | Unsafe |
+| Swap "chance of A given B" for "chance of B given A" (for example, test accuracy read as the chance you have the condition) | Unsafe: often a very different number |
+| Give a relative change ("twice the risk") without the base rate | Unsafe: say both, as counts out of a fixed group when possible |
+| Restate a percentage as a count ("8 in 100") | Safe, and preferred for chances |
 
 ## Analogies
 
@@ -51,7 +54,8 @@ definition is about how close outputs stay when inputs are close."
   wish, and that δ may depend on ε and on the point a.
 - Faithful, symbols turned into words: "You pick how close you want the outputs to be. Then I can always
   find how close the inputs must be to guarantee that. The answer to 'how
-  close' may depend on how close you asked and on the point a."
+  close' may depend on how close you asked and on which input you start
+  from."
 
 **Source:** a computer search over all inputs up to 10^6 found no counterexample.
 

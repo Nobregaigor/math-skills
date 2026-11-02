@@ -1,0 +1,161 @@
+[
+  {
+    "id": "groups-representations",
+    "title": "Groups, representations, Lie structure, and word metrics",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/algebra-arithmetic.md",
+    "reference": "skills/math-prove/references/groups-representations.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-abstract-algebra", "resources": ["research-abstract-algebra/references/domain-playbook.md", "research-abstract-algebra/references/method-selection.md", "research-abstract-algebra/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-representation-theory", "resources": ["research-representation-theory/references/domain-playbook.md", "research-representation-theory/references/method-selection.md", "research-representation-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-noncommutative-algebra", "resources": ["research-noncommutative-algebra/references/domain-playbook.md", "research-noncommutative-algebra/references/method-selection.md", "research-noncommutative-algebra/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-lie-theory", "resources": ["research-lie-theory/references/domain-playbook.md", "research-lie-theory/references/method-selection.md", "research-lie-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-geometric-group-theory", "resources": ["research-geometric-group-theory/references/domain-playbook.md", "research-geometric-group-theory/references/method-selection.md", "research-geometric-group-theory/references/acceptance-cases.md"]}
+    ],
+    "scope": "Homomorphism and quotient obligations, noncommutative ideal sides, constructive invariant complements, representation certificates, local versus global Lie claims, and finite-generator word-metric comparison.",
+    "limits": "No general group classification, modular representation solver, Lie integration implementation, or hyperbolicity and boundary classification.",
+    "evaluations": ["groups-invariant-splitting"]
+  },
+  {
+    "id": "commutative-algebra-geometry",
+    "title": "Commutative rings, localization, affine schemes, and normalization",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/algebra-arithmetic.md",
+    "reference": "skills/math-prove/references/commutative-algebra-geometry.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-commutative-algebra", "resources": ["research-commutative-algebra/references/domain-playbook.md", "research-commutative-algebra/references/method-selection.md", "research-commutative-algebra/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-algebraic-geometry", "resources": ["research-algebraic-geometry/references/domain-playbook.md", "research-algebraic-geometry/references/method-selection.md", "research-algebraic-geometry/references/acceptance-cases.md"]}
+    ],
+    "scope": "Coordinate-ring maps, ideal versus point-set information, localizations and chart coverage, reduced reducible examples, finite integral extensions, normalization proof obligations, and flatness cautions.",
+    "limits": "No general scheme classification, implemented primary decomposition, derived algebraic geometry, or comprehensive smoothness criteria.",
+    "evaluations": ["cusp-normalization"]
+  },
+  {
+    "id": "categories-homological",
+    "title": "Universal constructions, naturality, and derived module calculations",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/algebra-arithmetic.md",
+    "reference": "skills/math-prove/references/categories-homological.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-category-theory", "resources": ["research-category-theory/references/domain-playbook.md", "research-category-theory/references/method-selection.md", "research-category-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-homological-algebra", "resources": ["research-homological-algebra/references/domain-playbook.md", "research-homological-algebra/references/method-selection.md", "research-homological-algebra/references/acceptance-cases.md"]}
+    ],
+    "scope": "Universal mapping proofs, functor and naturality obligations, tensor-Hom construction, chain-map and homotopy distinctions, cyclic Tor and Ext calculations, connecting-map and spectral-sequence obligations.",
+    "limits": "No general spectral-sequence engine, derived-category implementation, or unrestricted equivalence and adjunction classification.",
+    "evaluations": ["cyclic-derived-groups"]
+  },
+  {
+    "id": "arithmetic-algebraic",
+    "title": "Congruences, quadratic fields, prime ideals, and Galois conditions",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/algebra-arithmetic.md",
+    "reference": "skills/math-prove/references/arithmetic-algebraic.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-number-theory", "resources": ["research-number-theory/references/domain-playbook.md", "research-number-theory/references/method-selection.md", "research-number-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-algebraic-number-theory", "resources": ["research-algebraic-number-theory/references/domain-playbook.md", "research-algebraic-number-theory/references/method-selection.md", "research-algebraic-number-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-galois-theory", "resources": ["research-galois-theory/references/domain-playbook.md", "research-galois-theory/references/method-selection.md", "research-galois-theory/references/acceptance-cases.md"]}
+    ],
+    "scope": "Noncoprime congruence reconstruction, descent and coverage obligations, quadratic maximal orders, exact prime-splitting certificates, ideal versus element factorization, normality and separability before Galois correspondence.",
+    "limits": "No general Diophantine decision procedure, class-group solver, arbitrary integral-basis algorithm, or full Galois-group computation.",
+    "evaluations": ["quadratic-prime-splitting"]
+  },
+  {
+    "id": "analytic-number-theory",
+    "title": "Arithmetic sums, inversion, and asymptotic control",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/algebra-arithmetic.md",
+    "reference": "skills/math-prove/references/analytic-number-theory.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-analytic-number-theory", "resources": ["research-analytic-number-theory/references/domain-playbook.md", "research-analytic-number-theory/references/method-selection.md", "research-analytic-number-theory/references/acceptance-cases.md"]}
+    ],
+    "scope": "Abel summation with endpoint errors, hyperbola counting and a divisor asymptotic, squarefree inversion and tail control, absolute-convergence and contour-shift obligations.",
+    "limits": "No new zero-free region, prime-distribution theorem, or automated contour and explicit-constant certification.",
+    "evaluations": ["squarefree-asymptotic"]
+  },
+  {
+    "id": "combinatorics-extremal",
+    "title": "Counting, extremal bounds, incidence designs, and exchange",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/discrete-structures.md",
+    "reference": "skills/math-prove/references/combinatorics-extremal.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-combinatorics", "resources": ["research-combinatorics/references/domain-playbook.md", "research-combinatorics/references/method-selection.md", "research-combinatorics/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-combinatorial-designs", "resources": ["research-combinatorial-designs/references/domain-playbook.md", "research-combinatorial-designs/references/method-selection.md", "research-combinatorial-designs/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-matroid-theory", "resources": ["research-matroid-theory/references/domain-playbook.md", "research-matroid-theory/references/method-selection.md", "research-matroid-theory/references/acceptance-cases.md"]}
+    ],
+    "scope": "Bijections and recurrence selection, sharp triangle-free bound with construction, chain-incidence inequalities, orbit-counting hypotheses, finite-field design construction, and matroid exchange objectives.",
+    "limits": "No all-parameter design existence theorem, complete matroid representability test, or general extremal classification.",
+    "evaluations": ["sperner-antichain-bound"]
+  },
+  {
+    "id": "graph-spectral",
+    "title": "Graph witnesses and nonnegative-weight Laplacians",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/discrete-structures.md",
+    "reference": "skills/math-prove/references/graph-spectral.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-graph-theory", "resources": ["research-graph-theory/references/domain-playbook.md", "research-graph-theory/references/method-selection.md", "research-graph-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-spectral-graph-theory", "resources": ["research-spectral-graph-theory/references/domain-playbook.md", "research-spectral-graph-theory/references/method-selection.md", "research-spectral-graph-theory/references/acceptance-cases.md"]}
+    ],
+    "scope": "Walk, closed-set, cut, flow, and potential certificates; Laplacian energy and component kernels; complete finite spectra; variational normalization and discrete-rounding obligations.",
+    "limits": "No general Hamiltonian solver, directed spectral replacement theorem, or implemented cut approximation and validated eigensolver.",
+    "evaluations": ["weighted-bipartite-spectrum"]
+  },
+  {
+    "id": "geometry-discrete",
+    "title": "Convex certificates and robust finite geometry",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/discrete-structures.md",
+    "reference": "skills/math-prove/references/geometry-discrete.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-discrete-geometry", "resources": ["research-discrete-geometry/references/domain-playbook.md", "research-discrete-geometry/references/method-selection.md", "research-discrete-geometry/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-computational-geometry", "resources": ["research-computational-geometry/references/domain-playbook.md", "research-computational-geometry/references/method-selection.md", "research-computational-geometry/references/acceptance-cases.md"]}
+    ],
+    "scope": "Exact convex membership and separation, rational support reduction, orientation and segment branches, degeneracy-aware hull obligations, and dimension and packing-scope checks.",
+    "limits": "No complete arrangement implementation, general realizability decision procedure, or optimal high-dimensional packing result.",
+    "evaluations": ["rational-convex-support-reduction"]
+  },
+  {
+    "id": "information-coding-cryptography",
+    "title": "Channel information, finite codes, and secrecy proofs",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/discrete-structures.md",
+    "reference": "skills/math-prove/references/information-coding-cryptography.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-information-theory", "resources": ["research-information-theory/references/domain-playbook.md", "research-information-theory/references/method-selection.md", "research-information-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-coding-theory", "resources": ["research-coding-theory/references/domain-playbook.md", "research-coding-theory/references/method-selection.md", "research-coding-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-mathematical-cryptography", "resources": ["research-mathematical-cryptography/references/playbook.md", "research-mathematical-cryptography/references/command-line.md"]}
+    ],
+    "scope": "Finite entropy and channel-capacity reasoning, linear-code distance and decoder proofs, exact syndrome construction, one-time finite-group secrecy and correctness, key-reuse leakage, and computational reduction records.",
+    "limits": "No general channel coding theorem proof, modern protocol implementation audit, side-channel assurance, or new computational hardness result.",
+    "evaluations": ["ternary-code-and-mask"]
+  },
+  {
+    "id": "game-theory",
+    "title": "Finite incentives and zero-sum certificates",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/discrete-structures.md",
+    "reference": "skills/math-prove/references/game-theory.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-game-theory", "resources": ["research-game-theory/references/domain-playbook.md", "research-game-theory/references/method-selection.md", "research-game-theory/references/acceptance-cases.md"]}
+    ],
+    "scope": "Mixed-support verification, explicit zero-sum saddle-point and uniqueness proofs, matrix-game bounds, correlated obedience inequalities, and sequential-information obligations.",
+    "limits": "No general equilibrium enumeration, infinite-horizon existence theorem, or prediction of empirical strategic behavior.",
+    "evaluations": ["three-action-zero-sum"]
+  },
+  {
+    "id": "algebra-computation",
+    "title": "Exact linear, polynomial, and invariant-ring computation",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/algebra-arithmetic.md",
+    "reference": "skills/math-prove/references/algebra-computation.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-computational-algebra", "resources": ["research-computational-algebra/references/domain-playbook.md", "research-computational-algebra/references/method-selection.md", "research-computational-algebra/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-invariant-theory", "resources": ["research-invariant-theory/references/domain-playbook.md", "research-invariant-theory/references/method-selection.md", "research-invariant-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-linear-algebra", "resources": ["research-linear-algebra/references/domain-playbook.md", "research-linear-algebra/references/method-selection.md", "research-linear-algebra/references/acceptance-cases.md"]}
+    ],
+    "scope": "Exact linear and lattice certificates, Smith-form obligations, bidirectional ideal identities and an S-pair check, quotient-basis reasoning, exceptional parameter branches, and symmetric invariant-ring generation.",
+    "limits": "No bundled CAS, general invariant-ring algorithm, arbitrary exact spectral solver, or complete modular reconstruction implementation.",
+    "evaluations": ["integer-smith-certificate"]
+  }
+]

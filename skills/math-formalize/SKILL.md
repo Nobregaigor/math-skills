@@ -1,0 +1,70 @@
+---
+name: math-formalize
+description: "Translate precise mathematical claims into a proof assistant, repair formal proofs, or verify certificates; use for requested machine-checked evidence or existing formal developments."
+---
+
+# Formalize a mathematical claim
+
+Use the shared [claim contract](../math-solve/references/contract.md) when it is
+not already loaded. When called by another skill, complete the formal portion
+and return its evidence and remaining obligations to that workflow.
+
+Links are relative to the file containing them, not the shell's working
+directory. Follow one method below and load its detailed references only when
+the current obstruction calls for them.
+
+## Select the formal task
+
+Identify the exact statement, definitions, allowed assumptions, and required
+assurance. Distinguish proving the statement, checking a proposed certificate,
+and establishing that the formal statement matches the original mathematics.
+
+Formalization is useful when a checked guarantee is requested or needed by the
+task. Match the user's chosen proof assistant and existing project. Retain an
+informal proof as such when formal checking is outside the requested scope.
+
+| Situation | Method |
+| --- | --- |
+| Lean proof, Mathlib development, or bundled-library certificate | [Lean](methods/lean.md) |
+| Another proof assistant already available in the project | [Existing prover](methods/existing-prover.md) |
+
+For a software task, let [math-code](../math-code/SKILL.md) own requirements,
+source/model correspondence, and runtime or performance evidence. Return the
+exact checked statement and assumptions to its calling method. A formalization
+or tactic failure alone does not diagnose a defect in the external program.
+
+If no suitable prover is available, preserve the exact proposed statement and
+argument, identify the missing validation, and report that formal checking was
+not performed. Changes to installations, dependencies, or project configuration
+need justification within the authorized task.
+
+## Preserve the claim
+
+Compare the formal declaration with the intended mathematics: carrier,
+operations, quantifier order, premises, conclusion, exceptional cases, and
+witness or constant dependencies. Expand bundled assumptions enough to expose
+their content. A definition needs its intended meaning, not merely an inhabitant
+of a suitable type.
+
+An additional hypothesis changes a theorem. Keep unproved obligations in the
+proof plan rather than adding them to the requested statement. Report a source
+error or necessary correction explicitly. A conditional helper can support the
+proof only when its caller supplies the conditions.
+
+If the missing step is mathematical, use
+[proof construction](../math-prove/SKILL.md). If the missing step concerns an
+algorithm's invariant, termination, or coverage, use
+[algorithm reasoning](../math-algorithms/SKILL.md). Return to this workflow once
+the argument supports the exact formal target.
+
+## Return checked evidence
+
+Report the exact checked declarations or certificate predicate, prover and
+dependency identity, commands and explicit targets, diagnostics, assumptions,
+and remaining obligations. Check the actual deliverable rather than relying on
+an editor state or a default build that might omit it.
+
+Keep three claims separate: the proof checker accepted the formal statement;
+the statement faithfully represents the problem; the theorem covers the stated
+implementation or certificate interface. Proof holes, unauthorized assumptions,
+or disabled checking prevent an unconditional checked-proof claim.

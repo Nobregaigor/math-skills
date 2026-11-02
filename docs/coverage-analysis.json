@@ -1,0 +1,727 @@
+[
+  {
+    "id": "analysis-measure-integration",
+    "title": "Measure integration and weak identities",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/analysis-geometry.md",
+    "reference": "skills/math-prove/references/measure-integration.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-measure-theory",
+        "resources": [
+          "research-measure-theory/references/domain-playbook.md",
+          "research-measure-theory/references/method-selection.md",
+          "research-measure-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-distribution-theory",
+        "resources": [
+          "research-distribution-theory/references/domain-playbook.md",
+          "research-distribution-theory/references/method-selection.md",
+          "research-distribution-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-geometric-measure-theory",
+        "resources": [
+          "research-geometric-measure-theory/references/domain-playbook.md",
+          "research-geometric-measure-theory/references/method-selection.md",
+          "research-geometric-measure-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "LeanAutoformalizationSkills-main",
+        "skill": "lean-learnings",
+        "resources": [
+          "skills/lean-learnings/references/advanced_analysis_patterns.md"
+        ]
+      }
+    ],
+    "scope": "Exchange criteria, a locally justified parameter derivative, distributional jump calculations, and area/coarea applicability checks.",
+    "limits": "No construction of arbitrary distribution products, full GMT machinery, or general rectifiability result.",
+    "evaluations": [
+      "domain-measure-integration"
+    ]
+  },
+  {
+    "id": "analysis-functional-operator",
+    "title": "Functional and operator constructions",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/analysis-geometry.md",
+    "reference": "skills/math-prove/references/functional-operator.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-functional-analysis",
+        "resources": [
+          "research-functional-analysis/references/domain-playbook.md",
+          "research-functional-analysis/references/method-selection.md",
+          "research-functional-analysis/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-operator-theory",
+        "resources": [
+          "research-operator-theory/references/domain-playbook.md",
+          "research-operator-theory/references/method-selection.md",
+          "research-operator-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-integral-equations",
+        "resources": [
+          "research-integral-equations/references/domain-playbook.md",
+          "research-integral-equations/references/method-selection.md",
+          "research-integral-equations/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-nonlinear-analysis",
+        "resources": [
+          "research-nonlinear-analysis/references/domain-playbook.md",
+          "research-nonlinear-analysis/references/method-selection.md",
+          "research-nonlinear-analysis/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-mathematical-physics",
+        "resources": [
+          "research-mathematical-physics/references/domain-playbook.md",
+          "research-mathematical-physics/references/method-selection.md",
+          "research-mathematical-physics/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "LeanAutoformalizationSkills-main",
+        "skill": "lean-learnings",
+        "resources": [
+          "skills/lean-learnings/references/advanced_analysis_patterns.md"
+        ]
+      }
+    ],
+    "scope": "Neumann-series inversion with truncation/stability bounds, real coercive Hilbert-form construction, constraints, and operator-domain audits.",
+    "limits": "No general nonlinear global continuation, arbitrary ill-posed inversion, or spectral classification.",
+    "evaluations": [
+      "domain-functional-operator"
+    ]
+  },
+  {
+    "id": "analysis-harmonic-approximation",
+    "title": "Harmonic approximation and projections",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/analysis-geometry.md",
+    "reference": "skills/math-prove/references/harmonic-approximation.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-harmonic-analysis",
+        "resources": [
+          "research-harmonic-analysis/references/domain-playbook.md",
+          "research-harmonic-analysis/references/method-selection.md",
+          "research-harmonic-analysis/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-approximation-theory",
+        "resources": [
+          "research-approximation-theory/references/domain-playbook.md",
+          "research-approximation-theory/references/method-selection.md",
+          "research-approximation-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-wavelet-analysis",
+        "resources": [
+          "research-wavelet-analysis/references/domain-playbook.md",
+          "research-wavelet-analysis/references/method-selection.md",
+          "research-wavelet-analysis/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "LeanAutoformalizationSkills-main",
+        "skill": "lean-learnings",
+        "resources": [
+          "skills/lean-learnings/references/advanced_analysis_patterns.md"
+        ]
+      }
+    ],
+    "scope": "Uniform Fejer approximation with an explicit bound, orthogonal projection, interpolation stability, and finite wavelet reconstruction obligations.",
+    "limits": "No arbitrary Fourier pointwise convergence theorem, universal compression rate, or wavelet basis construction.",
+    "evaluations": [
+      "domain-harmonic-approximation"
+    ]
+  },
+  {
+    "id": "analysis-real-complex-asymptotics",
+    "title": "Real and complex analytic estimates",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/analysis-geometry.md",
+    "reference": "skills/math-prove/references/real-complex-asymptotics.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-real-analysis",
+        "resources": [
+          "research-real-analysis/references/domain-playbook.md",
+          "research-real-analysis/references/method-selection.md",
+          "research-real-analysis/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-complex-analysis",
+        "resources": [
+          "research-complex-analysis/references/domain-playbook.md",
+          "research-complex-analysis/references/method-selection.md",
+          "research-complex-analysis/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "analyze-math-asymptotics",
+        "resources": [
+          "analyze-math-asymptotics/references/domain-playbook.md",
+          "analyze-math-asymptotics/references/method-selection.md",
+          "analyze-math-asymptotics/references/acceptance-cases.md"
+        ]
+      }
+    ],
+    "scope": "Limit/derivative gates, a residue contour with tail control, logarithm obstruction, geometric remainder, and boundary-scale integral estimate.",
+    "limits": "No unrestricted limit exchanges, general degenerate saddle asymptotics, or globally valid branch algebra.",
+    "evaluations": [
+      "domain-real-complex-asymptotics"
+    ]
+  },
+  {
+    "id": "analysis-topology-homotopy",
+    "title": "Topological constructions and homology",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/analysis-geometry.md",
+    "reference": "skills/math-prove/references/topology-homotopy.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-general-topology",
+        "resources": [
+          "research-general-topology/references/domain-playbook.md",
+          "research-general-topology/references/method-selection.md",
+          "research-general-topology/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-algebraic-topology",
+        "resources": [
+          "research-algebraic-topology/references/domain-playbook.md",
+          "research-algebraic-topology/references/method-selection.md",
+          "research-algebraic-topology/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-knot-theory",
+        "resources": [
+          "research-knot-theory/references/domain-playbook.md",
+          "research-knot-theory/references/method-selection.md",
+          "research-knot-theory/references/acceptance-cases.md"
+        ]
+      }
+    ],
+    "scope": "Compact-Hausdorff inverse, quotient continuity, cellular chains, and Fox-coloring obstruction with move identities.",
+    "limits": "No general classification of homotopy types or inference of equivalence from matching invariants.",
+    "evaluations": [
+      "domain-topology-homotopy",
+      "domain-knot-coloring"
+    ]
+  },
+  {
+    "id": "analysis-differential-geometry",
+    "title": "Differential and symplectic geometry",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/analysis-geometry.md",
+    "reference": "skills/math-prove/references/differential-geometry.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-differential-topology",
+        "resources": [
+          "research-differential-topology/references/domain-playbook.md",
+          "research-differential-topology/references/method-selection.md",
+          "research-differential-topology/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-differential-geometry",
+        "resources": [
+          "research-differential-geometry/references/domain-playbook.md",
+          "research-differential-geometry/references/method-selection.md",
+          "research-differential-geometry/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-riemannian-geometry",
+        "resources": [
+          "research-riemannian-geometry/references/domain-playbook.md",
+          "research-riemannian-geometry/references/method-selection.md",
+          "research-riemannian-geometry/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-symplectic-geometry",
+        "resources": [
+          "research-symplectic-geometry/references/domain-playbook.md",
+          "research-symplectic-geometry/references/method-selection.md",
+          "research-symplectic-geometry/references/acceptance-cases.md"
+        ]
+      }
+    ],
+    "scope": "Regular-level construction, upper-half-plane connection and curvature, Hamiltonian flow preservation, and explicit global-hypothesis checks.",
+    "limits": "No arbitrary manifold classification, global normal forms, or completeness from local calculations.",
+    "evaluations": [
+      "domain-differential-geometry"
+    ]
+  },
+  {
+    "id": "analysis-ode-dynamics-control",
+    "title": "ODEs, stability, and control",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/analysis-geometry.md",
+    "reference": "skills/math-prove/references/ode-dynamics-control.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-ordinary-differential-equations",
+        "resources": [
+          "research-ordinary-differential-equations/references/domain-playbook.md",
+          "research-ordinary-differential-equations/references/method-selection.md",
+          "research-ordinary-differential-equations/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-dynamical-systems",
+        "resources": [
+          "research-dynamical-systems/references/domain-playbook.md",
+          "research-dynamical-systems/references/method-selection.md",
+          "research-dynamical-systems/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-control-theory",
+        "resources": [
+          "research-control-theory/references/domain-playbook.md",
+          "research-control-theory/references/method-selection.md",
+          "research-control-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-optimal-control",
+        "resources": [
+          "research-optimal-control/references/domain-playbook.md",
+          "research-optimal-control/references/method-selection.md",
+          "research-optimal-control/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "analyze-bifurcations",
+        "resources": [
+          "analyze-bifurcations/references/domain-playbook.md",
+          "analyze-bifurcations/references/method-selection.md",
+          "analyze-bifurcations/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-stochastic-control",
+        "resources": [
+          "research-stochastic-control/references/playbook.md"
+        ]
+      }
+    ],
+    "scope": "Picard local construction, nonlinear global exponential stability, a feedback Lyapunov certificate, optimal integrator control, finite Bellman induction, and bifurcation gates.",
+    "limits": "No general nonlinear optimal control, continuous-state stochastic verification, arbitrary chaos proof, or generic normal-form classification.",
+    "evaluations": [
+      "domain-ode-dynamics-control"
+    ]
+  },
+  {
+    "id": "analysis-pde-variational",
+    "title": "Weak PDE and variational estimates",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/analysis-geometry.md",
+    "reference": "skills/math-prove/references/pde-variational.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-partial-differential-equations",
+        "resources": [
+          "research-partial-differential-equations/references/domain-playbook.md",
+          "research-partial-differential-equations/references/method-selection.md",
+          "research-partial-differential-equations/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-calculus-of-variations",
+        "resources": [
+          "research-calculus-of-variations/references/domain-playbook.md",
+          "research-calculus-of-variations/references/method-selection.md",
+          "research-calculus-of-variations/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-sobolev-spaces",
+        "resources": [
+          "research-sobolev-spaces/references/domain-playbook.md",
+          "research-sobolev-spaces/references/method-selection.md",
+          "research-sobolev-spaces/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-finite-element-methods",
+        "resources": [
+          "research-finite-element-methods/references/domain-playbook.md",
+          "research-finite-element-methods/references/method-selection.md",
+          "research-finite-element-methods/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-numerical-pde",
+        "resources": [
+          "research-numerical-pde/references/domain-playbook.md",
+          "research-numerical-pde/references/method-selection.md",
+          "research-numerical-pde/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-potential-theory",
+        "resources": [
+          "research-potential-theory/references/domain-playbook.md",
+          "research-potential-theory/references/method-selection.md",
+          "research-potential-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "LeanAutoformalizationSkills-main",
+        "skill": "lean-learnings",
+        "resources": [
+          "skills/lean-learnings/references/advanced_analysis_patterns.md"
+        ]
+      }
+    ],
+    "scope": "Coercive weak formulation, Neumann compatibility and gauge, exact variational sufficiency, heat uniqueness, Cea error bound, and a diffusion stencil stability estimate.",
+    "limits": "No general nonlinear PDE regularity, mixed-element stability theorem, or discretization convergence without its remaining approximation hypotheses.",
+    "evaluations": [
+      "domain-pde-variational"
+    ]
+  },
+  {
+    "id": "analysis-probability-stochastic",
+    "title": "Stochastic structure and finite constructions",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/probability-optimization.md",
+    "reference": "skills/math-prove/references/probability-stochastic.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-probability-theory",
+        "resources": [
+          "research-probability-theory/references/domain-playbook.md",
+          "research-probability-theory/references/method-selection.md",
+          "research-probability-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-stochastic-processes",
+        "resources": [
+          "research-stochastic-processes/references/domain-playbook.md",
+          "research-stochastic-processes/references/method-selection.md",
+          "research-stochastic-processes/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-branching-processes",
+        "resources": [
+          "research-branching-processes/references/domain-playbook.md",
+          "research-branching-processes/references/method-selection.md",
+          "research-branching-processes/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-percolation-theory",
+        "resources": [
+          "research-percolation-theory/references/domain-playbook.md",
+          "research-percolation-theory/references/method-selection.md",
+          "research-percolation-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-queueing-theory",
+        "resources": [
+          "research-queueing-theory/references/domain-playbook.md",
+          "research-queueing-theory/references/method-selection.md",
+          "research-queueing-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-financial-mathematics",
+        "resources": [
+          "research-financial-mathematics/references/domain-playbook.md",
+          "research-financial-mathematics/references/method-selection.md",
+          "research-financial-mathematics/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-ergodic-theory",
+        "resources": [
+          "research-ergodic-theory/references/playbook.md"
+        ]
+      }
+    ],
+    "scope": "Bounded stopping proof with failure at an unbounded time, branching minimal fixed point, degree-based nonpercolation bound, finite ergodic cycles, M/M/1 normalization, and finite pricing-measure distinction.",
+    "limits": "No arbitrary stochastic integral, continuous-time pricing, general queueing limit, or exact percolation threshold.",
+    "evaluations": [
+      "domain-probability-stochastic"
+    ]
+  },
+  {
+    "id": "analysis-statistics-learning",
+    "title": "Statistical inference and learning guarantees",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/probability-optimization.md",
+    "reference": "skills/math-prove/references/statistics-learning.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-mathematical-statistics",
+        "resources": [
+          "research-mathematical-statistics/references/domain-playbook.md",
+          "research-mathematical-statistics/references/method-selection.md",
+          "research-mathematical-statistics/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-bayesian-statistics",
+        "resources": [
+          "research-bayesian-statistics/references/domain-playbook.md",
+          "research-bayesian-statistics/references/method-selection.md",
+          "research-bayesian-statistics/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-causal-inference",
+        "resources": [
+          "research-causal-inference/references/domain-playbook.md",
+          "research-causal-inference/references/method-selection.md",
+          "research-causal-inference/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-time-series-analysis",
+        "resources": [
+          "research-time-series-analysis/references/domain-playbook.md",
+          "research-time-series-analysis/references/method-selection.md",
+          "research-time-series-analysis/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-statistical-learning-theory",
+        "resources": [
+          "research-statistical-learning-theory/references/playbook.md"
+        ]
+      }
+    ],
+    "scope": "Finite-class ERM excess-risk proof, Beta posterior normalization, dependent-mean variance, causal AR(1) moments, and conditional causal identification.",
+    "limits": "No infinite adaptive-class guarantee, universal dependence-aware inference, or empirical validation of identifying assumptions.",
+    "evaluations": [
+      "domain-statistics-learning"
+    ]
+  },
+  {
+    "id": "analysis-optimization-transport",
+    "title": "Optimization and transport certificates",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/probability-optimization.md",
+    "reference": "skills/math-prove/references/optimization-transport.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-optimization-theory",
+        "resources": [
+          "research-optimization-theory/references/domain-playbook.md",
+          "research-optimization-theory/references/method-selection.md",
+          "research-optimization-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-convex-analysis",
+        "resources": [
+          "research-convex-analysis/references/domain-playbook.md",
+          "research-convex-analysis/references/method-selection.md",
+          "research-convex-analysis/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-numerical-optimization",
+        "resources": [
+          "research-numerical-optimization/references/domain-playbook.md",
+          "research-numerical-optimization/references/method-selection.md",
+          "research-numerical-optimization/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-optimal-transport",
+        "resources": [
+          "research-optimal-transport/references/domain-playbook.md",
+          "research-optimal-transport/references/method-selection.md",
+          "research-optimal-transport/references/acceptance-cases.md"
+        ]
+      }
+    ],
+    "scope": "Convex KKT sufficiency, nonsmooth global lower bound, exact transport plan/potential certificate, descent inequality, and plan/map distinction.",
+    "limits": "No universal nonconvex optimizer, general transport-map regularity, or convergence of an unspecified implementation.",
+    "evaluations": [
+      "domain-optimization-transport"
+    ]
+  },
+  {
+    "id": "analysis-random-matrices-deviations",
+    "title": "Random matrices and rare-event estimates",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/probability-optimization.md",
+    "reference": "skills/math-prove/references/random-matrices-deviations.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-random-matrix-theory",
+        "resources": [
+          "research-random-matrix-theory/references/domain-playbook.md",
+          "research-random-matrix-theory/references/method-selection.md",
+          "research-random-matrix-theory/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-randomized-numerical-linear-algebra",
+        "resources": [
+          "research-randomized-numerical-linear-algebra/references/domain-playbook.md",
+          "research-randomized-numerical-linear-algebra/references/method-selection.md",
+          "research-randomized-numerical-linear-algebra/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-large-deviations",
+        "resources": [
+          "research-large-deviations/references/domain-playbook.md",
+          "research-large-deviations/references/method-selection.md",
+          "research-large-deviations/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "LeanAutoformalizationSkills-main",
+        "skill": "lean-learnings",
+        "resources": [
+          "skills/lean-learnings/references/advanced_analysis_patterns.md"
+        ]
+      }
+    ],
+    "scope": "Covariance trace mean/variance and Chebyshev, finite Bernoulli Chernoff bound, deterministic sketch residuals, and spatial-maximum cardinality factors.",
+    "limits": "No full bulk or edge spectral law, universal random-sketch guarantee, or full LDP from a one-sided estimate.",
+    "evaluations": [
+      "domain-random-matrices-deviations"
+    ]
+  },
+  {
+    "id": "analysis-applied-multiscale",
+    "title": "Applied invariants and multiscale equations",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/analysis-geometry.md",
+    "reference": "skills/math-prove/references/applied-multiscale.md",
+    "sources": [
+      {
+        "collection": "math-skills-main",
+        "skill": "research-continuum-mechanics",
+        "resources": [
+          "research-continuum-mechanics/references/domain-playbook.md",
+          "research-continuum-mechanics/references/method-selection.md",
+          "research-continuum-mechanics/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-mathematical-fluid-dynamics",
+        "resources": [
+          "research-mathematical-fluid-dynamics/references/domain-playbook.md",
+          "research-mathematical-fluid-dynamics/references/method-selection.md",
+          "research-mathematical-fluid-dynamics/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-mathematical-biology",
+        "resources": [
+          "research-mathematical-biology/references/domain-playbook.md",
+          "research-mathematical-biology/references/method-selection.md",
+          "research-mathematical-biology/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "research-reaction-diffusion-systems",
+        "resources": [
+          "research-reaction-diffusion-systems/references/domain-playbook.md",
+          "research-reaction-diffusion-systems/references/method-selection.md",
+          "research-reaction-diffusion-systems/references/acceptance-cases.md"
+        ]
+      },
+      {
+        "collection": "math-skills-main",
+        "skill": "analyze-perturbations",
+        "resources": [
+          "analyze-perturbations/references/domain-playbook.md",
+          "analyze-perturbations/references/method-selection.md",
+          "analyze-perturbations/references/acceptance-cases.md"
+        ]
+      }
+    ],
+    "scope": "Uniform composite approximation, finite-strain error identity, nondimensional fluid gates, admitted diffusion-instability mode, and globally invariant compartment simplex.",
+    "limits": "No empirical model validation, universal fluid smoothness, nonlinear pattern theorem, or unbounded-time approximation without its error proof.",
+    "evaluations": [
+      "domain-applied-multiscale"
+    ]
+  }
+]

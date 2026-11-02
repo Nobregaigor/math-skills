@@ -1,0 +1,78 @@
+[
+  {
+    "id": "logic-models-computability",
+    "title": "Logic, models, and computability",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/foundations.md",
+    "reference": "skills/math-prove/references/logic-models-computability.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-mathematical-logic", "resources": ["research-mathematical-logic/references/domain-playbook.md", "research-mathematical-logic/references/method-selection.md"]},
+      {"collection": "math-skills-main", "skill": "research-set-theory", "resources": ["research-set-theory/references/domain-playbook.md"]}
+    ],
+    "scope": "Finite-color countable compactness construction, semantic/syntactic distinction, effective halting reduction, encoding fidelity",
+    "limits": "No general decision procedure, independence campaign, or completeness proof for a chosen logic",
+    "evaluations": ["domain-logic-compactness"]
+  },
+  {
+    "id": "sets-types-transfinite",
+    "title": "Sets, cardinal maps, types, and transfinite constructions",
+    "entry": "math-prove",
+    "method": "skills/math-prove/methods/foundations.md",
+    "reference": "skills/math-prove/references/sets-types-transfinite.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-set-theory", "resources": ["research-set-theory/references/domain-playbook.md", "research-set-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-mathematical-logic", "resources": ["research-mathematical-logic/references/domain-playbook.md"]}
+    ],
+    "scope": "Explicit Cantor-Bernstein construction, quotient descent, well-founded/limit-stage and choice obligations",
+    "limits": "No forcing, inner-model, or large-cardinal construction; no exhaustive foundational equivalence catalog",
+    "evaluations": ["domain-cardinal-bijection"]
+  },
+  {
+    "id": "formal-domain-representations",
+    "title": "Formal domain representations and analytic transport",
+    "entry": "math-formalize",
+    "method": "skills/math-formalize/methods/lean.md",
+    "reference": "skills/math-formalize/references/domain-representations.md",
+    "sources": [
+      {"collection": "LeanAutoformalizationSkills-main", "skill": "lean-learnings", "resources": ["skills/lean-learnings/references/advanced_analysis_patterns.md", "skills/lean-learnings/references/Lean4_EuclideanSpace_Elaboration_Guide.md"]},
+      {"collection": "LeanAutoformalizationSkills-main", "skill": "lean-project-architecture", "resources": ["skills/lean-project-architecture/references/project-architecture.md"]}
+    ],
+    "scope": "Sup/Euclidean norm comparison, quotient and function-space interpretation, measurable and weak-formulation bridges",
+    "limits": "Mathlib routes require pinned-project validation; no compiled general PDE or measure-theory development",
+    "evaluations": ["domain-formal-norm-transport"]
+  },
+  {
+    "id": "formal-dependency-audit",
+    "title": "Formal proof dependencies, correspondence, and trust",
+    "entry": "math-formalize",
+    "method": "skills/math-formalize/methods/lean.md",
+    "reference": "skills/math-formalize/references/proof-dependencies-and-audit.md",
+    "sources": [
+      {"collection": "LeanAutoformalizationSkills-main", "skill": "lean-statement-audit", "resources": ["skills/lean-statement-audit/SKILL.md"]},
+      {"collection": "LeanAutoformalizationSkills-main", "skill": "build-proof-dependency-graph", "resources": ["skills/build-proof-dependency-graph/SKILL.md"]},
+      {"collection": "LeanAutoformalizationSkills-main", "skill": "lean-orchestrator", "resources": ["skills/lean-orchestrator/references/landing-guards.md"]},
+      {"collection": "math-skills-main", "skill": "audit-lean4-proofs", "resources": ["audit-lean4-proofs/SKILL.md"]},
+      {"collection": "math-skills-main", "skill": "formalize-math-proofs", "resources": ["formalize-math-proofs/SKILL.md"]}
+    ],
+    "scope": "AND/alternative prerequisites, exact-type consumption, hidden-premise and constant-scope audits, check/replay distinctions",
+    "limits": "No frozen-campaign database, custom kernel-replay executable, or universal trust-policy enforcement",
+    "evaluations": ["domain-formal-hidden-premise"]
+  },
+  {
+    "id": "formal-elaboration-regressions",
+    "title": "Formal elaboration and regression diagnosis",
+    "entry": "math-formalize",
+    "method": "skills/math-formalize/methods/lean.md",
+    "reference": "skills/math-formalize/references/elaboration-and-regressions.md",
+    "sources": [
+      {"collection": "LeanAutoformalizationSkills-main", "skill": "lean-elaboration", "resources": ["skills/lean-elaboration/SKILL.md"]},
+      {"collection": "LeanAutoformalizationSkills-main", "skill": "lean-learnings", "resources": ["skills/lean-learnings/references/Lean4_EuclideanSpace_Elaboration_Guide.md"]},
+      {"collection": "skills-main", "skill": "lean-mwe", "resources": ["skills/lean-mwe/SKILL.md"]},
+      {"collection": "skills-main", "skill": "lean-bisect", "resources": ["skills/lean-bisect/SKILL.md"]},
+      {"collection": "skills-main", "skill": "mathlib-build", "resources": ["skills/mathlib-build/SKILL.md"]}
+    ],
+    "scope": "Phase-specific experiments, semantics-preserving abbreviation case, failure-preserving minimization and valid bisection predicates",
+    "limits": "No toolchain install, assumed speedup, source compiler setup, or executed cross-version bisection",
+    "evaluations": ["domain-formal-regression-predicate"]
+  }
+]

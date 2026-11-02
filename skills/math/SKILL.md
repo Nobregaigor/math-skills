@@ -1,0 +1,22 @@
+---
+name: math
+description: "Solve mathematical problems, construct proofs, design algorithms, compute results, or formalize claims. Use for mathematical reasoning, including software questions that require mathematical guarantees."
+---
+
+# Choose a mathematical workflow
+
+Read the entry that addresses the current task:
+
+| Need | Entry |
+| --- | --- |
+| Formulate an ambiguous problem, investigate a claim, find counterexamples, search literature, or review a result | [math-solve](../math-solve/SKILL.md) |
+| Construct a deductive proof, existence argument, or sharp bound | [math-prove](../math-prove/SKILL.md) |
+| Design an algorithm and justify correctness or resource guarantees | [math-algorithms](../math-algorithms/SKILL.md) |
+| Perform symbolic or numerical calculations, experiments, or modeling | [math-compute](../math-compute/SKILL.md) |
+| Produce or repair a proof-assistant artifact or check a certificate | [math-formalize](../math-formalize/SKILL.md) |
+| Connect mathematical reasoning to software design, verification, debugging, or optimization | [math-code](../math-code/SKILL.md) |
+
+For work spanning several branches, start with math-solve. Follow the selected
+entry's links as the live obligation requires, carrying the user's target,
+assumptions, and evidence forward. Read only the relevant entry and supporting
+guides. Paths are relative to the file containing the link.

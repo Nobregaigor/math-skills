@@ -1,0 +1,178 @@
+[
+  {
+    "id": "graph-optimization",
+    "title": "Finite graph search, shortest-walk potentials, and flow-cut certificates",
+    "entry": "math-algorithms",
+    "method": "skills/math-algorithms/methods/design.md",
+    "reference": "skills/math-algorithms/references/graph-optimization.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-graph-theory", "resources": ["research-graph-theory/SKILL.md", "research-graph-theory/references/domain-playbook.md", "research-graph-theory/references/method-selection.md", "research-graph-theory/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "analyze-graphs-with-networkx", "resources": ["analyze-graphs-with-networkx/SKILL.md", "analyze-graphs-with-networkx/references/library-playbook.md", "analyze-graphs-with-networkx/scripts/graph_report.py"]}
+    ],
+    "scope": "BFS closure and reachability certificates, shortest-walk potential inequalities, target-relevant negative cycles, feasible flows with matching cuts, and operation-count distinctions.",
+    "limits": "No general matching, min-cost-flow, dynamic-graph, infinite-graph exploration, or full negative-cycle implementation; exact parsing and runtime refinement remain separate.",
+    "evaluations": ["alg-domain-graph-certificates", "alg-domain-negative-cycle-scope"]
+  },
+  {
+    "id": "dynamic-programming",
+    "title": "Sufficient state, subset sums, interval scheduling, and reconstruction",
+    "entry": "math-algorithms",
+    "method": "skills/math-algorithms/methods/design.md",
+    "reference": "skills/math-algorithms/references/dynamic-programming.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-mathematical-complexity", "resources": ["research-mathematical-complexity/references/domain-playbook.md", "research-mathematical-complexity/references/method-selection.md", "research-mathematical-complexity/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-combinatorics", "resources": ["research-combinatorics/SKILL.md", "research-combinatorics/references/domain-playbook.md", "research-combinatorics/references/method-selection.md", "research-combinatorics/references/acceptance-cases.md"]}
+    ],
+    "scope": "Complete include/exclude recurrences, state sufficiency, 0/1 update ordering, indexed counting, witness reconstruction, weighted interval scheduling, and binary-target pseudopolynomial cost.",
+    "limits": "No general treewidth decomposition algorithm, arbitrary cyclic dynamic program, or efficient solution to all subset-state problems; negative weights require changed subset-sum state bounds.",
+    "evaluations": ["alg-domain-subset-sum", "alg-domain-interval-schedule", "alg-domain-memo-encoding-audit"]
+  },
+  {
+    "id": "greedy-amortized",
+    "title": "Matroid exchange, spanning-tree exchange, and dynamic-array amortization",
+    "entry": "math-algorithms",
+    "method": "skills/math-algorithms/methods/design.md",
+    "reference": "skills/math-algorithms/references/greedy-amortized.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-matroid-theory", "resources": ["research-matroid-theory/SKILL.md", "research-matroid-theory/references/domain-playbook.md", "research-matroid-theory/references/method-selection.md", "research-matroid-theory/references/acceptance-cases.md", "research-matroid-theory/scripts/check_matroid.py"]},
+      {"collection": "math-skills-main", "skill": "research-mathematical-complexity", "resources": ["research-mathematical-complexity/references/method-selection.md"]}
+    ],
+    "scope": "Matroid prefix-rank proof of weighted greedy, basis versus independent-set weight conventions, Kruskal exchange, oracle costs, and a proved nonnegative potential for doubling-array insertions.",
+    "limits": "No arbitrary hereditary-family greedy guarantee, general matroid-intersection algorithm, deletion/shrink policy proof, or universal data-structure amortization framework.",
+    "evaluations": ["alg-domain-exchange-amortized"]
+  },
+  {
+    "id": "complexity-reductions",
+    "title": "Encoding-aware reductions, verifiers, and parameterized vertex cover",
+    "entry": "math-algorithms",
+    "method": "skills/math-algorithms/methods/analyze.md",
+    "reference": "skills/math-algorithms/references/complexity-reductions.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-mathematical-complexity", "resources": ["research-mathematical-complexity/SKILL.md", "research-mathematical-complexity/references/domain-playbook.md", "research-mathematical-complexity/references/method-selection.md", "research-mathematical-complexity/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-approximation-algorithms", "resources": ["research-approximation-algorithms/references/method-selection.md"]}
+    ],
+    "scope": "Bit/input encoding, NP-verifier obligations, explicit clause-occurrence CNF-to-clique equivalence, decision/counting separation, SAT self-reduction, and original edge-branching/forced-rule quadratic vertex-cover kernel proofs.",
+    "limits": "Does not establish source NP-hardness, a class separation, counting preservation, general fine-grained lower bounds, or kernels for arbitrary problems; vertex-cover branch assumes simple loopless graphs.",
+    "evaluations": ["alg-domain-clique-reduction", "alg-domain-vertex-cover-fpt", "alg-domain-memo-encoding-audit"]
+  },
+  {
+    "id": "approximation-randomization",
+    "title": "Feasible approximation, conditional expectation, and amplification",
+    "entry": "math-algorithms",
+    "method": "skills/math-algorithms/methods/analyze.md",
+    "reference": "skills/math-algorithms/references/approximation-randomization.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-approximation-algorithms", "resources": ["research-approximation-algorithms/SKILL.md", "research-approximation-algorithms/references/domain-playbook.md", "research-approximation-algorithms/references/method-selection.md", "research-approximation-algorithms/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-randomized-numerical-linear-algebra", "resources": ["research-randomized-numerical-linear-algebra/SKILL.md", "research-randomized-numerical-linear-algebra/references/domain-playbook.md", "research-randomized-numerical-linear-algebra/references/method-selection.md", "research-randomized-numerical-linear-algebra/references/acceptance-cases.md"]}
+    ],
+    "scope": "Unweighted maximal-matching vertex-cover factor two, weighted undirected max-cut half approximation by explicit conditional expectation, objective-sign regimes, and conditional/independent trial amplification.",
+    "limits": "No weighted vertex-cover solver, general LP/SDP rounding theorem, concentration guarantee, online-adversary theorem, or randomized sketch bound; those require their own hypotheses and algorithms.",
+    "evaluations": ["alg-domain-derandomized-cut"]
+  },
+  {
+    "id": "algebraic-algorithms",
+    "title": "Euclid, generalized CRT, modular powers, and exact evaluation",
+    "entry": "math-algorithms",
+    "method": "skills/math-algorithms/methods/design.md",
+    "reference": "skills/math-algorithms/references/algebraic-algorithms.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-number-theory", "resources": ["research-number-theory/SKILL.md", "research-number-theory/references/domain-playbook.md", "research-number-theory/references/method-selection.md", "research-number-theory/references/acceptance-cases.md", "research-number-theory/scripts/integer_tools.py"]},
+      {"collection": "math-skills-main", "skill": "research-computational-algebra", "resources": ["research-computational-algebra/references/domain-playbook.md"]}
+    ],
+    "scope": "Divisibility plus Bézout gcd checking, complete noncoprime CRT merge, binary modular-power invariant and zero/one regimes, Horner representation, and degree-limited polynomial-identity checks.",
+    "limits": "No fast multiplication implementation, general factorization/primality certificate suite, negative-exponent handling without inverses, or polynomial elimination solver.",
+    "evaluations": ["alg-domain-crt-power"]
+  },
+  {
+    "id": "geometric-algorithms",
+    "title": "Exact planar orientation and extreme-vertex convex hulls",
+    "entry": "math-algorithms",
+    "method": "skills/math-algorithms/methods/design.md",
+    "reference": "skills/math-algorithms/references/geometric-algorithms.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "research-computational-geometry", "resources": ["research-computational-geometry/SKILL.md", "research-computational-geometry/references/domain-playbook.md", "research-computational-geometry/references/method-selection.md", "research-computational-geometry/references/acceptance-cases.md", "research-computational-geometry/scripts/planar_geometry.py"]}
+    ],
+    "scope": "Exact determinant predicates, segment-degeneracy obligations, monotone-chain lower-envelope invariant, explicit duplicate/collinear policy, hull containment certificate, area, and coordinate bit cost.",
+    "limits": "No robust-predicate implementation for floating measurements, arrangement/sweep algorithm, higher-dimensional hull, or uncertainty-to-topology reconstruction theorem.",
+    "evaluations": ["alg-domain-planar-hull"]
+  },
+  {
+    "id": "exact-symbolic-smt",
+    "title": "Exact identities, symbolic branch preservation, and SMT query meaning",
+    "entry": "math-compute",
+    "method": "skills/math-compute/methods/experiment.md",
+    "reference": "skills/math-compute/references/exact-symbolic-smt.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "compute-with-sympy", "resources": ["compute-with-sympy/SKILL.md", "compute-with-sympy/references/library-playbook.md", "compute-with-sympy/scripts/calculate.py"]},
+      {"collection": "math-skills-main", "skill": "research-computational-algebra", "resources": ["research-computational-algebra/SKILL.md", "research-computational-algebra/references/domain-playbook.md", "research-computational-algebra/references/method-selection.md", "research-computational-algebra/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "solve-with-z3", "resources": ["solve-with-z3/SKILL.md", "solve-with-z3/references/playbook.md", "solve-with-z3/scripts/solve_smt.py"]}
+    ],
+    "scope": "Domain-preserving rational equations, exceptional parameter branches, explicit ideal-membership identity checking, integer witness enumeration, validity-by-negation, vacuity, and sat/unsat/unknown distinctions.",
+    "limits": "No implemented CAS/SMT adapter or parser, general symbolic-completeness algorithm, Gröbner producer, or proof-trace verification; library outputs require matching runtime/version checks.",
+    "evaluations": ["compute-domain-exact-smt"]
+  },
+  {
+    "id": "numerical-linear-optimization",
+    "title": "Linear error transfer, exact LP certificates, and solver-result interpretation",
+    "entry": "math-compute",
+    "method": "skills/math-compute/methods/experiment.md",
+    "reference": "skills/math-compute/references/numerical-linear-optimization.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "compute-with-numpy", "resources": ["compute-with-numpy/SKILL.md", "compute-with-numpy/references/library-playbook.md", "compute-with-numpy/scripts/analyze.py"]},
+      {"collection": "math-skills-main", "skill": "compute-with-scipy", "resources": ["compute-with-scipy/SKILL.md", "compute-with-scipy/references/library-playbook.md", "compute-with-scipy/scripts/numerical.py"]},
+      {"collection": "math-skills-main", "skill": "optimize-with-cvxpy", "resources": ["optimize-with-cvxpy/SKILL.md", "optimize-with-cvxpy/references/library-playbook.md", "optimize-with-cvxpy/scripts/example.py"]},
+      {"collection": "math-skills-main", "skill": "optimize-with-scip", "resources": ["optimize-with-scip/SKILL.md", "optimize-with-scip/references/playbook.md", "optimize-with-scip/scripts/solve_milp.py"]},
+      {"collection": "math-skills-main", "skill": "research-numerical-analysis", "resources": ["research-numerical-analysis/references/domain-playbook.md", "research-numerical-analysis/references/method-selection.md", "research-numerical-analysis/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "research-optimization-theory", "resources": ["research-optimization-theory/SKILL.md", "research-optimization-theory/references/domain-playbook.md", "research-optimization-theory/references/method-selection.md", "research-optimization-theory/references/acceptance-cases.md"]}
+    ],
+    "scope": "Structure-based linear method selection, exact residual-to-forward-error derivation, rational primal-dual LP verification and uniqueness, KKT role, incumbent/bound semantics, and arithmetic/bit-cost separation.",
+    "limits": "No installed numerical adapter, general conic/MINLP solver, validated floating error enclosure, or global nonconvex optimization procedure; numerical statuses remain qualified evidence.",
+    "evaluations": ["compute-domain-primal-dual", "compute-domain-infeasible-dual-audit"]
+  },
+  {
+    "id": "differential-equation-computation",
+    "title": "ODE step proofs, index-one DAE elimination, and exact 1D FEM construction",
+    "entry": "math-compute",
+    "method": "skills/math-compute/methods/experiment.md",
+    "reference": "skills/math-compute/references/differential-equation-computation.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "compute-with-scipy", "resources": ["compute-with-scipy/SKILL.md", "compute-with-scipy/references/library-playbook.md", "compute-with-scipy/scripts/numerical.py"]},
+      {"collection": "math-skills-main", "skill": "solve-differential-algebraic-equations", "resources": ["solve-differential-algebraic-equations/SKILL.md", "solve-differential-algebraic-equations/references/playbook.md", "solve-differential-algebraic-equations/scripts/linear_dae.py"]},
+      {"collection": "math-skills-main", "skill": "solve-pde-with-fenicsx", "resources": ["solve-pde-with-fenicsx/SKILL.md", "solve-pde-with-fenicsx/references/library-playbook.md", "solve-pde-with-fenicsx/scripts/example.py"]}
+    ],
+    "scope": "Backward-Euler scalar recurrence with a proved global ideal-arithmetic bound, constant invertible-block DAE elimination and initialization, manufactured 1D FEM stencil and nodal/interpolation error argument.",
+    "limits": "No general nonlinear/global-existence theorem, higher-index DAE implementation, multidimensional/adaptive FEM estimator, distributed solver adapter, or floating rounding certificate.",
+    "evaluations": ["compute-domain-fem-stencil"]
+  },
+  {
+    "id": "statistical-inverse-computation",
+    "title": "Regularized recovery, exact regression oracles, and conjugate posterior checks",
+    "entry": "math-compute",
+    "method": "skills/math-compute/methods/model.md",
+    "reference": "skills/math-compute/references/statistical-inverse-computation.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "solve-inverse-problems", "resources": ["solve-inverse-problems/SKILL.md", "solve-inverse-problems/references/domain-playbook.md", "solve-inverse-problems/references/acceptance-cases.md"]},
+      {"collection": "math-skills-main", "skill": "compute-with-numpy", "resources": ["compute-with-numpy/scripts/analyze.py"]},
+      {"collection": "math-skills-main", "skill": "analyze-data-with-statsmodels", "resources": ["analyze-data-with-statsmodels/SKILL.md", "analyze-data-with-statsmodels/references/library-playbook.md", "analyze-data-with-statsmodels/scripts/fit_ols.py"]},
+      {"collection": "math-skills-main", "skill": "infer-with-pymc", "resources": ["infer-with-pymc/SKILL.md", "infer-with-pymc/references/library-playbook.md", "infer-with-pymc/scripts/example.py"]}
+    ],
+    "scope": "Nullspace and Tikhonov uniqueness/bias derivation, exact OLS coefficients and orthogonality with conditional covariance, Beta-Bernoulli posterior oracle, and sampling/model/Monte-Carlo distinctions.",
+    "limits": "No general nonlinear inverse recovery, causal identification procedure, MCMC convergence certificate, production uncertainty pipeline, or installed fitting/sampling adapter.",
+    "evaluations": ["compute-domain-inverse-statistics"]
+  },
+  {
+    "id": "topology-graph-computation",
+    "title": "Finite boundary ranks, persistence pairing, and graph spectral checks",
+    "entry": "math-compute",
+    "method": "skills/math-compute/methods/experiment.md",
+    "reference": "skills/math-compute/references/topology-graph-computation.md",
+    "sources": [
+      {"collection": "math-skills-main", "skill": "compute-topology-with-gudhi", "resources": ["compute-topology-with-gudhi/SKILL.md", "compute-topology-with-gudhi/references/library-playbook.md", "compute-topology-with-gudhi/scripts/example.py"]},
+      {"collection": "math-skills-main", "skill": "analyze-graphs-with-networkx", "resources": ["analyze-graphs-with-networkx/SKILL.md", "analyze-graphs-with-networkx/references/library-playbook.md", "analyze-graphs-with-networkx/scripts/graph_report.py"]},
+      {"collection": "math-skills-main", "skill": "research-spectral-graph-theory", "resources": ["research-spectral-graph-theory/references/domain-playbook.md", "research-spectral-graph-theory/references/method-selection.md", "research-spectral-graph-theory/references/acceptance-cases.md"]}
+    ],
+    "scope": "Field-valued finite boundary matrices, Betti/rank formulas, explicit filtered-square bar pairing, coface/dimension coverage, Laplacian quadratic-form and exact finite-cycle spectral oracle.",
+    "limits": "No unknown-space reconstruction theorem, general persistence implementation, exact directed spectral connectivity criterion, or installed topology/graph adapter; truncation and library semantics remain explicit.",
+    "evaluations": ["compute-domain-filtered-square"]
+  }
+]

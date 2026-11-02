@@ -74,8 +74,9 @@ a new derivation of the dual conditions.
 
 ## Convex nonlinear and mixed-integer branches
 
-For a convex differentiable objective, feasible KKT data can certify a global
-optimum under the corresponding constraint conventions. Constraint
+For a convex differentiable objective with convex differentiable inequality
+constraints and affine equalities, feasible KKT data (multipliers of the
+correct sign, complementary slackness) certify a global optimum. Constraint
 qualifications govern necessity and strong-duality existence; they are
 different from checking a supplied sufficient certificate.
 

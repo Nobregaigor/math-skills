@@ -10,7 +10,7 @@ operations; it is neither an average over inputs nor a bound on every operation.
 | --- | --- |
 | Independent sets of a finite matroid | Augmentation/exchange and prefix rank |
 | Spanning forests | Cycle or cut exchange for a minimum spanning tree |
-| Intervals selected by earliest finish | Replace an optimum's first interval while preserving its suffix |
+| Unweighted interval scheduling (maximum count) by earliest finish | Replace an optimum's first interval while preserving its suffix |
 | An arbitrary hereditary family | Exchange may fail; construct a counterexample before claiming optimality |
 
 For a finite matroid, require the empty set, heredity, and augmentation:

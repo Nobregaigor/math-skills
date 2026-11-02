@@ -50,8 +50,9 @@ basis. Similarity and congruence preserve different structures.
   Over a general ring, inspect module hypotheses before importing field reasoning.
 - Solving `Ax=b` requires consistency. Uniqueness additionally requires control of
   the kernel in the chosen solution space. One residual equality supplies one solution.
-- Diagonalization requires more than an annihilating polynomial: check splitting
-  and the multiplicities or structural theorem actually being used.
+- An annihilating polynomial proves diagonalizability only when it splits over the
+  field into distinct linear factors; otherwise check multiplicities or the
+  structural theorem actually being used.
 - For real symmetric or complex Hermitian finite matrices, keep the correct adjoint
   and scalar field. General matrices may require generalized eigenspaces instead.
 - For representations, identify the acting object, scalar field, characteristic,
@@ -122,8 +123,8 @@ category, takes a functor category, or forms a large colimit.
   modulo the appropriate gcds and state the resulting modulus of uniqueness.
 - For Diophantine impossibility, a congruence or valuation obstruction can suffice.
   For existence, supply a construction or an applicable local-global theorem.
-- A descent proof needs a nonnegative integer measure that strictly decreases on
-  every smaller counterexample, while preserving all defining conditions.
+- A descent proof needs a nonnegative integer measure and a step sending every
+  counterexample to one of strictly smaller measure, preserving all defining conditions.
 - In number fields, distinguish the chosen order from the full ring of integers,
   and ideal factorization from element factorization. Units and class groups can
   obstruct conclusions suggested by integer examples.

@@ -48,7 +48,7 @@ indexed witness has exact sum seventeen. A checker need only check distinct
 valid indices and their sum; that checker does not prove unsuccessful search
 is complete without the recurrence proof.
 
-There are `(n+1)(T+1)` entries and constant many transitions per entry.
+There are `(n+1)(T+1)` entries and `O(1)` transitions per entry.
 Thus the full table uses `O(nT)` Boolean/word operations and memory. This is
 pseudopolynomial in binary input length: `T` can be exponential in `log T`.
 Large-integer arithmetic and addressing require their own bit-cost model.

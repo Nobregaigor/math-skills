@@ -104,8 +104,8 @@ control geometric points or behavior after field extension.
 
 ## Failure cases and verification
 
-Replacing `I` by its radical preserves an affine zero set over an algebraically
-closed field, while it can change the scheme. Replacing a base field by its
+Replacing `I` by its radical preserves the affine zero set over any field (the
+Nullstellensatz is needed only for the converse), while it can change the scheme. Replacing a base field by its
 algebraic closure can add points and split factors. Track both operations.
 
 Finite algebraic certificates include inverse ring maps, ideal-combination

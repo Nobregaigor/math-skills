@@ -64,7 +64,7 @@ all eigenvalues by `c` without changing connectivity.
 
 ## Variational bounds and discrete rounding
 
-For a connected graph with `n>=2`, the second eigenvalue satisfies the minimum
+For a connected graph with `n>=2`, the second eigenvalue equals the minimum
 Rayleigh quotient over nonzero vectors orthogonal to constants. To apply it,
 use the symmetric real spectral theorem and normalize with the same norm.
 On a disconnected graph the minimum can be zero even after removing the

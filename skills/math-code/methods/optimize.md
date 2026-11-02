@@ -38,8 +38,8 @@ Establish two independent acceptance claims:
   maintenance, and retained-state costs when they affect that regime.
 
 A smaller asymptotic bound is not a measured speedup. A faster sample is not
-a universal bound. If proof is needed, send the exact obligation to
-[formalization](../../math-formalize/SKILL.md); keep measurement claims separate.
+a universal bound. If a machine-checked proof is required, send the exact obligation
+to [formalization](../../math-formalize/SKILL.md); keep measurement claims separate.
 
 ## Accept, revise, or reject
 

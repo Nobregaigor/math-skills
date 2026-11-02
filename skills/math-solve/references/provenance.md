@@ -20,7 +20,7 @@ MIT, copyright 2025 Lean 4 Theorem Proving Skill Contributors. This is
 secondary provenance, rather than a fourth independently inspected snapshot.
 
 Third-party skill bodies and helper code were not copied into this bundle.
-The new design consolidates the workflows into six discoverable entries,
+The new design consolidates the workflows into a `math` router and six workflow entries,
 linked methods, and conditional references, without source-specific release
 or orchestration machinery. Source inventories and evaluation records travel
 with the repository; these instructions do not depend on those records.

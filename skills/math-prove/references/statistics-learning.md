@@ -73,8 +73,8 @@ the posterior is Beta with parameters `a+k,b+n-k`. Its predictive success
 probability is the posterior mean `(a+k)/(a+b+n)`, obtained by integrating
 the next conditional Bernoulli probability over the posterior.
 
-An improper prior must be normalized after seeing the actual data, rather
-than treated as an existing probability measure. Posterior propriety does
+With an improper prior, check that the posterior kernel for the actual data
+has a finite normalizer; the prior itself is not a probability measure. Posterior propriety does
 not automatically define a Bayes factor under arbitrary prior scaling.
 A posterior credible probability is conditional on the observed data and
 chosen model; a confidence-coverage claim instead quantifies over datasets
@@ -113,8 +113,9 @@ E[Y(t)] = E_Z E[Y(t)|Z]
         = E_Z E[Y|T=t,Z].
 ```
 
-The first step is total expectation, the second uses exchangeability, and
-the last uses consistency and observed support. If treatment is deterministic
+The first step is total expectation, the second uses exchangeability with
+positivity (so `T=t` has positive conditional probability), and the last
+uses consistency. If treatment is deterministic
 in a stratum, the missing conditional mean is not supplied by regression fit.
 Adding mediators, colliders, or post-treatment variables indiscriminately can
 change the estimand or invalidate exchangeability.

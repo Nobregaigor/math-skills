@@ -33,14 +33,15 @@ examples before expanding routine details.
 
 Choose a proof architecture that exposes the needed information:
 
-- **Induction:** identify the well-founded object; generalize state that
-  changes recursively. Establish base cases and a step covering every constructor.
+- **Induction:** identify the well-founded object; generalize any parameter
+  that varies between hypothesis and step. Establish base cases and a step covering every
+  constructor, or for well-founded induction assume the claim for all smaller elements.
 - **Invariant or conservation law:** define the state and prove initialization,
   preservation, and how the terminal condition yields the claim.
 - **Contradiction or minimal counterexample:** negate the exact target; justify
   existence of a minimal obstruction before using minimality.
 - **Construction:** give a witness and verify every required property. An
-  existence theorem using choice is not automatically an executable algorithm.
+  existence proof using choice or excluded middle is not automatically an algorithm.
 - **Equivalence or classification:** prove each direction and verify that
   maps descend to any quotient. Prove inverse laws at the requested equality.
 - **Local-to-global:** identify the gluing or compactness theorem and its

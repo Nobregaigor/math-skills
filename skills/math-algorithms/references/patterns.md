@@ -52,7 +52,8 @@ cycle can make a shortest-walk optimum unbounded below.
 
 For flow or matching, prove feasibility preservation and the augmenting or
 optimality characterization. A feasible flow alone certifies an attained
-value, not maximality. A matching cut or suitable dual object can certify it.
+value, not maximality. A cut whose capacity equals the flow value, or a
+suitable dual object, certifies it.
 
 ## Search, branch and bound, enumeration
 

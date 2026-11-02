@@ -12,9 +12,10 @@ constructions. Apply the [shared contract](../../math-solve/references/contract.
 Keep the object theory separate from metatheoretic reasoning about it. State
 the language, foundational assumptions, and encoding needed by the conclusion.
 For a semantic argument, construct and verify the model; for a computability
-argument, give an effective transformation and prove its simulation equivalence.
+argument, give a total computable transformation and prove its simulation equivalence.
 For a cardinal comparison, give the maps and their actual injectivity or
-surjectivity properties before invoking cardinal arithmetic.
+surjectivity properties before invoking cardinal arithmetic; reversing a
+surjection into an injection uses choice in general.
 
 The [foundations overview](../references/logic-and-foundations.md) is useful
 when checking multiple interpretations. For finite formula calculations,

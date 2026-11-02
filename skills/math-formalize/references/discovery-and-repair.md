@@ -60,8 +60,9 @@ Inspect all generated goals. Clearing denominators introduces nonzero
 conditions; a numerical decision proves the closed proposition presented to it,
 not a stronger universally quantified statement.
 
-Native evaluation or reflection may alter trust dependencies. Check its role in
-the selected version when that matters to the assurance claim.
+`native_decide` and other compiler-backed evaluation add a compiler-trust axiom
+to `#print axioms`; kernel `decide` itself adds none. Check the selected version's
+report when that matters to the assurance claim.
 
 ## Repair performance with evidence
 

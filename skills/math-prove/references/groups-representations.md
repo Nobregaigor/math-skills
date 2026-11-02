@@ -91,7 +91,8 @@ at zero. A global logarithm, surjectivity, or injectivity requires separate work
 The additive line and the circle have isomorphic one-dimensional Lie algebras
 but different global topology. For integration of Lie-algebra maps, check the
 connected simply connected source hypotheses of the theorem being applied;
-descent to a quotient also requires the discrete kernel to act trivially.
+descent to a quotient also requires the lifted homomorphism to be trivial on
+the discrete kernel.
 
 For finite symmetric generating sets `S,T`, express each `S` generator as a
 `T` word and take the maximum length `A`; then `length_T(g)<=A length_S(g)`.

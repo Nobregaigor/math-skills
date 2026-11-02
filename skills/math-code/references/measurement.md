@@ -27,7 +27,10 @@ end-to-end and component measurements.
 ## Interpret without expanding scope
 
 Report absolute values, units, comparison statistic, variability, and workload
-regime needed to assess the conclusion. A ratio without its baseline can hide
+regime needed to assess the conclusion. Separate spreads per variant do not
+establish a difference; use an interval or test on the paired or interleaved
+difference itself. Closed-loop load generators can hide queueing delay in tail
+latency (coordinated omission). A ratio without its baseline can hide
 an irrelevant improvement. Sample percentiles need enough observations for the
 claimed tail behavior. Avoid universal or asymptotic claims from finite timings.
 

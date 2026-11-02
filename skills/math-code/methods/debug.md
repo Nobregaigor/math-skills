@@ -33,7 +33,9 @@ it is not by itself evidence of a runtime bug.
 When code repair is in scope, fix the cause at the shared implementation point
 and check affected callers. Preserve error handling and valid-input behavior.
 Retain a regression check that fails on the original and passes on the repair,
-then run the affected project's checks. A model-only correction does not repair
+then run the affected project's checks. For an intermittent failure, make that
+check deterministic (fixed seed or forced schedule) or compare failure rates
+over enough runs to detect the original rate. A model-only correction does not repair
 external code; re-establish the relevant correspondence.
 
 Return the minimal failure, causal explanation and evidence, repair when

@@ -14,10 +14,15 @@ selected endpoints leaves other mutation paths outside its coverage.
 
 For each implementation operation, explain how its concrete steps realize an
 abstract transition. A sequential model needs justified atomicity or interference
-control before it covers concurrent requests. If linearizability is required,
-identify an allowed point between invocation and response where each operation
-takes effect and justify the resulting legal sequential history. State the
-runtime memory and transaction assumptions rather than assuming source order.
+control before it covers concurrent requests. Linearizability requires every concurrent history
+(after completing or dropping pending operations) to have a legal sequential
+history that preserves real-time order. Fixed linearization points between
+invocation and response are a sufficient proof technique, not the definition;
+some correct objects need points that depend on later events. State the
+runtime memory and transaction assumptions rather than assuming source order:
+order conflicting accesses by happens-before (locks, or atomics with stated
+memory orders), not by interleaving source statements. In C/C++ a data race on
+a non-atomic location is undefined behavior.
 
 Safety says forbidden states are not reached. Liveness says progress eventually
 occurs and may require fairness, delivery, or availability assumptions. A bounded

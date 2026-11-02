@@ -112,8 +112,9 @@ data, giving fixed-parameter time `O(2^k*(n+m))` for straightforward copying.
 
 A useful preprocessing rule is forced selection: if `degree(v)>k`, every
 size-at-most-`k` cover contains `v`, since excluding it requires all its
-distinct neighbors. Remove `v`, record it for reconstruction, decrement `k`,
-and reapply rules using the updated graph and budget. Remove isolated vertices.
+distinct neighbors. Remove `v`, record it for reconstruction, decrement `k`
+(a negative budget proves NO), and reapply rules using the updated graph and
+budget. Remove isolated vertices.
 If the remaining graph has maximum degree at most the remaining `k`, any
 `k`-vertex cover meets at most `k^2` edges. Thus `m>k^2` proves NO. Otherwise
 there are at most `2m<=2k^2` nonisolated vertices, yielding an equivalent

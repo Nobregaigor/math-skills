@@ -10,7 +10,7 @@ first-order theories or supply an independence proof for a particular set theory
 | Target | Construction | Decisive check |
 | --- | --- | --- |
 | Semantic consequence | Arbitrary model and assignment satisfying premises | Conclusion follows in that same interpretation |
-| Nonderivability | Countermodel plus soundness | The model satisfies every axiom actually used |
+| Nonderivability | Countermodel plus soundness | The model satisfies every axiom of the theory and falsifies the target |
 | Infinite satisfying object | Compactness or finitely branching tree | Every finite constraint system is satisfiable |
 | Decision procedure | Total effective evaluator | Both answer directions and termination |
 | Undecidability | Computable reduction from a known undecidable task | Correct direction, equivalence, effective translation |

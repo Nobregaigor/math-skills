@@ -54,8 +54,6 @@ only the parts that help.
 
 ## Writing rules
 
-These follow the "wait, re-pitch that" style: plain, short, consistent.
-
 - Use short sentences. One idea per sentence. Use active voice and everyday
   words. Avoid idioms and figures of speech that do not translate.
 - Pick one word for each idea and keep it. Do not rotate synonyms; a changed
@@ -67,12 +65,9 @@ These follow the "wait, re-pitch that" style: plain, short, consistent.
   "the allowed error" for ε, "the distance between x and a" for |x − a|, "the
   sum of the list" for Σ. Give the thing a short plain name once, then use that
   name every time. Introduce the name inline where the idea first appears; do
-  not open with a list of symbols, which makes the reader learn the notation
-  first. Do not quote the original symbols even in headings or step labels.
-  Keep a symbol in the body only if the reader must see it to
-  follow the step, such as a formula they will meet in a textbook, and then say
-  what it means right there. Put the exact symbolic statement in the optional
-  "Exact version", with each symbol explained.
+  not open with a list of symbols. Outside the "Exact version", headings and
+  step labels included, keep a symbol only if the reader must see it, such as
+  a formula they will meet in a textbook, and say what it means right there.
 - Say what a result is, then why it holds. Do not open with notation.
 - Keep exact numbers, bounds, and conditions. Say "for every" as "in every case",
   never "usually". Say "there exists" as "at least one", never "some".

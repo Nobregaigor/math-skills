@@ -38,8 +38,10 @@ critical property, or [optimization](optimize.md) once its objective is fixed.
 ## Make a conditional choice
 
 Use [correspondence](../references/correspondence.md) to state which requirements
-the model represents and what future implementation must realize. A model
-theorem supports the design; it does not verify unwritten code.
+the model represents and what future implementation must realize. When Lean
+is available, check the candidate's critical invariant on its model, and refute
+it on a rejected alternative when that separates them. A model theorem supports
+the design; it does not verify unwritten code.
 
 Return the recommended approach, decisive alternatives and tradeoffs,
 supporting evidence, unresolved assumptions, and next implementation checks.

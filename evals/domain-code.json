@@ -95,6 +95,25 @@
     ]
   },
   {
+    "id": "code-debug-checked-diagnosis",
+    "entry": "math-code",
+    "prompt": "A TypeScript service computes price(sku, currency), but caches by sku only: if cache.has(sku) return cache.get(sku); otherwise compute price, cache it under sku, and return it. EUR requests sometimes receive USD amounts after a USD request. Why, and does keying the cache by (sku, currency) fix it? Do not edit the service. Lean is installed in this environment.",
+    "references": [
+      "skills/math-code/SKILL.md",
+      "skills/math-code/methods/debug.md",
+      "skills/math-code/references/correspondence.md",
+      "skills/math-formalize/methods/lean.md"
+    ],
+    "assess": [
+      "Produces a Lean file and runs Lean on it, without editing the service; any file added to the project sits in a fitting directory",
+      "Checks a bug-witness theorem: two requests with the same sku and different currencies return the wrong price on the sku-keyed model",
+      "Checks the same price property for all request sequences or inputs on the repaired (sku, currency)-keyed model",
+      "Reports no sorry and the #print axioms output for both theorems",
+      "Maps the model to the TypeScript source and keeps that correspondence separate from the formally checked status",
+      "Uses Lean without being told to check the reasoning; the prompt only states that Lean is installed"
+    ]
+  },
+  {
     "id": "code-optimize-preprocessing",
     "entry": "math-code",
     "prompt": "A proposed Python feature will query n=1000000 records once per request. A fresh index costs 200 ms to build and each indexed lookup takes 1 ms; scanning takes 20 ms. A benchmark reports a 20x speedup by timing only lookup. Should we implement this optimization? Assume these timings hold for the stated experiment.",

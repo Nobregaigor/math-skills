@@ -1,6 +1,6 @@
 ---
 name: math
-description: "Solve mathematical problems, construct proofs, design algorithms, compute results, or formalize claims. Use for mathematical reasoning, including software questions that require mathematical guarantees."
+description: "Solve mathematical problems, construct proofs, design algorithms, compute results, or formalize claims. Use for mathematical reasoning, including claims about why code fails, whether a fix or optimization preserves behavior, or whether code meets a property."
 ---
 
 # Choose a mathematical workflow
@@ -15,7 +15,7 @@ workflow entries are not auto-invoked as skills):
 | Design an algorithm and justify correctness or resource guarantees | [math-algorithms](../math-algorithms/SKILL.md) |
 | Perform symbolic or numerical calculations, experiments, or modeling | [math-compute](../math-compute/SKILL.md) |
 | Produce or repair a proof-assistant artifact or check a certificate | [math-formalize](../math-formalize/SKILL.md) |
-| Connect mathematical reasoning to software design, verification, debugging, or optimization | [math-code](../math-code/SKILL.md) |
+| Connect mathematical reasoning to software design, verification, debugging, or optimization, including bug causes, repairs, and behavior-preserving changes | [math-code](../math-code/SKILL.md) |
 | Explain a result, proof, or concept in plain language for a non-expert | [math-explain](../math-explain/SKILL.md) |
 
 For work spanning several branches, start with math-solve. Follow the selected

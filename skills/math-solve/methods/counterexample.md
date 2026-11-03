@@ -56,5 +56,6 @@ the specified order and search coverage.
 Return the explicit witness, premise checks, failed conclusion, and the
 scope of any search. Suggest a corrected statement separately when supported.
 For a theorem that survives the search, return to
-[proof construction](../../math-prove/methods/construct.md); survival is evidence
-for exploration, not a proof.
+[proof construction](../../math-prove/methods/construct.md) with a different
+architecture than the one that failed, using what the search revealed;
+survival is evidence for exploration, not a proof.

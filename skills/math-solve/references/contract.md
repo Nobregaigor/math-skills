@@ -34,7 +34,7 @@ Assign status to each material claim, rather than one label to a whole project.
 | Certified | A particular input and certificate accepted by a checker whose soundness is established for the stated property; identify how it was established |
 | Formally checked | The exact declaration checked by the named proof assistant, with relevant assumptions and check coverage recorded |
 | Refuted | A verified instance satisfying all premises and violating the conclusion |
-| Unresolved | The specified obligation remains open after the reported work |
+| Unresolved | The specified obligation remains open after the routes recorded under [route exploration](#route-exploration), each with the step where it broke |
 
 Record mixed assurance honestly. A formal checker theorem plus an unchecked
 parser does not verify the whole input pipeline. A proved finite theorem
@@ -98,5 +98,29 @@ Distinguish prerequisites that must all hold from alternative proof routes.
 An unproved lemma remains an obligation wherever it is used. If tasks are
 delegated using capabilities authorized by the host, send the same claim
 identity and require evidence at the same standard on return.
+
+## Route exploration
+
+One failed attempt is evidence about that route, not about the problem.
+When a route fails, record the route and the exact step where it broke, then
+try a genuinely different one: another architecture or mechanism from the
+method's list, a change of representation (dual, generating function,
+complement, quotient), a strengthened or generalized statement, a special
+case or small instance to compute, or a known result found through literature
+search. A variant of the same idea does not count. Each new route should
+either avoid the recorded failure point or attack it directly.
+
+Report `Unresolved` only when one of these holds:
+
+- about three distinct routes have failed (fewer when the problem is routine
+  and the obstruction is evident);
+- two routes broke at the same obstruction, which then becomes the finding:
+  attack it with a counterexample or literature search, or report it as the
+  missing step;
+- a counterexample, or the user's scope or time limit, ends the search.
+
+Return the routes tried and where each broke. Loading only the needed guides
+limits what you read, not how many approaches you consider. This rule governs
+effort only: it never permits presenting an incomplete argument as proved.
 
 For redistribution, retain the bundle's [provenance and license](provenance.md).

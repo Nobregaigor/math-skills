@@ -57,7 +57,8 @@ mutual-induction argument closes the cycle.
 When crossing a link, carry the exact claim, assumptions, available evidence,
 and unresolved obligation. Read the shared contract only if it is not already
 loaded. Return the result to the calling workflow; do not restart routing.
-If a route repeats without new evidence, change the hypothesis or method.
+If a route repeats without new evidence, change the hypothesis or method;
+the contract's route exploration rule says when to stop.
 
 ## Work toward a result
 
@@ -67,9 +68,12 @@ For a long task, maintain a short claim ledger using the shared contract;
 for a short one, keep that information in the answer rather than adding files.
 
 If the statement is false, present a verified counterexample and explain
-which premise would repair it. If it remains unresolved, return the strongest
-established partial result and identify the exact missing step. A time limit,
-failed solver, or unsuccessful search is a work status, not a theorem.
+which premise would repair it. If it remains unresolved after the contract's
+route exploration, return the strongest established partial result, the
+routes tried and where each broke, and the exact missing step. A time limit,
+failed solver, or unsuccessful search is a work status, not a theorem; so is a
+single failed route. Stopping after one route is an effort failure, just as
+overclaiming is an honesty failure; avoid both.
 
 Finish with the answer, its assumptions, the supporting argument or artifact,
 and the scope of verification. Match the output to the user's request. If the user is not an expert, or

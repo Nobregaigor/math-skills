@@ -26,7 +26,8 @@ For a nontrivial optimized method, find a simple specification or exhaustive
 construction against which it can be reasoned about. This is a proof model,
 not a requirement to run infeasible exhaustive searches.
 
-Choose a pattern from [design and cost patterns](../references/patterns.md).
+Start with a pattern from [design and cost patterns](../references/patterns.md);
+if it fails, record why and try another.
 For a substantive construction, select its focused reference directly:
 
 | Construction | Reference |

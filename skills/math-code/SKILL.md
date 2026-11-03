@@ -21,8 +21,30 @@ Select the method for the current objective:
 
 Methods select focused references only when their conditions apply. For
 requirements/model fidelity or implementation coverage, read
-[correspondence](references/correspondence.md). Lean is optional; select tools
-from the actual project rather than assuming a translator or profiler exists.
+[correspondence](references/correspondence.md). Select tools from the actual
+project rather than assuming a translator or profiler exists.
+
+## Check reasoning in Lean when available
+
+A claim that quantifies over inputs or states, or asserts a cause, repair,
+equivalence, or invariant, is a reasoning claim. When `lean` or `lake` is
+available, state each material reasoning claim as a theorem over an explicit
+model of the code read from source, and check it through
+[math-formalize](../math-formalize/SKILL.md). Use core Lean or `Std`. By
+default, write the model as a scratch file outside the user's project. Add it to
+the project when a lasting check is useful, placing it where the project's
+layout puts such files (an existing Lean package or a verification or test
+directory) and wiring it into that directory's build or check commands.
+Use the theorem shapes in [correspondence](references/correspondence.md#check-the-reasoning).
+
+The theorem must distinguish the cases it concerns: the property is refuted on
+the failing or original model and proved on the repaired or candidate model.
+A theorem that also holds for the buggy model does not support the diagnosis.
+Lean checks the inference about the model; model fidelity to the source remains
+a correspondence claim with its own status.
+
+Measured claims stay Observed. Without Lean, give the informal argument and
+report the claim as not formally checked.
 
 ## Navigate by obligation
 
@@ -46,5 +68,6 @@ Scale recording to the task; a short answer can carry this information.
 
 A proved model, tested implementation correspondence, and measured speedup
 have different evidence statuses. Before implementation, retain source and
-execution correspondence as future obligations. General coding work without
-a mathematical question does not require this workflow.
+execution correspondence as future obligations. Coding work that makes no
+claim about a cause, repair, equivalence, invariant, or resource bound does not
+require this workflow.

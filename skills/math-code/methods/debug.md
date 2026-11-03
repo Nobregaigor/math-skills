@@ -23,6 +23,9 @@ for rounding and instability. For a performance regression, use
 
 Form competing hypotheses when the cause is uncertain. Choose a distinguishing
 prediction or experiment, inspect its result, and update the explanation.
+Check the accepted cause as a bug-witness theorem over a model of the failing
+code, and the repair as the violated property proved on the repaired model
+(see [check the reasoning](../references/correspondence.md#check-the-reasoning)).
 Use [counterexample search](../../math-solve/methods/counterexample.md) to test
 an invariant and [verification](verify.md) to establish a proposed correction.
 A Lean elaboration failure belongs in [formal proof repair](../../math-formalize/references/discovery-and-repair.md);

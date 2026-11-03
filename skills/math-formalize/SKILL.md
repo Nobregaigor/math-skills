@@ -21,7 +21,7 @@ assurance. Distinguish proving the statement, checking a proposed certificate,
 and establishing that the formal statement matches the original mathematics.
 
 Formalization is useful when a checked guarantee is requested or needed by the
-task. Match the user's chosen proof assistant and existing project. Retain an
+task, including a reasoning claim handed off by [math-code](../math-code/SKILL.md). Match the user's chosen proof assistant and existing project. Retain an
 informal proof as such when formal checking is outside the requested scope.
 
 | Situation | Method |

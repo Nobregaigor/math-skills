@@ -46,8 +46,9 @@ source translation, verified components, output certificates, and system models.
 Certificate checking is a branch of verification, not a separate entry.
 
 The workflow is language-independent; it discovers the actual source and runtime
-semantics rather than assuming a universal translator. Lean and other provers
-remain optional. Model guarantees, implementation correspondence, resource
+semantics rather than assuming a universal translator. Lean is not required,
+but when installed, reasoning claims about code are checked as theorems over
+models of the source. Model guarantees, implementation correspondence, resource
 bounds, and measured improvements retain separate evidence statuses. Before
 code exists, implementation correspondence remains a future obligation.
 
@@ -146,7 +147,10 @@ Examples:
 - “Use math-code to diagnose this failure and validate the repair.”
 - “Use math-code to reduce peak memory while preserving the API behavior.”
 
-Lean is optional. The included Lean certificate uses `Std`; substantive Mathlib
+When Lean is installed, math-code checks reasoning claims about code (causes,
+repairs, preserved behavior, invariants) as Lean theorems over models read from
+source, using core Lean or `Std`. Without Lean, those claims are reported as not
+formally checked. The included Lean certificate uses `Std`; substantive Mathlib
 work uses the target project's compatible toolchain and dependencies. Other
 proof assistants use their existing project workflow; only Lean has a concrete
 adapter and compiled example here.

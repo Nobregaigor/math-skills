@@ -31,7 +31,8 @@ Work backward from the conclusion and forward from the premises until the
 missing bridge is explicit. Test that bridge on degenerate and adversarial
 examples before expanding routine details.
 
-Choose a proof architecture that exposes the needed information:
+Start with the proof architecture most likely to expose the needed
+information. The list is also the fallback menu: when one fails, take another.
 
 - **Induction:** identify the well-founded object; generalize any parameter
   that varies between hypothesis and step. Establish base cases and a step covering every
@@ -51,7 +52,9 @@ Choose a proof architecture that exposes the needed information:
 
 When the bridge needs another theorem, use
 [literature search](../../math-solve/methods/literature.md) and retain its exact
-hypotheses. When a suspected bridge fails, use
+hypotheses. When a bridge fails, first ask whether the route or the claim is at
+fault. If the obstruction is specific to the route, try another architecture
+with the recorded failure point in view. If the bridge itself looks false, use
 [counterexample search](../../math-solve/methods/counterexample.md) rather than
 adding the desired conclusion as a premise.
 
@@ -69,8 +72,10 @@ Read the finished argument at the original quantifier order and generality.
 Check exceptional cases, nonempty domains, strict versus weak inequalities,
 and any constant that accidentally acquired extra dependencies.
 
-Return a complete proof when obtained. Otherwise isolate the strongest proved
-lemma and the unresolved bridge. Finish through
+Return a complete proof when obtained. If an architecture fails, record where
+it broke and try another from the list above, following the contract's route
+exploration rule. Only then isolate the strongest proved lemma, the routes
+tried, and the unresolved bridge. Finish through
 [review](../../math-solve/methods/review.md) when a separate audit is needed.
 
 For a theorem intended to cover a program, return its exact assumptions and

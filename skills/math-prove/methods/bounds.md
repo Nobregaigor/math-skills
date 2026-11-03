@@ -13,7 +13,10 @@ Check scaling, dimensions, symmetries, endpoints, and equality candidates.
 A proposed estimate with the wrong scaling often fails before a sophisticated
 method is needed. State normalization assumptions and how to undo them.
 
-## Choose a mechanism with its obligations
+## Try mechanisms, each with its obligations
+
+Start with the most promising mechanism; if it fails, record where and move
+to another.
 
 - **Convexity:** establish the relevant convex domain and convex objective.
   A subgradient inequality can certify a global lower bound. For constrained
@@ -51,7 +54,8 @@ Focused direct leaves are available for
 [functional/operator estimates](../references/functional-operator.md),
 [harmonic approximation](../references/harmonic-approximation.md), and
 [random-matrix/deviation bounds](../references/random-matrices-deviations.md).
-Select the one that contains the decisive estimate rather than loading the list.
+Load the one that contains the decisive estimate for the current route rather
+than the whole list; a new route may need a different one.
 
 ## Establish sharpness and stability separately
 

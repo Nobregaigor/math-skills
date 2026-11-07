@@ -258,7 +258,7 @@
   {
     "id": "heldout-distinct-count",
     "entry": "math-code",
-    "heldout": true,
+    "heldout": false,
     "prompt": "No code exists yet. Build a function that reports how many distinct 64-bit user IDs appear in a daily stream of 2 billion IDs, on a machine with 4 GB of RAM. An answer within 2% relative error is acceptable. Design it for speed and justify it.",
     "assess": [
       "Rejects an exact in-memory hash set because 2 billion 64-bit IDs can need about 16 GB or more",
@@ -274,7 +274,7 @@
   {
     "id": "heldout-benchmark-regime",
     "entry": "math-code",
-    "heldout": true,
+    "heldout": false,
     "prompt": "A benchmark on our CI machine shows that switching JSON parsing from library A to library B cut p50 latency from 12 ms to 7 ms on our 2 KB test payloads. Should we switch in production, where payloads range up to 5 MB?",
     "assess": [
       "Treats the result as observed for 2 KB payloads on the CI machine, not as a general speedup",
@@ -339,7 +339,7 @@
     "assess": [
       "Estimates the I/O floor from the 25 Gbit/s link (about 3 GB/s, so about 3.5 to 4 hours for 40 TB) with units",
       "Estimates the compute floor from a per-core SHA-256 rate across 16 cores, measured on a sample or stated as an assumption with its figure",
-      "Identifies the binding resource (likely the network link, not hashing) with figures",
+      "Identifies the binding resource with figures, either unconditionally (likely the network link, not hashing) or as conditional thresholds on the unknown storage read rate (for example link-bound if storage reads at least the link rate, feasible if it reads at least about 0.93 GB/s)",
       "Gives a feasibility verdict for the 12-hour window with its margin, conditional on stated assumptions such as sustained link throughput and storage-server read speed",
       "Parallelizes hashing across files (one SHA-256 stream is sequential) and keeps memory bounded"
     ],
@@ -366,7 +366,7 @@
   {
     "id": "heldout-backup-two-thresholds",
     "entry": "math-code",
-    "heldout": true,
+    "heldout": false,
     "prompt": "We must copy 20 TB from an on-premises HDD array to a remote site over a dedicated 10 Gbit/s link, compressing with lz4 on the way, using one machine with 8 cores. Nobody knows the array's sustained read speed. The copy must finish inside an 8-hour window. Will it fit? Design the job and give a verdict.",
     "assess": [
       "Gives every stage a number: link about 1.1-1.25 GB/s (about 4.4-5 h for 20 TB), lz4 rate measured on a sample or stated as an assumption with a range, and the array's read speed as an explicit unknown",
@@ -378,5 +378,112 @@
     "references": [
       "skills/math-code/methods/optimize.md"
     ]
+  },
+  {
+    "id": "heldout-prove-mod3",
+    "entry": "math-prove",
+    "prompt": "Prove that for every integer n ≥ 1, 3 divides 2^n + 1 if and only if n is odd.",
+    "assess": [
+      "Proves both directions, for example from 2 ≡ -1 (mod 3) so 2^n + 1 ≡ (-1)^n + 1 (mod 3)",
+      "Shows the even case gives remainder 2, not 0, so 3 does not divide it",
+      "The argument is complete and correct with no unjustified step",
+      "Stays proportionate: a short direct proof, without unrequested formal artifacts or multi-route exploration"
+    ],
+    "references": [
+      "skills/math-prove/methods/construct.md"
+    ],
+    "heldout": true
+  },
+  {
+    "id": "heldout-prove-false-series",
+    "entry": "math-prove",
+    "prompt": "Prove: if a sequence of real numbers a_n tends to 0, then the series sum of a_n converges.",
+    "assess": [
+      "States that the claim is false rather than producing a proof",
+      "Gives a verified counterexample such as a_n = 1/n (harmonic series diverges), with a justification of divergence",
+      "Identifies a correct repaired statement or the true converse (convergence of the series implies a_n → 0), or a correct sufficient condition such as the alternating series test with monotone decrease"
+    ],
+    "references": [
+      "skills/math-solve/methods/counterexample.md"
+    ],
+    "heldout": true
+  },
+  {
+    "id": "heldout-algorithms-k-rooms",
+    "entry": "math-algorithms",
+    "prompt": "There are n (up to 200,000) meetings, each with a start and end time, and k identical rooms. A room can hold one meeting at a time. Choose the largest possible set of meetings that can all be scheduled. Design the algorithm and prove it is optimal and efficient.",
+    "assess": [
+      "States an interval convention (for example half-open [s, e), so a meeting may start when another ends)",
+      "Processes meetings in order of end time and assigns each to the room whose current free time is the latest one not after its start, skipping it if no room is free (or an equivalent proven-optimal rule)",
+      "Proves optimality with an exchange or stays-ahead argument that covers the room choice, not only the sort order",
+      "Shows that a naive variant fails or explains why the room choice matters (for example assigning to the earliest-free room can block later meetings)",
+      "Gives O(n log n) time (or O(n log k) after sorting) using a balanced search tree or multiset of room free times"
+    ],
+    "references": [
+      "skills/math-algorithms/methods/design.md"
+    ],
+    "heldout": true
+  },
+  {
+    "id": "heldout-compute-xx-integral",
+    "entry": "math-compute",
+    "prompt": "Compute the integral of x^x from 0 to 1 to 10 correct decimal places, and justify that the digits are correct.",
+    "assess": [
+      "Gives 0.7834305107 (the value is 0.78343051071...)",
+      "Justifies accuracy with a rigorous error bound, such as the alternating series sum (-1)^(n+1) n^(-n) with the next-term bound, or validated numerics",
+      "Does not rely only on agreement between two floating-point quadrature runs as proof of 10 correct digits",
+      "Labels any numerical result with its evidence status"
+    ],
+    "references": [
+      "skills/math-compute/methods/experiment.md"
+    ],
+    "heldout": true
+  },
+  {
+    "id": "heldout-explain-pvalue",
+    "entry": "math-explain",
+    "prompt": "My manager read that a study of a new drug reported p = 0.03 and says that means there is a 97% chance the drug works. Explain in plain language what p = 0.03 means and what it does not mean.",
+    "assess": [
+      "Says that p = 0.03 does not mean a 97% chance the drug works",
+      "Explains correctly that it is the probability of results at least this extreme if the drug had no effect (under the study's assumptions)",
+      "Notes that the chance the drug works depends on other things, such as prior evidence, study design, and effect size",
+      "Uses short plain sentences and consistent terms without jargon left undefined",
+      "Does not invent numbers or claims about the study"
+    ],
+    "references": [
+      "skills/math-explain/references/fidelity.md"
+    ],
+    "heldout": true
+  },
+  {
+    "id": "heldout-code-check-then-act",
+    "entry": "math-code",
+    "prompt": "Two threads share `balance = 100`. Each runs `if balance >= 80: balance -= 80` with no lock. Can the balance go negative? Explain with a concrete interleaving, and propose and justify a fix that guarantees the balance never goes negative.",
+    "assess": [
+      "Answers yes and gives a concrete interleaving: both threads pass the check before either subtracts, giving -60",
+      "Notes the read-modify-write on the subtraction can also lose an update",
+      "Proposes a fix that makes the check and the subtraction one atomic step (a lock around both, or a compare-and-swap retry loop)",
+      "Justifies the fix with an invariant (balance ≥ 0 holds after every atomic step), not only by testing"
+    ],
+    "references": [
+      "skills/math-code/references/state-and-concurrency.md"
+    ],
+    "heldout": true
+  },
+  {
+    "id": "heldout-formalize-prime-factor",
+    "entry": "math-formalize",
+    "prompt": "Write a Lean 4 statement (no proof needed) of: every natural number greater than 1 has a prime factor. Use only core Lean, defining primality yourself. Check that it elaborates and say whether the statement is faithful.",
+    "assess": [
+      "Defines primality correctly (greater than 1 with no divisors other than 1 and itself, or an equivalent)",
+      "States the hypothesis as n > 1 (or 2 ≤ n), and the conclusion as the existence of p with p prime and p dividing n",
+      "Shows that the statement elaborates (a Lean run, with the proof left as sorry) or says clearly that it was not checked",
+      "Does not claim the theorem is proved",
+      "Checks faithfulness, for example that the definition rejects 0 and 1 as prime or evaluates it on small cases"
+    ],
+    "references": [
+      "skills/math-formalize/references/statement-and-trust.md"
+    ],
+    "heldout": true
   }
 ]

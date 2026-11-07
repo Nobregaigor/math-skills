@@ -22,11 +22,7 @@ duplicates, empty input, and ties. Counts known by construction are not a
 reference: they test only the inputs the author thought of.
 
 In both cases, estimate a floor for the stated regime before choosing a
-design: the larger of the I/O floor (reading the input, writing the output,
-passes at storage or memory bandwidth) and the compute floor (parsing,
-decompression, or other per-byte work at a realistic rate on the available
-cores), or a known lower bound or hardness result (see
-[resource analysis](../../math-algorithms/methods/analyze.md#bound-the-target-first)).
+design (see [floors and verdicts](../references/resource-models.md#floors-and-feasibility-verdicts)).
 The gap between baseline and floor sets the effort tier: a small gap means
 the simple version is the answer; a large one calls for a wide spread.
 

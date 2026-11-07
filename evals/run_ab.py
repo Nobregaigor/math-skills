@@ -52,7 +52,7 @@ def export_skills(rev: str, dest: Path) -> Path:
     return dest / "skills"
 
 
-def run_one(arm, skills, case, rep, out, timeout):
+def run_one(arm, skills, case, rep, out, timeout, implicit=False):
     target = out / arm / case["id"] / str(rep)
     if (target / "status.json").exists():
         return target, "skipped"
@@ -62,7 +62,7 @@ def run_one(arm, skills, case, rep, out, timeout):
     for name, text in FIXTURES.get(case["id"], {}).items():
         (project / name).write_text(text)
     before = {p for p in project.rglob("*") if p.is_file()}
-    prompt = f"${case['entry']}\n\n{case['prompt']}"
+    prompt = case["prompt"] if implicit else f"${case['entry']}\n\n{case['prompt']}"
     (target / "prompt.txt").write_text(prompt + "\n")
     command = ["codex", "exec", "--ignore-user-config", "--ephemeral",
                "--skip-git-repo-check", "--sandbox", "workspace-write", "--json",
@@ -80,7 +80,7 @@ def run_one(arm, skills, case, rep, out, timeout):
         dest = target / "workspace" / p.relative_to(project)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, dest)
-    status.update(arm=arm, case=case["id"], rep=rep, project=str(project),
+    status.update(arm=arm, case=case["id"], rep=rep, project=str(project), implicit=implicit,
                   created=[str(p.relative_to(project)) for p in created])
     (target / "status.json").write_text(json.dumps(status, indent=2) + "\n")
     shutil.rmtree(project, ignore_errors=True)
@@ -95,6 +95,8 @@ def main():
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--implicit", action="store_true",
+                    help="omit the $entry prefix so the agent must find the skill itself")
     args = ap.parse_args()
     cases = load_cases()
     missing = [c for c in args.case if c not in cases]
@@ -113,7 +115,7 @@ def main():
     # Interleave arms so drift in the backend affects both equally.
     jobs = [(a, s, cases[c], r) for r in range(args.reps) for c in args.case for a, s in arms.items()]
     with cf.ThreadPoolExecutor(args.jobs) as pool:
-        futures = [pool.submit(run_one, a, s, c, r, args.out, args.timeout) for a, s, c, r in jobs]
+        futures = [pool.submit(run_one, a, s, c, r, args.out, args.timeout, args.implicit) for a, s, c, r in jobs]
         for f in cf.as_completed(futures):
             target, code = f.result()
             print(f"{target.relative_to(args.out)} exit={code}", flush=True)

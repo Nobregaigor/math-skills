@@ -17,6 +17,8 @@ Identify the original statement, desired output, and required assurance.
 If the objects, assumptions, or output are ambiguous, use
 [formulation](methods/formulate.md). Proceed on an explicit interpretation
 when it is sufficient; ask only about ambiguity that changes the answer.
+Then set the contract's [effort tier](references/contract.md#effort-triage):
+a Routine task gets a direct answer, without a candidate spread or formal artifact.
 
 Choose the branch that addresses the current obstacle:
 

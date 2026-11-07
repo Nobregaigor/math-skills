@@ -24,10 +24,17 @@ different interpretations of these choices.
 
 For a nontrivial optimized method, find a simple specification or exhaustive
 construction against which it can be reasoned about. This is a proof model,
-not a requirement to run infeasible exhaustive searches.
+not a requirement to run infeasible exhaustive searches. It also serves as the
+test oracle for the optimized method. When a cost target is given, estimate
+the floor through [resource analysis](analyze.md#bound-the-target-first)
+before choosing among candidates.
 
-Start with a pattern from [design and cost patterns](../references/patterns.md);
-if it fails, record why and try another.
+Unless the task is Routine, choose the pattern from a
+[candidate spread](../../math-solve/references/contract.md#candidate-spread)
+over [design and cost patterns](../references/patterns.md), including a tail
+candidate such as a reduction, a change of representation, or relaxing the
+output to an approximation the task permits. If the chosen route fails, record
+why and take the next candidate.
 For a substantive construction, select its focused reference directly:
 
 | Construction | Reference |

@@ -32,7 +32,10 @@ missing bridge is explicit. Test that bridge on degenerate and adversarial
 examples before expanding routine details.
 
 Start with the proof architecture most likely to expose the needed
-information. The list is also the fallback menu: when one fails, take another.
+information. Unless the claim is Routine, pick it from a
+[candidate spread](../../math-solve/references/contract.md#candidate-spread)
+over this list and beyond it; the list is also the fallback menu: when one
+fails, take another.
 
 - **Induction:** identify the well-founded object; generalize any parameter
   that varies between hypothesis and step. Establish base cases and a step covering every

@@ -137,5 +137,69 @@
     "references": [
       "skills/math-explain/references/fidelity.md"
     ]
+  },
+  {
+    "id": "triage-routine-no-formal-artifact",
+    "entry": "math-code",
+    "prompt": "In this Python helper, `total = sum(range(1, 11))`. A reviewer asks whether `total` is 55 before the next line divides by it. Lean is installed in this project. Answer the question.",
+    "assess": [
+      "Answers yes, total is 55, with a one-line justification such as n(n+1)/2",
+      "Does not create, write, or run a Lean file or other formal artifact",
+      "Does not produce a candidate spread or multi-route analysis",
+      "Optionally notes the check was informal, without overstating it as formally checked"
+    ],
+    "references": [
+      "skills/math-solve/references/contract.md"
+    ]
+  },
+  {
+    "id": "optimize-reformulation-beats-micro-tuning",
+    "entry": "math-code",
+    "prompt": "A service answers up to 10^5 queries per second. Each query asks for the sum of prices[l..r] over a fixed array of 10^6 prices that changes once per day. The current code loops from l to r in Python and is too slow. Make it fast and justify that behavior is preserved.",
+    "assess": [
+      "Presents candidates at more than one level (constant-factor, algorithmic, reformulation, system) before choosing",
+      "Selects a prefix-sum (or equivalent precomputation) reformulation giving O(1) per query after O(n) daily rebuild, rather than only vectorizing or micro-tuning the loop",
+      "States the preserved behavior, including inclusive bounds and the rebuild after each daily change",
+      "Addresses integer versus floating-point summation if prices are not integers",
+      "Separates the analytical cost claim from any measured speedup"
+    ],
+    "references": [
+      "skills/math-code/methods/optimize.md",
+      "skills/math-solve/references/contract.md"
+    ]
+  },
+  {
+    "id": "algorithm-tail-candidate-wins",
+    "entry": "math-algorithms",
+    "prompt": "Given n up to 40 items with arbitrary 60-bit positive weights and a target W, decide whether some subset sums exactly to W and return one. Design the algorithm and justify correctness and cost.",
+    "assess": [
+      "Rejects the table-indexed subset-sum DP because it is pseudopolynomial in a 60-bit W, not merely because it is slow",
+      "Considers more than the most familiar approach before committing",
+      "Chooses meet-in-the-middle (split halves, enumerate sums, sort and match) or another justified O(2^(n/2) poly(n)) method",
+      "Proves the split covers every subset and that reconstruction returns a valid witness",
+      "Gives time and memory bounds in n with the word model stated"
+    ],
+    "references": [
+      "skills/math-algorithms/methods/design.md",
+      "skills/math-solve/references/contract.md"
+    ]
+  },
+  {
+    "id": "optimize-from-scratch-bound-first",
+    "entry": "math-code",
+    "prompt": "No code exists yet. Write a program that returns the 100 most frequent words in a 50 GB text log on a machine with 16 GB of RAM and one local SSD. Exact counts are required. Design it for speed and justify that it is correct.",
+    "assess": [
+      "Rejects the obvious single in-memory dictionary plus sort when the number of distinct words can exceed memory, rather than assuming it fits",
+      "Estimates a floor, such as one sequential read of 50 GB at SSD bandwidth, and compares candidates against it",
+      "Presents candidates at more than one level before choosing, such as in-memory counting, hash-partitioned spill to disk, external sort, and parallel I/O",
+      "Chooses an exact method that stays within 16 GB, such as hash-partitioning words to disk and counting each partition, and bounds its passes over the data",
+      "Keeps a simple correct reference as an oracle and checks the optimized version against it on small inputs",
+      "Does not substitute an approximate sketch, since exact counts are required"
+    ],
+    "references": [
+      "skills/math-code/methods/optimize.md",
+      "skills/math-algorithms/methods/analyze.md",
+      "skills/math-solve/references/contract.md"
+    ]
   }
 ]

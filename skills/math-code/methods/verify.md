@@ -31,7 +31,8 @@ submitted candidate; timeout and malformed data have their own outcomes.
 
 Use [proof construction](../../math-prove/methods/construct.md) for a missing
 argument. Check the property through [formalization](../../math-formalize/SKILL.md)
-when Lean is available, and show it fails on a model that omits the guarded
+when Lean is available and [effort triage](../../math-solve/references/contract.md#effort-triage)
+calls for it, and show it fails on a model that omits the guarded
 behavior (see [check the reasoning](../references/correspondence.md#check-the-reasoning)). Preserve source identity when handing a translated model to a
 prover. A checked model theorem leaves translation and integration assumptions
 visible. A failed proof attempt alone does not refute the property.

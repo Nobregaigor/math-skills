@@ -35,6 +35,17 @@ uniqueness, and the characterization of the chosen object. Arbitrary witness
 selection is legitimate when the specification asks for any witness; identify
 which properties depend on that choice.
 
+Test a translated definition before proving anything about it. Evaluate it on
+the first few instances the source lists or that are easy to compute by hand
+(sequence terms, small graphs, boundary parameters), using `#eval` or `decide`
+on closed instances, and compare the values with the source. For a numerical
+identity, sample admissible points with exact or rigorous arithmetic. A
+mismatch is a translation or source defect; agreement on samples is evidence,
+not faithfulness, and cannot detect a domain that is too narrow at unsampled
+points. For a source translation, also paraphrase the formal statement from
+its code alone, with comments set aside, and compare that paraphrase with
+the source.
+
 ## Keep the target stable
 
 Repair a proof without quietly adding hypotheses or narrowing its carrier. If
@@ -69,8 +80,31 @@ build and empty axiom list do not independently establish statement fidelity or
 kernel replay under arbitrary metaprogramming.
 
 Record the intended exact type independently, then compile a direct application
-of the exported theorem at that type. This catches mismatched hypotheses and
-implicit arguments; review the type's underlying definitions as well.
+of the exported theorem at that type. Write it in a fresh audit file that
+imports the target but repeats none of its `open`, `namespace`, notation, or
+local definitions; otherwise a redefined name or notation (for example a local
+`IsGreatest` that drops its upper-bound condition) elaborates the same text to
+a weaker claim. This catches mismatched hypotheses, implicit arguments, and
+shadowed names; review the type's underlying definitions as well.
+
+## Check for vacuity
+
+A proof from contradictory premises establishes every conclusion. For an
+exported theorem, a source translation, or a Hard task, check this
+mechanically:
+
+- **Goal independence:** copy the theorem with its conclusion replaced by an
+  arbitrary proposition, `example (Q : Prop) <premises> : Q := by <same proof>`.
+  If it compiles, the proof never used the conclusion and the premises are
+  likely inconsistent.
+- **Trivial closure:** if `rfl`, `simp`, or `decide` closes a goal that the
+  source treats as substantive, inspect the definitions for a tautology.
+- **Inhabited premises:** exhibit one instance satisfying every premise, or
+  cite a theorem that one exists.
+
+A failed goal-independence test does not prove the premises consistent; the
+inhabited-premises witness is the positive evidence. Report contradictory
+premises as a statement defect, not as a proof.
 
 ## Certificates
 

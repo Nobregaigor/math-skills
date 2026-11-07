@@ -95,8 +95,20 @@ For a sustained investigation, a useful ledger row is:
 `claim | assumptions | prerequisites | evidence/status | artifact | open step`
 
 Distinguish prerequisites that must all hold from alternative proof routes.
-An unproved lemma remains an obligation wherever it is used. If tasks are
-delegated using capabilities authorized by the host, send the same claim
+An unproved lemma remains an obligation wherever it is used.
+
+Keep three kinds of entry beyond open claims:
+
+- **Dead ends:** a route or candidate excluded by a verified counterexample or
+  a recorded obstruction, with that evidence, so later work does not repeat it.
+- **Salvaged lemmas:** a step that holds inside an otherwise failed argument.
+  Restate it as a self-contained claim with its own assumptions and check it
+  on its own before reuse; its host argument's failure says nothing either way.
+- **Revocations:** when an entry is found wrong, withdraw it and every entry
+  whose evidence depends on it, directly or transitively, then report which
+  conclusions reverted to open.
+
+If tasks are delegated using capabilities authorized by the host, send the same claim
 identity and require evidence at the same standard on return.
 
 ## Effort triage

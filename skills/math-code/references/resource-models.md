@@ -40,3 +40,24 @@ Use [correspondence](correspondence.md) to justify that charged operations and
 lifetimes match the implementation. Use [measurement](measurement.md) to test
 whether the modeled reduction affects the requested runtime metric. A cost
 proof and an empirical improvement are independent evidence.
+
+## Typical rates
+
+Use these only when nothing can be measured. They are typical single-machine
+ranges for x86-64 and ARM servers, 2024–2026, and are assumptions, never
+measurements. Evaluate a verdict at both ends of a range; measure when the
+verdict flips inside it.
+
+| Primitive | Typical range |
+| --- | --- |
+| Sequential NVMe read or write, one drive | 2–7 GB/s |
+| SATA SSD / HDD sequential | 0.4–0.55 GB/s / 0.1–0.25 GB/s |
+| Network link | about 90% of the line rate divided by 8 (25 Gbit/s ≈ 2.8–3.1 GB/s) |
+| DRAM bandwidth, one socket | 20–100 GB/s |
+| gzip/zlib decompress, per core | 0.2–0.5 GB/s of output |
+| gzip level 6 compress, per core | 20–60 MB/s of input |
+| SHA-256, per core | 0.4–0.6 GB/s software; 1.5–2.5 GB/s with SHA extensions |
+| CSV parse, per core | 0.2–1 GB/s in C or vectorized code; 10–50 MB/s with Python's csv module |
+| Interpreted per-item loop (Python) | 1–20 million simple operations per second |
+
+A primitive not listed here needs a measurement or a cited source.

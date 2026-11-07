@@ -170,9 +170,12 @@ quality):
 For a resource objective, estimate the floor before listing candidates: the
 least any correct method pays in the stated regime (see
 [resource analysis](../../math-algorithms/methods/analyze.md#bound-the-target-first)).
-The floor is the larger of the I/O floor (bytes that must move, at storage or
-memory bandwidth) and the compute floor (work that must be done, at a
-realistic processing rate on the available cores). Cost each candidate the
+List every stage the data passes through (network, disk read, decompress,
+parse, compute such as hashing, compress, write), compute each stage's time at
+its rate and available parallelism, and take the largest: that stage binds.
+The floor is therefore at least the larger of the I/O floor (bytes that must
+move, at link, storage, or memory bandwidth) and the compute floor (work that
+must be done, at a realistic processing rate on the available cores). Cost each candidate the
 same way, including its own implementation's processing rate (a per-token
 interpreted loop, a parser, a decompressor), and against every hard limit,
 including memory, scratch space, and passes over the data; the gate rejects a
@@ -182,15 +185,20 @@ design's ratio to the floor with both figures and units, for example "CPU-bound
 at about 14 MB/s; I/O floor 50 GB at 3 GB/s." A measured rate is Observed for
 that implementation and machine.
 
-When a rate the floor depends on is unknown, measure it on a small sample when
-tools allow (for example, time decompression and parsing of about 100 MB).
-Label a synthetic sample as such and say whether real data could differ. If
-measuring is not possible, use a typical figure as a stated assumption; the
-verdict is then conditional on it. A required-rate budget alone settles
-nothing: for a deadline or capacity question, give a break-even verdict.
-Compute the required rate R (work divided by cores and time), compare it with
-the measured or assumed rate r, and conclude feasible, infeasible, or "within
-the uncertainty of r: measure X first", naming the one measurement that decides it.
+When a rate the floor depends on is unknown and commands can run, measure it
+yourself; do not defer a benchmark that takes under about a minute (for
+example `openssl speed -evp sha256`, or timing `zstd -19`, `gzip -d`, or a
+parser on generated data). Report it as Observed on this machine and sample,
+and say whether real data could differ. If nothing can be run, take a range
+from [typical rates](../../math-code/references/resource-models.md#typical-rates)
+as a stated assumption; never use a remembered figure without a source.
+
+A required-rate budget alone settles nothing: for a deadline or capacity
+question, give a break-even verdict. Compute the required rate R (work divided
+by cores and time) and compare it with the measured rate, or with both ends of
+the assumed range. If the verdict is the same at both ends, commit to it,
+conditional on the range. If it flips within the range, the verdict is
+"measure X first", naming that measurement and R.
 
 A tail candidate earns selection only through this order; the typical approach
 often wins, and should when it does. The unselected candidates are the

@@ -89,22 +89,10 @@ shadowed names; review the type's underlying definitions as well.
 
 ## Check for vacuity
 
-A proof from contradictory premises establishes every conclusion. For an
-exported theorem, a source translation, or a Hard task, check this
-mechanically:
-
-- **Goal independence:** copy the theorem with its conclusion replaced by an
-  arbitrary proposition, `example (Q : Prop) <premises> : Q := by <same proof>`.
-  If it compiles, the proof never used the conclusion and the premises are
-  likely inconsistent.
-- **Trivial closure:** if `rfl`, `simp`, or `decide` closes a goal that the
-  source treats as substantive, inspect the definitions for a tautology.
-- **Inhabited premises:** exhibit one instance satisfying every premise, or
-  cite a theorem that one exists.
-
-A failed goal-independence test does not prove the premises consistent; the
-inhabited-premises witness is the positive evidence. Report contradictory
-premises as a statement defect, not as a proof.
+For an exported theorem, a source translation, or a Hard task, confirm the
+premises are satisfiable: exhibit one instance meeting all of them, or show the
+proof fails when its conclusion is replaced by an arbitrary `Q : Prop`.
+Contradictory premises are a statement defect, not a proof.
 
 ## Certificates
 

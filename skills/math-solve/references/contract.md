@@ -158,7 +158,9 @@ Select in this order, never by the probability (it measures typicality, not
 quality):
 
 1. **Gate:** discard every candidate that a cheap test refutes or that breaks a
-   hard requirement. Run the cheapest falsifying test of a promising tail
+   hard requirement, recording its specific objection with the quantity
+   behind it ("O(nW) with W near 2^60", "needs 16 GB of 4 GB"), never a bare
+   "impractical" or "too slow". Run the cheapest falsifying test of a promising tail
    candidate before discarding it.
 2. **Simplicity:** among survivors, prefer the one with the fewest moving
    parts (passes, components, intermediate files, lemmas, special cases).
@@ -166,13 +168,29 @@ quality):
    advantage exceeds the uncertainty of the estimate.
 
 For a resource objective, estimate the floor before listing candidates: the
-least any correct method pays in the stated regime, such as one read of the
-input at storage bandwidth (see
+least any correct method pays in the stated regime (see
 [resource analysis](../../math-algorithms/methods/analyze.md#bound-the-target-first)).
-Cost each candidate against the floor and every hard limit, including memory,
-scratch space, and passes over the data; the gate rejects a candidate whose
-estimate breaks a limit. If the simplest survivor is within about twice the
-floor, take it. Report the chosen design's estimated ratio to the floor.
+The floor is the larger of the I/O floor (bytes that must move, at storage or
+memory bandwidth) and the compute floor (work that must be done, at a
+realistic processing rate on the available cores). Cost each candidate the
+same way, including its own implementation's processing rate (a per-token
+interpreted loop, a parser, a decompressor), and against every hard limit,
+including memory, scratch space, and passes over the data; the gate rejects a
+candidate whose estimate breaks a limit. If the simplest survivor is within
+about twice the floor, take it. Report the binding resource and the chosen
+design's ratio to the floor with both figures and units, for example "CPU-bound
+at about 14 MB/s; I/O floor 50 GB at 3 GB/s." A measured rate is Observed for
+that implementation and machine.
+
+When a rate the floor depends on is unknown, measure it on a small sample when
+tools allow (for example, time decompression and parsing of about 100 MB).
+Label a synthetic sample as such and say whether real data could differ. If
+measuring is not possible, use a typical figure as a stated assumption; the
+verdict is then conditional on it. A required-rate budget alone settles
+nothing: for a deadline or capacity question, give a break-even verdict.
+Compute the required rate R (work divided by cores and time), compare it with
+the measured or assumed rate r, and conclude feasible, infeasible, or "within
+the uncertainty of r: measure X first", naming the one measurement that decides it.
 
 A tail candidate earns selection only through this order; the typical approach
 often wins, and should when it does. The unselected candidates are the

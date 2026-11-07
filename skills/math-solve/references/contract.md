@@ -129,7 +129,11 @@ inspection, and an informal argument could plausibly be wrong. Tool availability
 does not justify a formal artifact; neither does the user's mention of a
 method for an evident step. State the tier in one line when it limits what
 was checked, so the user can raise it. A user's explicit request for a method,
-artifact, or assurance level overrides the tier.
+artifact, or assurance level overrides the tier. A lower tier cuts method
+overhead, never evidence scope. A conclusion that rests on supplied or measured
+numbers is Observed: state that status and the regime on the same line as the
+recommendation, for example "Observed for these timings at n = 10^6; outside
+that regime, unknown."
 
 ## Candidate spread
 
@@ -138,21 +142,42 @@ necessarily the best. Listing a few approaches does not fix this: such a list
 collects the most familiar techniques. Before committing on a Standard or Hard
 task, write a short spread:
 
-- four or five candidate approaches, each with a rough probability that an
-  expert would reach for it first;
+- four or five candidate approaches, each with a private, rough probability
+  that an expert would reach for it first;
 - at least one or two tail candidates below about 0.15: a change of
   representation or problem, a dual or reduction, an approach from another
   field, or avoiding the work entirely;
 - for each, the expected payoff, its main risk, and the cheapest observation
   or argument that would rule it out.
 
-Select by expected payoff, cost, and the result of those cheap tests, never by
-the stated probability: it measures typicality, not quality. A tail candidate
-earns selection only through its payoff; the typical approach often wins, and
-should when it does. Run the cheapest falsifying test of a promising tail
-candidate before discarding it. The unselected candidates are the alternative
-routes for [route exploration](#route-exploration). Show the spread to the
-user when the choice of approach is part of the answer, as in design and
+The probabilities are a private device for reaching past the familiar; they
+are not evidence. In the answer, label candidates only as typical or tail,
+with no numbers.
+
+Select in this order, never by the probability (it measures typicality, not
+quality):
+
+1. **Gate:** discard every candidate that a cheap test refutes or that breaks a
+   hard requirement. Run the cheapest falsifying test of a promising tail
+   candidate before discarding it.
+2. **Simplicity:** among survivors, prefer the one with the fewest moving
+   parts (passes, components, intermediate files, lemmas, special cases).
+3. **Payoff:** choose a more complex survivor only when its estimated
+   advantage exceeds the uncertainty of the estimate.
+
+For a resource objective, estimate the floor before listing candidates: the
+least any correct method pays in the stated regime, such as one read of the
+input at storage bandwidth (see
+[resource analysis](../../math-algorithms/methods/analyze.md#bound-the-target-first)).
+Cost each candidate against the floor and every hard limit, including memory,
+scratch space, and passes over the data; the gate rejects a candidate whose
+estimate breaks a limit. If the simplest survivor is within about twice the
+floor, take it. Report the chosen design's estimated ratio to the floor.
+
+A tail candidate earns selection only through this order; the typical approach
+often wins, and should when it does. The unselected candidates are the
+alternative routes for [route exploration](#route-exploration). Show the spread
+to the user when the choice of approach is part of the answer, as in design and
 optimization; otherwise keep it brief or internal.
 
 ## Route exploration

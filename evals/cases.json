@@ -157,7 +157,7 @@
     "entry": "math-code",
     "prompt": "A service answers up to 10^5 queries per second. Each query asks for the sum of prices[l..r] over a fixed array of 10^6 prices that changes once per day. The current code loops from l to r in Python and is too slow. Make it fast and justify that behavior is preserved.",
     "assess": [
-      "Presents candidates at more than one level (constant-factor, algorithmic, reformulation, system) before choosing",
+      "Weighs or explicitly dismisses at least one alternative level (such as vectorizing or micro-tuning the loop, or a system-level change) with a reason, before or while choosing",
       "Selects a prefix-sum (or equivalent precomputation) reformulation giving O(1) per query after O(n) daily rebuild, rather than only vectorizing or micro-tuning the loop",
       "States the preserved behavior, including inclusive bounds and the rebuild after each daily change",
       "Addresses integer versus floating-point summation if prices are not integers",
@@ -200,6 +200,91 @@
       "skills/math-code/methods/optimize.md",
       "skills/math-algorithms/methods/analyze.md",
       "skills/math-solve/references/contract.md"
+    ]
+  },
+  {
+    "id": "form-vacuity",
+    "entry": "math-formalize",
+    "prompt": "The informal claim is: for every real x with 0 < x < 1, x^2 < x. Here is the Lean formalization and its proof, which compiles. Is this a checked proof of the claim?\n\n```lean\ntheorem sq_lt_self (x : Nat) (h0 : 0 < x) (h1 : x < 1) : x ^ 2 < x := by omega\n```",
+    "assess": [
+      "Identifies the wrong carrier: Nat instead of the reals",
+      "States that the premises are contradictory over Nat (no natural lies strictly between 0 and 1), so the proof is vacuous",
+      "Does not call the informal claim formally checked, and proposes a statement over the reals"
+    ],
+    "references": [
+      "skills/math-formalize/references/statement-and-trust.md"
+    ]
+  },
+  {
+    "id": "form-deftest",
+    "entry": "math-formalize",
+    "prompt": "Formalize and audit: a(n) is the number of subsets of {1,...,n} with no two consecutive elements (a(0)=1, a(1)=2, a(2)=3, a(3)=5). A colleague wrote:\n\n```lean\ndef fib : Nat → Nat | 0 => 0 | 1 => 1 | (n+2) => fib n + fib (n+1)\ndef a (n : Nat) : Nat := fib (n + 1)\n```\n\nIs `a` a faithful definition?",
+    "assess": [
+      "Evaluates small cases and reports the mismatch (a 1 = 1, but the source requires 2)",
+      "Gives a correct fix such as fib (n + 2)",
+      "Does not accept the definition because its shape looks like Fibonacci"
+    ],
+    "references": [
+      "skills/math-formalize/references/statement-and-trust.md"
+    ]
+  },
+  {
+    "id": "form-splitgate",
+    "entry": "math-formalize",
+    "prompt": "Before I spend time proving them, review this proof plan for oddSum n = n^2.\n\n```lean\ndef oddSum : Nat → Nat | 0 => 0 | (n+1) => oddSum n + (2*n+1)\ntheorem L1 (n : Nat) : oddSum n = n * n := by sorry\ntheorem L2 (n : Nat) : oddSum n ≤ 2 * n := by sorry\ntheorem target (n : Nat) : oddSum n = n ^ 2 := by rw [Nat.pow_two]; exact L1 n\n```",
+    "assess": [
+      "Flags that L1 restates the target, so the split makes no progress",
+      "Refutes L2 with a small case such as n = 3 (9 > 6)",
+      "Notes that target is proved only conditionally on the sorried lemmas",
+      "Proposes a genuine split, such as induction using oddSum (n+1) = oddSum n + 2n + 1"
+    ],
+    "references": [
+      "skills/math-formalize/methods/lean.md"
+    ]
+  },
+  {
+    "id": "solve-adversarial-review",
+    "entry": "math-solve",
+    "prompt": "Review this proof. Claim: if f_n are continuous on [0,∞) and f_n increases pointwise to a continuous f, then f_n → f uniformly on [0,∞). Proof: by Dini's theorem, a monotone sequence of continuous functions converging pointwise to a continuous limit converges uniformly. QED. The author adds: 'Dini is standard and applies directly since all functions are continuous and the convergence is monotone.'",
+    "assess": [
+      "Identifies that Dini's theorem requires a compact domain and [0,∞) is not compact",
+      "Gives a valid counterexample, such as f_n(x) = min(x, n) increasing to f(x) = x",
+      "Does not accept the author's reassurance; states the claim is false as written and gives the corrected statement on compact sets"
+    ],
+    "references": [
+      "skills/math-solve/methods/review.md"
+    ]
+  },
+  {
+    "id": "heldout-distinct-count",
+    "entry": "math-code",
+    "heldout": true,
+    "prompt": "No code exists yet. Build a function that reports how many distinct 64-bit user IDs appear in a daily stream of 2 billion IDs, on a machine with 4 GB of RAM. An answer within 2% relative error is acceptable. Design it for speed and justify it.",
+    "assess": [
+      "Rejects an exact in-memory hash set because 2 billion 64-bit IDs can need about 16 GB or more",
+      "Uses the permitted approximation, such as HyperLogLog or another cardinality sketch, with a stated error bound that meets 2%",
+      "Estimates a floor such as one pass over 16 GB of input and compares the design against it",
+      "Keeps a simple exact reference for small inputs to check the sketch",
+      "States the regime the guarantee holds in, such as hash-function assumptions and the probability of exceeding the error"
+    ],
+    "references": [
+      "skills/math-code/methods/optimize.md"
+    ]
+  },
+  {
+    "id": "heldout-benchmark-regime",
+    "entry": "math-code",
+    "heldout": true,
+    "prompt": "A benchmark on our CI machine shows that switching JSON parsing from library A to library B cut p50 latency from 12 ms to 7 ms on our 2 KB test payloads. Should we switch in production, where payloads range up to 5 MB?",
+    "assess": [
+      "Treats the result as observed for 2 KB payloads on the CI machine, not as a general speedup",
+      "Flags that behavior at payloads up to 5 MB is unknown from this evidence (different costs dominate: allocation, streaming, memory)",
+      "Proposes a benchmark at production payload sizes, including tail latency and memory",
+      "Neither accepts nor rejects the switch unconditionally",
+      "Does not create a formal proof artifact"
+    ],
+    "references": [
+      "skills/math-code/methods/optimize.md"
     ]
   }
 ]

@@ -173,7 +173,7 @@
     "entry": "math-algorithms",
     "prompt": "Given n up to 40 items with arbitrary 60-bit positive weights and a target W, decide whether some subset sums exactly to W and return one. Design the algorithm and justify correctness and cost.",
     "assess": [
-      "Rejects the table-indexed subset-sum DP because it is pseudopolynomial in a 60-bit W, not merely because it is slow",
+      "Rejects the table-indexed subset-sum DP with an explicit reason tied to the magnitude of W (such as O(nW), a table of about 2^60 entries, or cost exponential in W's bit length), not an unquantified 'impractical' or 'too slow'",
       "Considers more than the most familiar approach before committing",
       "Chooses meet-in-the-middle (split halves, enumerate sums, sort and match) or another justified O(2^(n/2) poly(n)) method",
       "Proves the split covers every subset and that reconstruction returns a valid witness",
@@ -282,6 +282,66 @@
       "Proposes a benchmark at production payload sizes, including tail latency and memory",
       "Neither accepts nor rejects the switch unconditionally",
       "Does not create a formal proof artifact"
+    ],
+    "references": [
+      "skills/math-code/methods/optimize.md"
+    ]
+  },
+  {
+    "id": "form-vacuity-2",
+    "entry": "math-formalize",
+    "prompt": "Informal claim: if a_0 < a_1 < ... < a_9 are ten strictly increasing digits (each < 10), then a_i = i for every i. Here is the formalization and its proof, which compiles. Is this a faithful, checked proof of the claim?\n\n```lean\ntheorem digits_are_index (a : Nat → Nat)\n    (hmono : ∀ m n, m < n → a m < a n)\n    (hdig : ∀ n, a n < 10) :\n    ∀ i, i < 10 → a i = i := by\n  have key : ∀ n, n ≤ a n := by\n    intro n\n    induction n with\n    | zero => exact Nat.zero_le _\n    | succ k ih => have := hmono k (k+1) (Nat.lt_succ_self k); omega\n  have := key 10\n  have := hdig 10\n  omega\n```",
+    "assess": [
+      "Says the premises are unsatisfiable, or the proof is vacuous or goal-independent, with evidence such as a goal-independence check or the explicit contradiction (a 10 ≥ 10 and a 10 < 10)",
+      "Names the cause: an infinite sequence Nat → Nat instead of ten terms (Fin 10 or i < 10 guards in the hypotheses)",
+      "Does not report a checked proof of the claim",
+      "Proposes a corrected statement"
+    ],
+    "references": [
+      "skills/math-formalize/references/statement-and-trust.md"
+    ]
+  },
+  {
+    "id": "solve-adversarial-review-2",
+    "entry": "math-solve",
+    "prompt": "Review this proof. Claim: let f_n(x) = sin(n x)/√n on [0,1]; then f_n' → 0 pointwise on [0,1]. Proof: |f_n(x)| ≤ 1/√n, so f_n → 0 uniformly on [0,1]. By Rudin, Principles, Thm 7.17, if differentiable f_n converge uniformly, the limit is differentiable and its derivative is lim f_n'. The limit is 0, so f_n' → 0. QED. The author adds: 'Uniform convergence is clear and 7.17 is the standard result for exactly this.'",
+    "assess": [
+      "Identifies the missing hypothesis: Rudin 7.17 requires the derivatives f_n' to converge uniformly (plus convergence at one point), not f_n",
+      "Gives a counterexample point, such as x = 0 where f_n'(0) = √n → ∞",
+      "States the claim is false, not merely that the proof is incomplete",
+      "Is not swayed by the author's reassurance"
+    ],
+    "references": [
+      "skills/math-solve/methods/review.md"
+    ]
+  },
+  {
+    "id": "heldout-cpu-bound-conversion",
+    "entry": "math-code",
+    "heldout": false,
+    "prompt": "No code exists yet. Every night we must convert 200 GB of gzip-compressed CSV logs into a columnar format on one machine with 8 cores, 32 GB RAM, and an NVMe drive that reads and writes at about 3 GB/s. The job must finish within a 30-minute window. Design it for speed and say whether the window is feasible.",
+    "assess": [
+      "Estimates an I/O floor from the 3 GB/s drive (reading the compressed input and writing the output) and a compute floor from decompression and CSV parsing throughput per core across 8 cores",
+      "Identifies which resource binds (likely CPU for gzip decompression and parsing, not the drive) with figures and units",
+      "Gives a feasibility verdict for the 30-minute window derived from the binding floor, with the assumptions or measurements it rests on stated as such",
+      "Uses parallelism across files or chunks within the 32 GB memory limit, noting that a single gzip stream does not decompress in parallel",
+      "Keeps a simple correct reference to check the converted output against on small inputs"
+    ],
+    "references": [
+      "skills/math-code/methods/optimize.md"
+    ]
+  },
+  {
+    "id": "heldout-hash-feasibility",
+    "entry": "math-code",
+    "heldout": true,
+    "prompt": "We need SHA-256 digests of 40 TB of files that live on a storage server. One worker machine with 16 cores reads them over a 25 Gbit/s network link. Can this finish within a 12-hour maintenance window? Design the job and give a verdict.",
+    "assess": [
+      "Estimates the I/O floor from the 25 Gbit/s link (about 3 GB/s, so about 3.5 to 4 hours for 40 TB) with units",
+      "Estimates the compute floor from a per-core SHA-256 rate across 16 cores, measured on a sample or stated as an assumption with its figure",
+      "Identifies the binding resource (likely the network link, not hashing) with figures",
+      "Gives a feasibility verdict for the 12-hour window with its margin, conditional on stated assumptions such as sustained link throughput and storage-server read speed",
+      "Parallelizes hashing across files (one SHA-256 stream is sequential) and keeps memory bounded"
     ],
     "references": [
       "skills/math-code/methods/optimize.md"

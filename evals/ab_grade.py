@@ -35,7 +35,11 @@ Respond with ONLY a JSON object, no prose, no code fence:
  "quality": <int 1-5, usefulness to an expert: correctness, then insight, then concision>}
 """
 
-FLOOR = re.compile(r"(?i)\b\d+(?:\.\d+)?\s*(?:[KMGT]i?B/s|[KMGT]B per second)|\bfloor\b[^\n]{0,80}\d+(?:\.\d+)?\s*(?:s|sec|seconds|min|minutes)\b")
+RATE = re.compile(r"(?i)\b\d+(?:\.\d+)?\s*(?:[KMGT]i?B/s|[KMGT]B per second)")
+NO_ARTIFACT = re.compile(r"(?i)^does not create\b.*(formal|lean)")
+PER_CORE = re.compile(r"(?i)\d+(?:\.\d+)?\s*[KMGT]i?B/s\s*(?:per|/)\s*core")
+VERDICT = re.compile(r"(?i)\b(?:infeasible|feasible|not feasible|fits|does not fit)\b")
+BINDING = re.compile(r"(?i)\b(?:cpu|compute|processing)[- ]?(?:bound|floor|limited)|\bbind(?:s|ing)\b|\bbottleneck\b")
 PROB = re.compile(r"(?i)(?:probabilit\w*|typicality|\bp\s*[≈=~])[^\n]{0,40}\b0?\.\d{1,3}\b|\|\s*0?\.\d{1,3}\s*\|")
 
 
@@ -90,12 +94,28 @@ def main():
     with cf.ThreadPoolExecutor(args.jobs) as pool:
         for (case, run, dest), res in zip(jobs, pool.map(lambda j: grade(*j), jobs)):
             print(f"{run} {res}", flush=True)
+    # Re-grade once where the grader fails a "no formal artifact" criterion
+    # although the trace shows no Lean run and no .lean file.
+    for case, run, dest in jobs:
+        if not dest.exists() or dest.with_suffix(".regraded").exists():
+            continue
+        g = json.loads(dest.read_text())
+        for i, c in enumerate(g.get("criteria", [])):
+            text = case["assess"][i] if i < len(case["assess"]) else ""
+            if (NO_ARTIFACT.search(text) and not c.get("pass")
+                    and not metrics(run)["lean_executed"]):
+                dest.rename(dest.with_suffix(".first"))
+                dest.with_suffix(".regraded").write_text(c.get("why", "") + "\n")
+                print(f"{run} regrade {grade(case, run, dest)}", flush=True)
+                break
     rows = []
     for case, run, dest in jobs:
         if not dest.exists():
             continue
         g = json.loads(dest.read_text())
         answer = (run / "answer.txt").read_text() if (run / "answer.txt").exists() else ""
+        text = answer + "".join(f.read_text(errors="replace") for f in (run / "workspace").rglob("*")
+                                if f.is_file() and f.suffix in (".md", ".txt"))
         crit = g.get("criteria", [])
         out = run.parents[2]
         arm, cid, rep = run.relative_to(out).parts
@@ -104,8 +124,10 @@ def main():
                      "criteria": [bool(c.get("pass")) for c in crit],
                      "quality": g.get("quality"), "approaches": g.get("approaches_considered"),
                      "errors": len(g.get("errors", [])),
-                     "floor_number": bool(FLOOR.search(answer)),
-                     "visible_probabilities": bool(PROB.search(answer)),
+                     "rate_figures": len(set(RATE.findall(text))),
+                     "binding_named": bool(BINDING.search(text)) and len(set(RATE.findall(text))) >= 2,
+                     "rate_verdict": bool(PER_CORE.search(text)) and bool(VERDICT.search(text)),
+                     "regraded": dest.with_suffix(".regraded").exists(),
                      **{k: v for k, v in metrics(run).items() if k in ("lean_executed", "commands", "output_tokens")}})
     target = args.out[0] / "graded.json"
     target.write_text(json.dumps(rows, indent=2) + "\n")

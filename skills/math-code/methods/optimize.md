@@ -18,8 +18,10 @@ costed analytically, never your own first optimized draft. Keep the reference
 as the behavior oracle: the optimized version is checked against it.
 
 In both cases, estimate a floor for the stated regime before choosing a
-design: reading the input, writing the output, one pass at the storage or
-memory bandwidth, or a known lower bound or hardness result (see
+design: the larger of the I/O floor (reading the input, writing the output,
+passes at storage or memory bandwidth) and the compute floor (parsing,
+decompression, or other per-byte work at a realistic rate on the available
+cores), or a known lower bound or hardness result (see
 [resource analysis](../../math-algorithms/methods/analyze.md#bound-the-target-first)).
 The gap between baseline and floor sets the effort tier: a small gap means
 the simple version is the answer; a large one calls for a wide spread.

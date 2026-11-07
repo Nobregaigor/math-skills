@@ -20,10 +20,10 @@ they matter to the request.
 When a cost target or optimization objective is given before a construction
 exists, estimate the floor any correct method must pay in the named model:
 reading the input, producing the output, passes over data that does not fit
-in memory, bandwidth, the processing work per byte or item at a realistic
-rate, or a known query, communication, or hardness bound. When both data
-movement and computation are charged, the floor is the larger of the two (see
-[prove limits in the right direction](#prove-limits-in-the-right-direction)).
+in memory, bandwidth, processing work at a realistic rate, or a known query,
+communication, or hardness bound (see
+[prove limits in the right direction](#prove-limits-in-the-right-direction);
+for software stages, [floors and verdicts](../../math-code/references/resource-models.md#floors-and-feasibility-verdicts)).
 A rough floor with its model stated is enough to compare candidates. If the
 simplest correct method already meets it within the requested tolerance,
 report that and stop; a large gap is the reason to search widely.

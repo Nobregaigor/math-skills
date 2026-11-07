@@ -97,16 +97,9 @@ For a sustained investigation, a useful ledger row is:
 Distinguish prerequisites that must all hold from alternative proof routes.
 An unproved lemma remains an obligation wherever it is used.
 
-Keep three kinds of entry beyond open claims:
-
-- **Dead ends:** a route or candidate excluded by a verified counterexample or
-  a recorded obstruction, with that evidence, so later work does not repeat it.
-- **Salvaged lemmas:** a step that holds inside an otherwise failed argument.
-  Restate it as a self-contained claim with its own assumptions and check it
-  on its own before reuse; its host argument's failure says nothing either way.
-- **Revocations:** when an entry is found wrong, withdraw it and every entry
-  whose evidence depends on it, directly or transitively, then report which
-  conclusions reverted to open.
+Record dead ends with their evidence, re-check lemmas salvaged from failed
+arguments before reuse, and when an entry is withdrawn, withdraw what depends
+on it.
 
 If tasks are delegated using capabilities authorized by the host, send the same claim
 identity and require evidence at the same standard on return.
@@ -129,11 +122,10 @@ inspection, and an informal argument could plausibly be wrong. Tool availability
 does not justify a formal artifact; neither does the user's mention of a
 method for an evident step. State the tier in one line when it limits what
 was checked, so the user can raise it. A user's explicit request for a method,
-artifact, or assurance level overrides the tier. A lower tier cuts method
-overhead, never evidence scope. A conclusion that rests on supplied or measured
+artifact, or assurance level overrides the tier. A conclusion that rests on supplied or measured
 numbers is Observed: state that status and the regime on the same line as the
-recommendation, for example "Observed for these timings at n = 10^6; outside
-that regime, unknown."
+recommendation, for example "Observed for the measured input sizes on this
+machine; outside that range, unknown."
 
 ## Candidate spread
 
@@ -142,24 +134,21 @@ necessarily the best. Listing a few approaches does not fix this: such a list
 collects the most familiar techniques. Before committing on a Standard or Hard
 task, write a short spread:
 
-- four or five candidate approaches, each with a private, rough probability
-  that an expert would reach for it first;
-- at least one or two tail candidates below about 0.15: a change of
+- four or five candidate approaches;
+- at least one or two tail candidates, approaches an expert would rarely reach
+  for first: a change of
   representation or problem, a dual or reduction, an approach from another
   field, or avoiding the work entirely;
 - for each, the expected payoff, its main risk, and the cheapest observation
   or argument that would rule it out.
 
-The probabilities are a private device for reaching past the familiar; they
-are not evidence. In the answer, label candidates only as typical or tail,
-with no numbers.
-
-Select in this order, never by the probability (it measures typicality, not
-quality):
+In the answer, label candidates as typical or tail. Select in this order,
+never by how familiar a candidate is:
 
 1. **Gate:** discard every candidate that a cheap test refutes or that breaks a
    hard requirement, recording its specific objection with the quantity
-   behind it ("O(nW) with W near 2^60", "needs 16 GB of 4 GB"), never a bare
+   behind it ("quadratic: about 10^12 steps at the stated size", "needs three
+   times the available memory"), never a bare
    "impractical" or "too slow". Run the cheapest falsifying test of a promising tail
    candidate before discarding it.
 2. **Simplicity:** among survivors, prefer the one with the fewest moving
@@ -167,47 +156,15 @@ quality):
 3. **Payoff:** choose a more complex survivor only when its estimated
    advantage exceeds the uncertainty of the estimate.
 
-For a resource objective, estimate the floor before listing candidates: the
-least any correct method pays in the stated regime (see
-[resource analysis](../../math-algorithms/methods/analyze.md#bound-the-target-first)).
-List every stage the data passes through (network, disk read, decompress,
-parse, compute such as hashing, compress, write), compute each stage's time at
-its rate and available parallelism, and take the largest: that stage binds.
-Give every stage a number: a measured rate (flagged when measured on a
-different host), a table range, or, for a stage nothing bounds, two
-thresholds stated as conditions. Its binding threshold is the rate of the
-next-slowest known stage; its feasibility threshold is the rate the deadline
-requires. For example: "link-bound at 3.6 h if storage reads at least
-3.125 GB/s; feasible in 12 h if it reads at least 0.93 GB/s; infeasible below
-that." A floor left symbolic, such as "N divided by SSD bandwidth", is
-missing. Aggregate rate = per-stream rate times independent streams; state
-the stream count assumed, since one large file is one stream.
-The floor is therefore at least the larger of the I/O floor (bytes that must
-move, at link, storage, or memory bandwidth) and the compute floor (work that
-must be done, at a realistic processing rate on the available cores). Cost each candidate the
-same way, including its own implementation's processing rate (a per-token
-interpreted loop, a parser, a decompressor), and against every hard limit,
-including memory, scratch space, and passes over the data; the gate rejects a
-candidate whose estimate breaks a limit. If the simplest survivor is within
-about twice the floor, take it. Report the binding resource and the chosen
-design's ratio to the floor with both figures and units, for example "CPU-bound
-at about 14 MB/s; I/O floor 50 GB at 3 GB/s." A measured rate is Observed for
-that implementation and machine.
-
-When a rate the floor depends on is unknown and commands can run, measure it
-yourself; do not defer a benchmark that takes under about a minute (for
-example `openssl speed -evp sha256`, or timing `zstd -19`, `gzip -d`, or a
-parser on generated data). Report it as Observed on this machine and sample,
-and say whether real data could differ. If nothing can be run, take a range
-from [typical rates](../../math-code/references/resource-models.md#typical-rates)
-as a stated assumption; never use a remembered figure without a source.
-
-A required-rate budget alone settles nothing: for a deadline or capacity
-question, give a break-even verdict. Compute the required rate R (work divided
-by cores and time) and compare it with the measured rate, or with both ends of
-the assumed range. If the verdict is the same at both ends, commit to it,
-conditional on the range. If it flips within the range, the verdict is
-"measure X first", naming that measurement and R.
+For a resource objective, before listing candidates, give every stage a
+number (for work that can run in parallel, its time at one stream and at all
+cores): measure it yourself when commands can run (never defer a benchmark
+that takes under a minute), otherwise state a range as an assumption. A rate
+left as a symbol is missing. Then name the binding resource, the ratio to the
+floor, and a break-even verdict. Cost each candidate the same way; the gate
+rejects one whose estimate breaks a hard limit, and if the simplest survivor is
+within about twice the floor, take it. Method and examples:
+[floors and verdicts](../../math-code/references/resource-models.md#floors-and-feasibility-verdicts).
 
 A tail candidate earns selection only through this order; the typical approach
 often wins, and should when it does. The unselected candidates are the

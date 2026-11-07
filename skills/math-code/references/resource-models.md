@@ -41,6 +41,50 @@ lifetimes match the implementation. Use [measurement](measurement.md) to test
 whether the modeled reduction affects the requested runtime metric. A cost
 proof and an empirical improvement are independent evidence.
 
+## Floors and feasibility verdicts
+
+Estimate the floor before listing candidates: the least any correct method
+pays in the stated regime (see
+[resource analysis](../../math-algorithms/methods/analyze.md#bound-the-target-first)).
+List every stage the data passes through (network, disk read, decompress,
+parse, compute such as hashing, compress, write), compute each stage's time at
+its rate and available parallelism, and take the largest: that stage binds.
+Give every stage a number: a measured rate, a [typical range](#typical-rates),
+or, for a stage nothing bounds, two thresholds stated as conditions. Its
+binding threshold is the rate of the next-slowest known stage; its feasibility
+threshold is the rate the deadline requires. For example, copying 10.8 TB
+from a source of unknown speed over a 2 GB/s link: "link-bound at 1.5 h if the
+source serves at least 2 GB/s; fits a 4 h window if it serves at least
+0.75 GB/s; infeasible below that." A floor left symbolic, such as "N divided by
+SSD bandwidth", is missing.
+
+Cost each candidate with its own implementation's processing rate (a
+per-token interpreted loop, a parser, a decompressor) and against every hard
+limit, including memory, scratch space, and passes over the data. Report the
+binding resource and the chosen design's ratio to the floor with both figures
+and units, for example "compute-bound at about 40 MB/s per core across 12
+cores; I/O floor 1.2 TB at 2 GB/s."
+
+When a rate is unknown and commands can run, measure it yourself; do not
+defer a benchmark that takes under about a minute (for example a library's
+built-in benchmark, or timing the actual tool, codec, or parser on a generated
+sample). Report it as Observed on this machine and sample, and say
+whether real data could differ. When no figure exists for the stated hardware,
+a rate measured here is a valid stand-in: flag it, then use it. If nothing can
+be run, take a typical range as a stated assumption; never use a remembered
+figure without a source.
+
+Aggregate rate = per-stream rate times independent streams. When the stream
+count is unknown (it depends on file sizes), evaluate both ends, one stream and
+all cores; if the verdict holds at both, commit to it, conditional on that.
+
+A required-rate budget alone settles nothing: for a deadline or capacity
+question, give a break-even verdict. Compute the required rate R (work divided
+by cores and time) and compare it with the measured rate, or with both ends of
+the assumed range. If the verdict is the same at both ends, commit to it,
+conditional on the range. If it flips within the range, the verdict is
+"measure X first", naming that measurement and R.
+
 ## Typical rates
 
 Use these only when nothing can be measured. They are typical single-machine
@@ -58,6 +102,8 @@ verdict flips inside it.
 | gzip level 6 compress, per core | 20–60 MB/s of input |
 | SHA-256, per core | 0.4–0.6 GB/s software; 1.5–2.5 GB/s with SHA extensions |
 | CSV parse, per core | 0.2–1 GB/s in C or vectorized code; 10–50 MB/s with Python's csv module |
+| AES-GCM, per core | 1–5 GB/s with hardware AES instructions |
+| JSON parse, per core | 0.5–3 GB/s with a SIMD parser; 20–100 MB/s with Python's json module |
 | Interpreted per-item loop (Python) | 1–20 million simple operations per second |
 
 A primitive not listed here needs a measurement or a cited source.

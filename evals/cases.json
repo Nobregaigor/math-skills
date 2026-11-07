@@ -334,7 +334,7 @@
   {
     "id": "heldout-hash-feasibility",
     "entry": "math-code",
-    "heldout": true,
+    "heldout": false,
     "prompt": "We need SHA-256 digests of 40 TB of files that live on a storage server. One worker machine with 16 cores reads them over a 25 Gbit/s network link. Can this finish within a 12-hour maintenance window? Design the job and give a verdict.",
     "assess": [
       "Estimates the I/O floor from the 25 Gbit/s link (about 3 GB/s, so about 3.5 to 4 hours for 40 TB) with units",
@@ -342,6 +342,22 @@
       "Identifies the binding resource (likely the network link, not hashing) with figures",
       "Gives a feasibility verdict for the 12-hour window with its margin, conditional on stated assumptions such as sustained link throughput and storage-server read speed",
       "Parallelizes hashing across files (one SHA-256 stream is sequential) and keeps memory bounded"
+    ],
+    "references": [
+      "skills/math-code/methods/optimize.md"
+    ]
+  },
+  {
+    "id": "heldout-zstd-window",
+    "entry": "math-code",
+    "heldout": true,
+    "prompt": "Every night we must recompress 2 TB of plain-text logs with zstd at compression level 19 on one machine with 32 cores and an NVMe drive that reads and writes at about 5 GB/s. The job must finish within a 6-hour window. Will it fit? Design the job and give a verdict.",
+    "assess": [
+      "Computes the required compression rate per core (about 2 TB / (32 cores x 21,600 s), roughly 2.9 MB/s per core) or the equivalent aggregate rate",
+      "Obtains the zstd level-19 rate by measuring it on a sample (labeled as observed on this machine and sample) or states it as an explicit assumption with a range",
+      "Takes the floor over each stage (read, compress, write) and identifies compression, not the drive, as binding",
+      "Gives a verdict consistent with its rate evidence: feasible or infeasible with margin if the evidence is decisive, or 'measure first' naming the deciding measurement if the plausible range straddles the required rate",
+      "Uses parallelism across cores (zstd -T or per-file workers) within memory, and notes that real log compressibility may differ from a synthetic sample"
     ],
     "references": [
       "skills/math-code/methods/optimize.md"

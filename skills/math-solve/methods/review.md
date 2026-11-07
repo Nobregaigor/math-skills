@@ -41,8 +41,16 @@ Circular dependence requires a genuine closing argument, not mutual citation.
 
 Attack the most consequential gap with a small exact check or
 [counterexample](counterexample.md). Failure to find one does not close the gap.
-An independent pass is useful when available; the same reasoning standards
-apply when reviewing without another agent.
+
+Review adversarially: treat each step as unjustified and each citation as
+unchecked until the review establishes it. Agreement with the author's
+explanation is not evidence; a reviewer who follows the author's reasoning
+inherits its blind spots. When the host provides an independent reviewer,
+give it only the statement, definitions, and artifact, not the reasoning or
+history that produced them. Without one, isolate the pass yourself: restate
+the target from the original source, then read the artifact cold before
+consulting any notes on how it was built. When several candidate arguments
+exist, compare them side by side for a step they all assume without proof.
 
 ## Report actionable findings
 

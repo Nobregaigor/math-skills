@@ -44,6 +44,23 @@ inputs, construct witnesses, expose a useful equation, select an induction
 object, or prove a semantic helper. Match induction hypotheses to recursive
 states; generalize changing accumulators and indices when necessary.
 
+When a proof splits into helper lemmas, gate the split before proving them:
+
+1. **Entailment:** state the lemmas with `sorry` bodies and prove the parent
+   from them first; the parent proof should use each lemma.
+2. **Plausibility:** test each lemma on small closed instances with `#eval` or
+   `decide` (or the project's existing property-testing tool, such as
+   Plausible when it is already a dependency). A false lemma can entail the
+   parent while making the remaining work impossible.
+3. **Progress:** each lemma is strictly easier than the parent: fewer
+   quantifiers or operators, a smaller program fragment, or a known result.
+   A lemma that restates the target in other words moves the difficulty
+   without reducing it.
+
+A residual `sorry` described as an established result is an unverified
+literature dependency; check it through
+[literature search](../../math-solve/methods/literature.md) or keep it open.
+
 Use [discovery and repair](../references/discovery-and-repair.md) for failed
 elaboration, missing lemmas, automation, or slow proofs. Use
 [project structure](../references/project-structure.md) when definitions, public
@@ -84,7 +101,9 @@ and any checks that project policy still requires.
 Review the final statement independently of its proof. For important exports,
 compile an application at the intended exact type and inspect `#print axioms`
 in a temporary audit file or dedicated audit target. Compare dependencies with
-the project's trust policy. For generated or custom metaprogramming, use the
+the project's trust policy. Apply the
+[vacuity check](../references/statement-and-trust.md#check-for-vacuity) when
+its conditions hold. For generated or custom metaprogramming, use the
 project's kernel-replay or independent-checking procedure when the assurance
 claim requires it; axiom output alone is not that procedure.
 

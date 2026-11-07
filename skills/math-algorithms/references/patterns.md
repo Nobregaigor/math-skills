@@ -1,7 +1,9 @@
 # Algorithm design and cost patterns
 
 Use only the patterns relevant to the current construction. These are proof
-obligations for choosing a method, not a claim that every problem fits one.
+obligations for choosing a method, not a claim that every problem fits one,
+and not an order of preference: the first familiar match is not automatically
+the best candidate.
 
 ## Dynamic programming and memoization
 

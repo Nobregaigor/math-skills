@@ -28,7 +28,8 @@ project rather than assuming a translator or profiler exists.
 
 A claim that quantifies over inputs or states, or asserts a cause, repair,
 equivalence, or invariant, is a reasoning claim. When `lean` or `lake` is
-available, state each material reasoning claim as a theorem over an explicit
+available and [effort triage](../math-solve/references/contract.md#effort-triage)
+calls for a formal check, state each such load-bearing claim as a theorem over an explicit
 model of the code read from source, and check it through
 [math-formalize](../math-formalize/SKILL.md). Use core Lean or `Std`. By
 default, write the model as a scratch file outside the user's project. Add it to
@@ -43,7 +44,9 @@ A theorem that also holds for the buggy model does not support the diagnosis.
 Lean checks the inference about the model; model fidelity to the source remains
 a correspondence claim with its own status.
 
-Measured claims stay Observed. Without Lean, give the informal argument and
+A diagnosed cause, repair, equivalence, or invariant over real code is at
+least Standard, so this default applies to it. A Routine claim, such as a
+one-line arithmetic fact or an evident loop bound, gets an informal check instead. Measured claims stay Observed. Without Lean, give the informal argument and
 report the claim as not formally checked.
 
 ## Navigate by obligation

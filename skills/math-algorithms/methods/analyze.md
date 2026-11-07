@@ -15,6 +15,17 @@ Separate worst-case, average-case, expected, amortized, and high-probability
 claims. Identify preprocessing, queries, updates, and memory separately when
 they matter to the request.
 
+## Bound the target first
+
+When a cost target or optimization objective is given before a construction
+exists, estimate the floor any correct method must pay in the named model:
+reading the input, producing the output, passes over data that does not fit
+in memory, bandwidth, or a known query, communication, or hardness bound (see
+[prove limits in the right direction](#prove-limits-in-the-right-direction)).
+A rough floor with its model stated is enough to compare candidates. If the
+simplest correct method already meets it within the requested tolerance,
+report that and stop; a large gap is the reason to search widely.
+
 ## Derive the bound from the construction
 
 Count the actual states and transitions, including per-transition work and

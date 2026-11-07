@@ -99,11 +99,56 @@ An unproved lemma remains an obligation wherever it is used. If tasks are
 delegated using capabilities authorized by the host, send the same claim
 identity and require evidence at the same standard on return.
 
+## Effort triage
+
+Before choosing a method, classify the task once. The tier sets both how
+widely to explore and how much assurance to buy; revise it when evidence
+shows the task is harder or easier than it looked.
+
+| Tier | Signal | Exploration | Assurance |
+| --- | --- | --- | --- |
+| Routine | Textbook fact or calculation, one evident method, little rides on it | None | A short informal check; no formal artifact |
+| Standard | Known problem class with a real choice of method or representation | Brief [candidate spread](#candidate-spread) | The entry's usual evidence; claims the answer depends on are eligible for a formal check |
+| Hard | Open-ended design, optimization, research-level claim, or an obvious approach that looks weak or merely adequate | Full candidate spread, including reformulations | The entry's usual evidence; decisive claims are eligible for a formal check, with refutation on the rejected model or approach when that separates them |
+
+Each entry keeps its own default for when an eligible claim is checked
+formally. Formalize a claim only when it is load-bearing, not evident on
+inspection, and an informal argument could plausibly be wrong. Tool availability alone
+does not justify a formal artifact; neither does the user's mention of a
+method for an evident step. State the tier in one line when it limits what
+was checked, so the user can raise it. A user's explicit request for a method,
+artifact, or assurance level overrides the tier.
+
+## Candidate spread
+
+The first approach that comes to mind is the most typical one, not
+necessarily the best. Listing a few approaches does not fix this: such a list
+collects the most familiar techniques. Before committing on a Standard or Hard
+task, write a short spread:
+
+- four or five candidate approaches, each with a rough probability that an
+  expert would reach for it first;
+- at least one or two tail candidates below about 0.15: a change of
+  representation or problem, a dual or reduction, an approach from another
+  field, or avoiding the work entirely;
+- for each, the expected payoff, its main risk, and the cheapest observation
+  or argument that would rule it out.
+
+Select by expected payoff, cost, and the result of those cheap tests, never by
+the stated probability: it measures typicality, not quality. A tail candidate
+earns selection only through its payoff; the typical approach often wins, and
+should when it does. Run the cheapest falsifying test of a promising tail
+candidate before discarding it. The unselected candidates are the alternative
+routes for [route exploration](#route-exploration). Show the spread to the
+user when the choice of approach is part of the answer, as in design and
+optimization; otherwise keep it brief or internal.
+
 ## Route exploration
 
 One failed attempt is evidence about that route, not about the problem.
 When a route fails, record the route and the exact step where it broke, then
-try a genuinely different one: another architecture or mechanism from the
+take the next viable candidate from the spread, or another genuinely different
+route: another architecture or mechanism from the
 method's list, a change of representation (dual, generating function,
 complement, quotient), a strengthened or generalized statement, a special
 case or small instance to compute, or a known result found through literature

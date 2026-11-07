@@ -20,7 +20,10 @@ approximate arithmetic, use [numerical behavior](../references/numerical-behavio
 
 ## Resolve the consequential uncertainty
 
-Compare plausible alternatives at the detail needed for the decision. State
+Generate alternatives with a
+[candidate spread](../../math-solve/references/contract.md#candidate-spread),
+including at least one that changes the problem framing rather than only the
+implementation. Compare them at the detail needed for the decision. State
 what observation or argument would reject each candidate. Select the cheapest
 useful evidence: a counterexample, calculation, proof, simulation, or small
 prototype. A prototype should answer a named question and have a stopping
@@ -39,7 +42,7 @@ critical property, or [optimization](optimize.md) once its objective is fixed.
 
 Use [correspondence](../references/correspondence.md) to state which requirements
 the model represents and what future implementation must realize. When Lean
-is available, check the candidate's critical invariant on its model, and refute
+is available and triage calls for it, check the candidate's critical invariant on its model, and refute
 it on a rejected alternative when that separates them. A model theorem supports
 the design; it does not verify unwritten code.
 

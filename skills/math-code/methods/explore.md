@@ -37,6 +37,9 @@ for mathematical computations. Use [resource models](../references/resource-mode
 for predicted costs and [measurement](../references/measurement.md) for
 prototype comparisons. Call [verification](verify.md) for a candidate's
 critical property, or [optimization](optimize.md) once its objective is fixed.
+When the request states a performance target or asks for speed, memory, or
+scale, take the baseline, floor, and level spread from
+[optimization](optimize.md#establish-the-baseline-and-cost) before choosing a design.
 
 ## Make a conditional choice
 

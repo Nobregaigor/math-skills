@@ -47,10 +47,13 @@ whose candidates cover distinct levels, at least one from each level that applie
 - **System:** batching, caching, I/O shape, parallelism, or moving the work.
 
 Collapse here usually looks like micro-tuning the existing loop or, from
-scratch, polishing the first design that came to mind. Estimate
-each candidate's gain in the stated regime before choosing; a reformulation
-that removes the hot path outranks a faster version of it. Report the spread
-with the chosen candidate and why the others lost.
+scratch, polishing the first design that came to mind. Estimate each
+candidate's cost against the floor and select with the contract's gate,
+simplicity, then payoff order; a reformulation that removes the hot path
+outranks a faster version of it, and a simple design near the floor outranks
+an intricate one. Report the floor, the chosen design's ratio to it, and the spread
+with the chosen candidate and why the others lost; when one candidate clearly
+dominates, a line naming the others and why they lose is enough.
 
 ## Evaluate a transformation
 

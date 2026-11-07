@@ -17,7 +17,7 @@ Select the method for the current objective:
 | Clarify a feature, assess feasibility, or choose among designs | [Explore](methods/explore.md) |
 | Establish a property of a design, implementation, or particular result | [Verify](methods/verify.md) |
 | Explain an observed failure and validate a requested repair | [Debug](methods/debug.md) |
-| Improve a defined resource objective while preserving required behavior | [Optimize](methods/optimize.md) |
+| Improve a defined resource objective while preserving required behavior, including new code built to a performance target | [Optimize](methods/optimize.md) |
 
 Methods select focused references only when their conditions apply. For
 requirements/model fidelity or implementation coverage, read

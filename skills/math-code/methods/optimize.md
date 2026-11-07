@@ -15,7 +15,11 @@ reproducible baseline and to locate the cost worth changing.
 From scratch, the baseline is the simplest correct reference (see
 [build a clear reference first](../../math-algorithms/methods/design.md#build-a-clear-reference-first)),
 costed analytically, never your own first optimized draft. Keep the reference
-as the behavior oracle: the optimized version is checked against it.
+as the behavior oracle: implement it exactly (see the executable reference
+model in [correspondence](../references/correspondence.md#select-an-approach))
+and diff the optimized output against it on small arbitrary inputs, including
+duplicates, empty input, and ties. Counts known by construction are not a
+reference: they test only the inputs the author thought of.
 
 In both cases, estimate a floor for the stated regime before choosing a
 design: the larger of the I/O floor (reading the input, writing the output,

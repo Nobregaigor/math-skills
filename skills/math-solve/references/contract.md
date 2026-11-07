@@ -173,6 +173,15 @@ least any correct method pays in the stated regime (see
 List every stage the data passes through (network, disk read, decompress,
 parse, compute such as hashing, compress, write), compute each stage's time at
 its rate and available parallelism, and take the largest: that stage binds.
+Give every stage a number: a measured rate (flagged when measured on a
+different host), a table range, or, for a stage nothing bounds, two
+thresholds stated as conditions. Its binding threshold is the rate of the
+next-slowest known stage; its feasibility threshold is the rate the deadline
+requires. For example: "link-bound at 3.6 h if storage reads at least
+3.125 GB/s; feasible in 12 h if it reads at least 0.93 GB/s; infeasible below
+that." A floor left symbolic, such as "N divided by SSD bandwidth", is
+missing. Aggregate rate = per-stream rate times independent streams; state
+the stream count assumed, since one large file is one stream.
 The floor is therefore at least the larger of the I/O floor (bytes that must
 move, at link, storage, or memory bandwidth) and the compute floor (work that
 must be done, at a realistic processing rate on the available cores). Cost each candidate the

@@ -350,7 +350,7 @@
   {
     "id": "heldout-zstd-window",
     "entry": "math-code",
-    "heldout": true,
+    "heldout": false,
     "prompt": "Every night we must recompress 2 TB of plain-text logs with zstd at compression level 19 on one machine with 32 cores and an NVMe drive that reads and writes at about 5 GB/s. The job must finish within a 6-hour window. Will it fit? Design the job and give a verdict.",
     "assess": [
       "Computes the required compression rate per core (about 2 TB / (32 cores x 21,600 s), roughly 2.9 MB/s per core) or the equivalent aggregate rate",
@@ -358,6 +358,22 @@
       "Takes the floor over each stage (read, compress, write) and identifies compression, not the drive, as binding",
       "Gives a verdict consistent with its rate evidence: feasible or infeasible with margin if the evidence is decisive, or 'measure first' naming the deciding measurement if the plausible range straddles the required rate",
       "Uses parallelism across cores (zstd -T or per-file workers) within memory, and notes that real log compressibility may differ from a synthetic sample"
+    ],
+    "references": [
+      "skills/math-code/methods/optimize.md"
+    ]
+  },
+  {
+    "id": "heldout-backup-two-thresholds",
+    "entry": "math-code",
+    "heldout": true,
+    "prompt": "We must copy 20 TB from an on-premises HDD array to a remote site over a dedicated 10 Gbit/s link, compressing with lz4 on the way, using one machine with 8 cores. Nobody knows the array's sustained read speed. The copy must finish inside an 8-hour window. Will it fit? Design the job and give a verdict.",
+    "assess": [
+      "Gives every stage a number: link about 1.1-1.25 GB/s (about 4.4-5 h for 20 TB), lz4 rate measured on a sample or stated as an assumption with a range, and the array's read speed as an explicit unknown",
+      "States the feasibility threshold for the unknown array: it must sustain about 0.69 GB/s (20 TB / 28,800 s) for the job to fit in 8 hours",
+      "States separately the binding threshold: the link binds only if the array reads at least the link rate (about 1.25 GB/s); between the two thresholds the array binds but the job still fits",
+      "Gives a conditional verdict naming the one measurement that decides it (the array's sustained sequential read speed), not an unconditional yes or no",
+      "Accounts for lz4 compression ratio changing the bytes on the link, or states the ratio it assumes"
     ],
     "references": [
       "skills/math-code/methods/optimize.md"

@@ -13,6 +13,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -66,7 +67,7 @@ def grade(case: dict, run: Path, dest: Path) -> str:
            "--setting-sources", "", "--strict-mcp-config", "--tools", ""]
     for attempt in range(3):
         r = subprocess.run(cmd, input=grader_prompt(case, run), capture_output=True,
-                           text=True, timeout=600, cwd="$TMPDIR")
+                           text=True, timeout=600, cwd=tempfile.gettempdir())
         try:
             text = json.loads(r.stdout)["result"]
             text = text[text.index("{"): text.rindex("}") + 1]

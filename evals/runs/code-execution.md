@@ -123,8 +123,8 @@ with `tracemalloc`, so it does not perturb timing samples.
 
 | Queries per build | Scan median ms | Index median ms | Scan peak traced bytes | Index peak traced bytes |
 | --- | --- | --- | --- | --- |
-| 1 | 0.087542 | 0.131125 | 136 | 2621704 |
-| 200 | 18.837958 | 0.133417 | 1704 | 2621704 |
+| 1 | 0.089958 | 0.134375 | 136 | 2621704 |
+| 200 | 19.382833 | 0.144792 | 1704 | 2621704 |
 
 The one-query indexed candidate is slower here when setup is included; the
 200-query candidate is faster. The index uses substantially more traced peak

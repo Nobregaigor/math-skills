@@ -91,7 +91,7 @@ def main():
                             "lean_source_sha256": hashlib.sha256(source.encode()).hexdigest(),
                             "status": "passed"})
             print(f"PASS {chapter.name}: {lines} lines, {len(blocks)} Lean blocks", flush=True)
-    report = {"lean_version": version.stdout.strip(), "lean_path": lean,
+    report = {"lean_version": version.stdout.strip(),
               "lean_sha256": hashlib.sha256(Path(lean).read_bytes()).hexdigest(),
               "contract": "ordered Lean fences per chapter, import Std, namespace ChapterNN",
               "chapters": records}

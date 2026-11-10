@@ -21,6 +21,9 @@ import tempfile
 import time
 import tracemalloc
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from portable import portable  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "evals/runtime"
 
@@ -152,7 +155,7 @@ def main():
     except (OSError, ValueError, RuntimeError, AssertionError, subprocess.TimeoutExpired) as error:
         report["result"] = "fail"
         report["error"] = str(error)
-    args.output.write_text(json.dumps(report, indent=2) + "\n")
+    args.output.write_text(portable(json.dumps(report, indent=2)) + "\n")
     print(json.dumps({"result": report["result"], "output": str(args.output)}))
     return 0 if report["result"] == "pass" else 1
 

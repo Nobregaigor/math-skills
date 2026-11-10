@@ -220,3 +220,12 @@ Runtime evidence uses `fixture-integration` scope. The coverage validator checks
 its digest-bound execution log, expected versus actual exits, and source
 identities; unit tests ensure expected rejection is not confused with failed
 execution and a changed source identity cannot retain passing evidence.
+
+## Path redaction
+
+On 2026-11-10, workstation paths in the retained Codex transcripts, run
+reports, and the preliminary runtime log were rewritten: the repository root
+became `$REPO`, the home directory `~`, and temporary directories `$TMPDIR`.
+Nothing else in those files changed, and their recorded digests now bind the
+redacted bytes. The final runtime log and the Lean guide report were re-run
+instead. New runs apply the same rewrite through `evals/portable.py`.

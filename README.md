@@ -29,7 +29,7 @@ lead to a counterexample check, a computation to certificate verification,
 or an algorithm to formalization. Each transition carries the same claim
 and evidence, and returns its result to the calling workflow.
 
-See [architecture and source analysis](docs/skills-architecture.md) for the
+See [architecture and source analysis](docs/architecture.md) for the
 distinction between this navigation graph and a proof-dependency graph.
 
 Conditional routes also live inside methods: formulation can lead to feature
@@ -53,15 +53,15 @@ bounds, and measured improvements retain separate evidence statuses. Before
 code exists, implementation correspondence remains a future obligation.
 
 Cross-links connect software questions to the existing mathematical entries and
-return their results to the calling method. See the [architecture](docs/skills-architecture.md#software-reasoning)
+return their results to the calling method. See the [architecture](docs/architecture.md#software-reasoning)
 for ownership and graph routes, and [software cases](evals/domain-code.json) for
 acceptance scenarios and assessment criteria.
 
 ## Domain coverage
 
-The [coverage matrix](docs/domain-coverage.md) describes 41 expanded domain
+The [coverage matrix](docs/coverage/domain-coverage.md) describes 41 expanded domain
 leaves with direct routes, source inputs, implemented scope, evaluations, and
-remaining limits. The [source mapping](docs/source-coverage.md) accounts for all
+remaining limits. The [source mapping](docs/coverage/source-coverage.md) accounts for all
 183 supplied entries. All 86 research-domain entries have a scoped mapping;
 this is not a claim to implement every technique in each field.
 
@@ -180,7 +180,7 @@ still have explicitly unformalized subclaims.
 
 [Live Codex CLI checks](evals/runs/live-harness.md) passed for the original five entries,
 with natural-language selection and a post-fix routing retest. The
-[coverage matrix](docs/domain-coverage.md) separates deductive, Lean, and live
+[coverage matrix](docs/coverage/domain-coverage.md) separates deductive, Lean, and live
 entry evidence. These are acceptance runs, rather than a benchmark of general
 ability; Claude and Hermes were not exercised. The new `math-code` entry has
 separate [software evaluation evidence](evals/README.md#software-connection-cases);

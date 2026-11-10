@@ -191,5 +191,9 @@ local timing/memory measurements with raw samples. These are scoped fixture
 checks, not a general source translator or benchmark of skill effectiveness.
 Run the local suite above for structural, packaging, evidence-integrity, and
 finite-example checks.
-The source inputs and their licenses are credited in [PROVENANCE.md](PROVENANCE.md).
+
+## License
+
+[MIT](LICENSE). `docs/lean/` is pre-existing third-party material and is not covered by the MIT license.
+Source inputs and their licenses are credited in [PROVENANCE.md](PROVENANCE.md).
 

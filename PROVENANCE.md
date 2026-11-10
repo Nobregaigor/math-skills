@@ -34,6 +34,7 @@ These license facts describe the inspected snapshots. They do not identify
 the license of every later upstream revision. Any future incorporation of
 third-party text or code must preserve its applicable notices and terms.
 The new material in this repository is distributed under [MIT](LICENSE).
+`docs/lean/` is pre-existing third-party material and is not covered by the MIT license.
 
 The expanded [domain matrix](docs/domain-coverage.md) and
 [source-entry mapping](docs/source-coverage.md) retain specific source-resource

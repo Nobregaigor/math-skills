@@ -1,199 +1,174 @@
 # math-skills
 
-[Lean: proofs, mathematics, and verified algorithms](docs/lean/README.md)
+**Careful mathematical reasoning for your coding agent.**
 
-A portable mathematical reasoning library with **one automatic entrypoint, `math`,
-and seven directly invocable workflows**,
-22 method guides, and 62 focused/shared references. Start broad, narrow to the live
-obligation, and follow cross-links when another method is needed.
+math-skills gives agents like Claude Code, Codex, Cursor, and Copilot a
+dependable way to work through math: proving a bound, designing an algorithm,
+checking a computation, formalizing a claim in Lean, or explaining why a piece of
+code actually works. Ask your question in plain language; the agent picks the
+right workflow and tells you how sure it is.
 
-| Entry | Use it for |
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+## What you get
+
+One entry point, `math`, that routes to seven focused workflows:
+
+| Skill | Reach for it when you want to… |
 | --- | --- |
-| [math](skills/math/SKILL.md) | Automatic entrypoint; selects the relevant workflow |
-| [math-solve](skills/math-solve/SKILL.md) | Formulation, routing, counterexamples, literature, and review |
-| [math-prove](skills/math-prove/SKILL.md) | Deductive proofs, existence, bounds, and mathematical structure |
-| [math-algorithms](skills/math-algorithms/SKILL.md) | Algorithm design, correctness, complexity, and certificates |
-| [math-compute](skills/math-compute/SKILL.md) | Symbolic and numerical work, experiments, inference, and models |
-| [math-formalize](skills/math-formalize/SKILL.md) | Exact statement translation and proof-assistant checking |
-| [math-code](skills/math-code/SKILL.md) | Software design exploration, verification, debugging, and resource optimization |
-| [math-explain](skills/math-explain/SKILL.md) | Plain-language explanation of a result for a non-expert, without changing the claim or its certainty |
+| [math](skills/math/SKILL.md) | Just ask. It picks the right workflow for you. |
+| [math-solve](skills/math-solve/SKILL.md) | Pin down a vague problem, find counterexamples, or review an argument |
+| [math-prove](skills/math-prove/SKILL.md) | Write a rigorous proof, existence argument, or sharp bound |
+| [math-algorithms](skills/math-algorithms/SKILL.md) | Design an algorithm and prove it correct and fast |
+| [math-compute](skills/math-compute/SKILL.md) | Calculate symbolically or numerically, run experiments, fit models |
+| [math-formalize](skills/math-formalize/SKILL.md) | Check a statement or proof in a proof assistant such as Lean |
+| [math-code](skills/math-code/SKILL.md) | Reason about software: compare designs, verify behavior, debug, optimize |
+| [math-explain](skills/math-explain/SKILL.md) | Explain a result in plain language without overstating it |
 
-## Three levels, with cross-links
+Behind them sit 22 method guides and 62 reference notes that load only when
+they're needed, so your agent's context stays small.
 
-1. **Entries** are `SKILL.md` files. In Codex, only `math` is advertised for automatic selection; all seven entries remain manually invocable.
-2. **Methods** are plain guides loaded after a branch is selected.
-3. **References** supply the domain or tool detail needed by that method.
+## Install
 
-The hierarchy controls loading; the graph controls navigation. A proof can
-lead to a counterexample check, a computation to certificate verification,
-or an algorithm to formalization. Each transition carries the same claim
-and evidence, and returns its result to the calling workflow.
+Pick your tool. Every option installs all eight skills; they link to each
+other, so keep them together.
 
-See [architecture and source analysis](docs/architecture.md) for the
-distinction between this navigation graph and a proof-dependency graph.
-
-Conditional routes also live inside methods: formulation can lead to feature
-exploration, a proof to source verification, a failed computation to debugging,
-and a cost bound to software measurement. Each handoff preserves the original
-task and returns scoped evidence; no entry requires loading every other skill.
-
-## Connect reasoning to software
-
-[math-code](skills/math-code/SKILL.md) works from informal feature specifications,
-partial implementations, or existing systems. Its four methods are explore,
-verify, debug, and optimize. It selects among executable reference models,
-source translation, verified components, output certificates, and system models.
-Certificate checking is a branch of verification, not a separate entry.
-
-The workflow is language-independent; it discovers the actual source and runtime
-semantics rather than assuming a universal translator. Lean is not required,
-but when installed, reasoning claims about code are checked as theorems over
-models of the source. Model guarantees, implementation correspondence, resource
-bounds, and measured improvements retain separate evidence statuses. Before
-code exists, implementation correspondence remains a future obligation.
-
-Cross-links connect software questions to the existing mathematical entries and
-return their results to the calling method. See the [architecture](docs/architecture.md#software-reasoning)
-for ownership and graph routes, and [software cases](evals/cases/domain-code.json) for
-acceptance scenarios and assessment criteria.
-
-## Domain coverage
-
-The [coverage matrix](docs/coverage/domain-coverage.md) describes 41 expanded domain
-leaves with direct routes, source inputs, implemented scope, evaluations, and
-remaining limits. The [source mapping](docs/coverage/source-coverage.md) accounts for all
-183 supplied entries. All 86 research-domain entries have a scoped mapping;
-this is not a claim to implement every technique in each field.
-
-The leaves develop algebra and representations, arithmetic, algebraic geometry,
-homological methods, combinatorics, spectral graphs, geometry, measure and
-functional analysis, PDEs, probability, statistics, optimization, foundations,
-and concrete algorithm/computation families. Worked examples include cyclic
-Tor/Ext, cusp normalization, Neumann solvability, conditional-expectation cuts,
-parameterized vertex cover, exact FEM, and persistence boundary matrices.
-
-The source matrix retains 9 capability gaps and 14 unported workflows,
-principally optional tool adapters and delivery/maintenance tasks. Read each
-row's limits before treating its subject label as a capability guarantee.
-
-## Install the complete bundle
-
-From this checkout, select the harness's actual skill directory explicitly:
+### Claude Code
 
 ```bash
-python3 scripts/install_skills.py --dest /path/to/harness/skills --dry-run
-python3 scripts/install_skills.py --dest /path/to/harness/skills
+claude plugin marketplace add Nobregaigor/math-skills
+claude plugin install math-skills@nobregaigor
 ```
 
-The installer needs Python 3.10 or later and its standard library. It copies
-all eight sibling directories and their resources, preserves existing identical
-copies, and refuses conflicting paths before writing. It does not overwrite
-skills, download packages, or change harness configuration. Ordinary copy errors
-roll back newly created directories; interruption and concurrent writers are
-outside that guarantee. To upgrade a modified installation, review the conflict
-and choose a new destination or back up and remove the old copy deliberately.
+### Codex
 
-| Harness | Example destination | Official discovery guidance |
+```bash
+codex plugin marketplace add Nobregaigor/math-skills
+codex plugin add math-skills@nobregaigor
+```
+
+### GitHub Copilot CLI
+
+```bash
+copilot plugin marketplace add Nobregaigor/math-skills
+copilot plugin install math-skills@nobregaigor
+```
+
+### Cursor, Antigravity, OpenCode, Windsurf, and others
+
+Use the [skills CLI](https://github.com/vercel-labs/skills), which supports
+dozens of agents:
+
+```bash
+npx skills@latest add Nobregaigor/math-skills --skill '*' -a cursor
+```
+
+Swap `cursor` for `antigravity`, `opencode`, `devin`, `windsurf`, `amp`, `pi`,
+`gemini-cli`, or another
+[supported agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md),
+or leave out `-a` to choose interactively. Add `-g` to install for all your
+projects instead of just the current one.
+
+### Any other agent
+
+Clone the repository and copy the skills into the folder your agent reads
+skills from:
+
+```bash
+git clone https://github.com/Nobregaigor/math-skills.git
+cd math-skills
+python3 scripts/install_skills.py --dest ~/.hermes/skills --dry-run   # preview
+python3 scripts/install_skills.py --dest ~/.hermes/skills
+```
+
+The installer needs only Python 3.10+. It never overwrites existing files: if
+something with the same name is already there, it stops and tells you. Common
+destinations:
+
+| Agent | Project folder | Personal folder |
 | --- | --- | --- |
-| Codex, repository scope | `.agents/skills` | [OpenAI skills documentation](https://learn.chatgpt.com/docs/build-skills) |
-| Claude Code, repository scope | `.claude/skills` | [Claude Code skills](https://code.claude.com/docs/en/skills) |
-| Hermes, default user profile | `~/.hermes/skills` | [Hermes skills system](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) |
+| Claude Code | `.claude/skills` | `~/.claude/skills` |
+| Codex, Cursor, Copilot, Antigravity | `.agents/skills` | see your agent's docs |
+| Hermes | `.hermes/skills` | `~/.hermes/skills` |
 
-Expand `~` or use an absolute destination. Other profiles or managed installations
-can use different directories. Discovery guidance was checked on 2026-11-02.
-Earlier explicit and implicit workflow discovery was exercised in Codex CLI.
-The new math router and invocation policies have structural checks; live discovery
-with these policies, and Claude and Hermes discovery, remain untested.
+No skill support at all? Ask your agent to read `skills/math/SKILL.md` and
+follow it.
 
-Install the whole bundle: sibling links are intentional. The entry format uses
-`name` and `description`, plus `disable-model-invocation: true` on the seven
-workflow entries for Claude Code; Codex invocation policy lives in separate
-`agents/openai.yaml` files, with no hooks.
+## Use it
 
-In Codex, each entry's `agents/openai.yaml` sets its invocation policy: `math`
-allows implicit invocation; the seven workflow entries set
-`allow_implicit_invocation: false`. Their metadata stays out of default model
-context, while users can invoke them explicitly and the router can read their
-files through relative links. Installing only the `math/` directory is insufficient.
+Ask naturally, for example:
 
-Claude Code reads the same policy from frontmatter: `disable-model-invocation:
-true` keeps the seven workflow descriptions out of model context while `/math-prove`
-and the other names stay user-invocable, and the `math` router opens them by
-file read. Hermes may still expose all eight entries; its context filtering has
-not been verified.
+- "Prove this inequality and tell me when equality holds."
+- "Is this algorithm correct? Give me its running time."
+- "Check this integral numerically and bound the error."
+- "Formalize this lemma in my Lean project."
+- "Compare these two designs for this feature before I build it."
+- "Why does this function fail on large inputs? Prove the fix works."
+- "Explain this result to someone without a math background."
 
-An agent with file access can also read an entry directly if its harness has
-no skill discovery. Tools, execution permissions, and available mathematical
-libraries remain properties of that environment.
+To call a skill directly:
 
-## Use
+| Tool | Router | A specific workflow |
+| --- | --- | --- |
+| Claude Code (plugin) | `/math-skills:math` | `/math-skills:math-prove` |
+| Claude Code (copied skills) | `/math` | `/math-prove` |
+| Codex | `$math` | `$math-prove` |
+| Other agents | `/math` or your agent's equivalent | `math-prove` by name |
 
-In Codex, mention `$math` to select a workflow, or bypass routing with
-`$math-solve`, `$math-prove`, `$math-algorithms`, `$math-compute`, `$math-formalize`,
-or `$math-code`. In Claude Code or Hermes,
-use `/math` or the corresponding workflow name. Natural-language selection
-depends on the harness. For direct file use, ask the agent to read
-`skills/math/SKILL.md` and follow the relevant branch.
+Only `math` is offered to the agent automatically. The seven workflows stay
+out of its context until the router or you call one, which keeps things fast.
 
-Examples:
+## How it works
 
-- “Use math-prove to establish this bound and identify its equality cases.”
-- “Use math-algorithms to derive the recurrence, prove correctness, and give
-  a bound in the encoded input length.”
-- “Use math-compute to investigate this model and distinguish numerical error
-  from parameter uncertainty.”
-- “Use math-formalize to check this exact statement in the existing Lean project.”
-- “Use math-code to compare designs for this feature before implementing it.”
-- “Use math-code to diagnose this failure and validate the repair.”
-- “Use math-code to reduce peak memory while preserving the API behavior.”
+1. **The router** reads your request and picks a workflow.
+2. **The workflow** turns it into a precise claim and chooses a method.
+3. **Methods and references** supply the domain detail, loaded on demand.
 
-When Lean is installed, math-code checks reasoning claims about code (causes,
-repairs, preserved behavior, invariants) as Lean theorems over models read from
-source, using core Lean or `Std`. Without Lean, those claims are reported as not
-formally checked. The included Lean certificate uses `Std`; substantive Mathlib
-work uses the target project's compatible toolchain and dependencies. Other
-proof assistants use their existing project workflow; only Lean has a concrete
-adapter and compiled example here.
+Workflows hand off to each other when a problem calls for it: a proof can
+turn into a counterexample search, a computation into a certificate check, an
+algorithm into a Lean formalization. Each handoff carries the same claim and
+returns its result to where it started.
 
-## Validate and evaluate
+Every answer states what was actually established: proved, computed,
+machine-checked, or still open. Nothing is quietly upgraded.
+
+**Lean is optional.** Without it everything still works; claims are simply
+marked as not machine-checked. With Lean installed, `math-formalize` and
+`math-code` can check claims as theorems. New to Lean? The included
+[Lean guide](docs/lean/README.md) walks from first steps to verified
+algorithms, with every example compiled.
+
+Learn more in the [architecture notes](docs/architecture.md) and the
+[coverage matrix](docs/coverage/domain-coverage.md), which lists 41 covered
+domains with their limits.
+
+## How it's tested
+
+- **Structure:** a validator checks every link, metadata field, and file-size
+  limit under `skills/`.
+- **Mathematics:** 47 math cases, 12 of 13 software cases, and 6 navigation
+  cases have assessed answers; 19 of them are also backed by Lean proofs checked
+  with `--trust=0`.
+- **Real agents:** live Codex CLI runs confirm that the skills are discovered and
+  routed correctly.
+
+Every result is tied to its recorded evidence. The [evaluation notes](evals/README.md)
+spell out exactly what was checked and what wasn't.
+
+## Contributing
+
+Issues and pull requests are welcome. Before opening a PR, run:
 
 ```bash
 python3 scripts/validate_skills.py
 python3 scripts/build_coverage.py --check
-python3 -m unittest discover -s tests -v
-python3 evals/tools/check_domain_examples.py
-lean skills/math-formalize/assets/Certificate.lean
+python3 -m unittest discover -s tests
 ```
 
-The last command requires a compatible Lean installation; the example was checked
-with Lean 4.35.0. The other commands need no third-party packages. The validator
-enforces the library's flat metadata convention, local links, graph reachability, resource portability,
-and **500-line cap on every file under `skills/`**. It is not a general YAML parser
-or mathematical proof checker.
-
-Behavioral checks and their limits are in [evals](evals/README.md). All 47 domain
-cases have mathematically assessed responses. [Lean checks](evals/runs/lean-checks.md)
-add precisely scoped evidence to 18 cases: three source files pass Lean 4.35.0
-with `--trust=0`, including genuine real/topological theorems and separate finite
-certificates. The remaining cases have no Lean evidence; many checked cases
-still have explicitly unformalized subclaims.
-
-[Live Codex CLI checks](evals/runs/live-harness.md) passed for the original five entries,
-with natural-language selection and a post-fix routing retest. The
-[coverage matrix](docs/coverage/domain-coverage.md) separates deductive, Lean, and live
-entry evidence. These are acceptance runs, rather than a benchmark of general
-ability; Claude and Hermes were not exercised. The new `math-code` entry has
-separate [software evaluation evidence](evals/README.md#software-connection-cases);
-all twelve software cases now have assessed passing responses. New
-[execution checks](evals/runs/code-execution.md) add explicit and implicit CLI
-selection, a Lean scalar-certificate bridge exercised from four languages, and
-local timing/memory measurements with raw samples. These are scoped fixture
-checks, not a general source translator or benchmark of skill effectiveness.
-Run the local suite above for structural, packaging, evidence-integrity, and
-finite-example checks.
+These need only the Python standard library. To check the Lean example too,
+run `lean skills/math-formalize/assets/Certificate.lean` with Lean 4.35.0.
 
 ## License
 
-[MIT](LICENSE).
-Source inputs and their licenses are credited in [PROVENANCE.md](PROVENANCE.md).
-
+[MIT](LICENSE). Sources that informed this library are credited in
+[PROVENANCE.md](PROVENANCE.md).

@@ -1,0 +1,16 @@
+{
+  "name": "nobregaigor",
+  "description": "Igor Nobrega's agent plugins.",
+  "owner": {
+    "name": "Igor Nobrega",
+    "url": "https://github.com/Nobregaigor"
+  },
+  "plugins": [
+    {
+      "name": "math-skills",
+      "source": "./",
+      "description": "Mathematical reasoning for coding agents: proofs, algorithms, computation, formalization, software verification, and plain-language explanation.",
+      "category": "productivity"
+    }
+  ]
+}

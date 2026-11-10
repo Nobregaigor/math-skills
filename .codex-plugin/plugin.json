@@ -1,0 +1,11 @@
+{
+  "name": "math-skills",
+  "version": "1.0.0",
+  "description": "Mathematical reasoning for coding agents: proofs, algorithms, computation, formalization, software verification, and plain-language explanation.",
+  "author": { "name": "Igor Nobrega", "url": "https://github.com/Nobregaigor" },
+  "homepage": "https://github.com/Nobregaigor/math-skills",
+  "repository": "https://github.com/Nobregaigor/math-skills",
+  "license": "MIT",
+  "keywords": ["math", "proofs", "algorithms", "lean", "formalization", "verification"],
+  "skills": "./skills/"
+}

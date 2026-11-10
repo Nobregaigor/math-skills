@@ -24,7 +24,7 @@ estimate. The results support the recorded tasks and checks, not entire fields.
 
 The [result ledger](domain-results.json) records case IDs, artifact paths and
 SHA-256, mathematical assessments, and verification modes. The
-[matrix](../docs/domain-coverage.md) shows assessed results case by case.
+[matrix](../docs/coverage/domain-coverage.md) shows assessed results case by case.
 Historical review comments in raw artifacts describe the version seen at that
 moment; resolutions made afterward are recorded below.
 

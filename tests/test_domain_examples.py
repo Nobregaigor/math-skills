@@ -4,7 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evals"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evals/tools"))
 
 from check_domain_examples import CHECKS, combine_crt, rank_f2, valid_flow
 

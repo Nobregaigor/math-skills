@@ -24,7 +24,7 @@ import tracemalloc
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from portable import portable  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "evals/runtime"
 
 

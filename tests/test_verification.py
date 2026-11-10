@@ -31,7 +31,9 @@ class VerificationTests(unittest.TestCase):
         evidence = evidence or [self.report, self.proof]
         self.row["files"] = {str(p.relative_to(self.root)): hashlib.sha256(p.read_bytes()).hexdigest()
                              for p in evidence}
-        (self.root / "evals/verification-results.json").write_text(json.dumps([self.row]))
+        ledger = self.root / "evals/results/verification-results.json"
+        ledger.parent.mkdir(exist_ok=True)
+        ledger.write_text(json.dumps([self.row]))
 
     def test_partial_scope_is_retained_and_changed_source_rejected(self):
         self.save()

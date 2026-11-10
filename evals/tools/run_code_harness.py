@@ -10,9 +10,9 @@ import subprocess
 import sys
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-sys.path.insert(0, str(ROOT / "evals"))
+sys.path.insert(0, str(ROOT / "evals/tools"))
 from install_skills import install
 from portable import portable, portable_file
 

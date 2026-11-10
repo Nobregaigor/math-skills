@@ -13,7 +13,7 @@ Run from the repository root:
 ```sh
 rtk proxy ~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean --version
 rtk proxy ~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean evals/lean/FiniteCertificates.lean
-rtk proxy shasum -a 256 evals/lean/FiniteCertificates.lean evals/domain-algebra.json evals/domain-algorithms.json
+rtk proxy shasum -a 256 evals/lean/FiniteCertificates.lean evals/cases/domain-algebra.json evals/cases/domain-algorithms.json
 ```
 
 Final explicit source-file compile: **exit 0**, no errors or warnings. The compiler checked the theorem bodies, the `ApplicationChecks` namespace of explicit theorem applications at intended types, and 48 `#print axioms` commands. The final output contains no `sorryAx`. The application checks cover every requested domain family, including decoder correctness rather than only encoder identities.
@@ -23,8 +23,8 @@ SHA-256:
 | Source | Digest |
 | --- | --- |
 | `evals/lean/FiniteCertificates.lean` | `7493717c8e04e6c2e555877d0e9acee50fd840bc15ffb3e5b98de76ef9040ea0` |
-| `evals/domain-algebra.json` | `a3150ce0d686a99d341ff3171a37bdf92cd270f9265bf3bceead5fb0ce247b16` |
-| `evals/domain-algorithms.json` | `1770792336d9ea1994cd4c7b44c03efa992173e7dec02cc33663343eb0f69055` |
+| `evals/cases/domain-algebra.json` | `a3150ce0d686a99d341ff3171a37bdf92cd270f9265bf3bceead5fb0ce247b16` |
+| `evals/cases/domain-algorithms.json` | `1770792336d9ea1994cd4c7b44c03efa992173e7dec02cc33663343eb0f69055` |
 
 ## Exact coverage and remaining obligations
 

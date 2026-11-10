@@ -54,7 +54,7 @@ code exists, implementation correspondence remains a future obligation.
 
 Cross-links connect software questions to the existing mathematical entries and
 return their results to the calling method. See the [architecture](docs/architecture.md#software-reasoning)
-for ownership and graph routes, and [software cases](evals/domain-code.json) for
+for ownership and graph routes, and [software cases](evals/cases/domain-code.json) for
 acceptance scenarios and assessment criteria.
 
 ## Domain coverage
@@ -161,7 +161,7 @@ adapter and compiled example here.
 python3 scripts/validate_skills.py
 python3 scripts/build_coverage.py --check
 python3 -m unittest discover -s tests -v
-python3 evals/check_domain_examples.py
+python3 evals/tools/check_domain_examples.py
 lean skills/math-formalize/assets/Certificate.lean
 ```
 

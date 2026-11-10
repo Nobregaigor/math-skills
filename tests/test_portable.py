@@ -6,11 +6,11 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "evals"))
+sys.path.insert(0, str(ROOT / "evals/tools"))
 from portable import portable  # noqa: E402
 
 WORKSTATION = re.compile(r"/Users/[A-Za-z]|/home/[A-Za-z]|/private/tmp|/var/folders")
-INTENTIONAL = {"evals/portable.py", "tests/test_portable.py"}
+INTENTIONAL = {"evals/tools/portable.py", "tests/test_portable.py"}
 
 
 class PortableTest(unittest.TestCase):

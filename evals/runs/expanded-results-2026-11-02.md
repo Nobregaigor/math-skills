@@ -15,16 +15,16 @@ estimate. The results support the recorded tasks and checks, not entire fields.
 
 | Record | Cases | Main results | Verification mode |
 | --- | --- | --- | --- |
-| [Algebra/discrete](runs/expanded-algebra.md) | 7 | Cusp normalization; tensor/Tor/Ext; squarefree asymptotic; ternary code and secrecy; Smith form; FPT cover/kernel; exact FEM error | Deduction and exact finite Python diagnostics |
-| [Analysis/algorithms](runs/expanded-analysis.md) | 7 | Neumann series; nonsymmetric Neumann PDE; hyperbolic geometry; random trace moments; transport; derandomized cut; persistence | Deduction and exact finite Python diagnostics |
-| [Foundations/audit](runs/expanded-foundations.md) | 4 | Infinite coloring; Cantor-Bernstein; norm transport; knot-coloring obstruction | Deduction; finite F3 checks; no Mathlib run |
-| [Remaining algebra/discrete](runs/remaining-algebra.md) | 6 | Invariant splitting; quadratic prime ideals; antichains; sharp graph spectrum; sparse rational convex support; unique matrix-game equilibrium | Deduction and exact rational/integer checks |
-| [Remaining analysis](runs/remaining-analysis.md) | 8 | Parameter differentiation; quantitative Fejer approximation; contours; compact/Hausdorff maps; ODE continuation; branching extinction; finite-class risk; initial layer | Deduction and supplementary finite floating diagnostics |
-| [Remaining algorithms/computation/audits](runs/remaining-algorithms.md) | 15 | Graph certificates; subset/interval DP; greedy/amortized proofs; CLIQUE reduction; CRT; hull; symbolic/LP/inverse calculations; negative-cycle, memoization, dual and formalization audits | Deduction and exact finite checks; no Lean or SMT execution |
+| [Algebra/discrete](expanded-algebra.md) | 7 | Cusp normalization; tensor/Tor/Ext; squarefree asymptotic; ternary code and secrecy; Smith form; FPT cover/kernel; exact FEM error | Deduction and exact finite Python diagnostics |
+| [Analysis/algorithms](expanded-analysis.md) | 7 | Neumann series; nonsymmetric Neumann PDE; hyperbolic geometry; random trace moments; transport; derandomized cut; persistence | Deduction and exact finite Python diagnostics |
+| [Foundations/audit](expanded-foundations.md) | 4 | Infinite coloring; Cantor-Bernstein; norm transport; knot-coloring obstruction | Deduction; finite F3 checks; no Mathlib run |
+| [Remaining algebra/discrete](remaining-algebra.md) | 6 | Invariant splitting; quadratic prime ideals; antichains; sharp graph spectrum; sparse rational convex support; unique matrix-game equilibrium | Deduction and exact rational/integer checks |
+| [Remaining analysis](remaining-analysis.md) | 8 | Parameter differentiation; quantitative Fejer approximation; contours; compact/Hausdorff maps; ODE continuation; branching extinction; finite-class risk; initial layer | Deduction and supplementary finite floating diagnostics |
+| [Remaining algorithms/computation/audits](remaining-algorithms.md) | 15 | Graph certificates; subset/interval DP; greedy/amortized proofs; CLIQUE reduction; CRT; hull; symbolic/LP/inverse calculations; negative-cycle, memoization, dual and formalization audits | Deduction and exact finite checks; no Lean or SMT execution |
 
-The [result ledger](domain-results.json) records case IDs, artifact paths and
+The [result ledger](../results/domain-results.json) records case IDs, artifact paths and
 SHA-256, mathematical assessments, and verification modes. The
-[matrix](../docs/coverage/domain-coverage.md) shows assessed results case by case.
+[matrix](../../docs/coverage/domain-coverage.md) shows assessed results case by case.
 Historical review comments in raw artifacts describe the version seen at that
 moment; resolutions made afterward are recorded below.
 
@@ -103,7 +103,7 @@ were recovered with direct writes; no unrelated files were deleted.
 
 ## Executable and structural checks
 
-`python3 evals/check_domain_examples.py` passed 11 finite oracle suites.
+`python3 evals/tools/check_domain_examples.py` passed 11 finite oracle suites.
 `python3 -m unittest discover -s tests -v` passed 35 tests, including those
 oracles, five-entry discovery, three-level structure, 500-line caps, resource
 reachability, relocation/collisions, and coverage/result-integrity mutations.
@@ -114,7 +114,7 @@ and referenced resources. Installed skills do not depend on those downloads.
 
 ## Supplemental formal proof checks
 
-[Lean results](runs/lean-checks.md) add 21 exact-scope records covering 18 domain
+[Lean results](lean-checks.md) add 21 exact-scope records covering 18 domain
 cases, with original proof sources and independent final compiler logs. The
 three source files passed Lean 4.35.0 `--trust=0`; their 83 declaration axiom
 audits contain only standard logical axioms or none, without proof holes or
@@ -140,7 +140,7 @@ its proposed bisection procedure remains deductively assessed.
 
 ## Live entry-skill checks and routing repair
 
-[Live results](runs/live-harness.md) retain seven successful real Codex CLI
+[Live results](live-harness.md) retain seven successful real Codex CLI
 0.166.0 sessions: five explicit entries, an implicit-selection request, and its
 post-fix rerun. Native JSONL, prompts, answers, stderr, exit codes and both
 installed bundle manifests are retained. The formalize run executed the bundled
@@ -155,7 +155,7 @@ installation then loaded the optimization leaf and completed the exact check.
 Original traces remain intact; one observed retest is not a success-rate claim.
 
 The matrix now separates deductive verdicts, Lean evidence and live entry smoke
-tests. [verification-results.json](verification-results.json) binds evidence
+tests. [verification-results.json](../results/verification-results.json) binds evidence
 bytes and exact scope without replacing the original 47 response assessments.
 
 ## Remaining scope

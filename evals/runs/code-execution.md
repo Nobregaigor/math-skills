@@ -3,7 +3,7 @@
 Date: 2026-11-02. This report adds actual execution evidence to the earlier
 reasoning-only responses. Original reports and failed attempts remain retained.
 All twelve software case responses have now been assessed; see
-[remaining responses](code-remaining.md) and [results](../domain-results.json).
+[remaining responses](code-remaining.md) and [results](../results/domain-results.json).
 
 ## codex-code-explicit
 
@@ -57,8 +57,8 @@ Invocation and discovery follow the fetched official
 checked against installed CLI help. Reproduce with a fresh output label:
 
 ```bash
-python3 evals/run_code_harness.py --mode explicit --label explicit-new
-python3 evals/run_code_harness.py --mode implicit --label implicit-new
+python3 evals/tools/run_code_harness.py --mode explicit --label explicit-new
+python3 evals/tools/run_code_harness.py --mode implicit --label implicit-new
 ```
 
 The runner refuses existing artifact labels, uses subprocess argument arrays,
@@ -79,7 +79,7 @@ The exact audit command and output are in the execution log below.
 ## code-runtime-integration
 
 Result: **pass**, scope: **fixture-integration**. The
-[runtime runner](../run_code_runtime.py) executed these retained sources:
+[runtime runner](../tools/run_code_runtime.py) executed these retained sources:
 
 - [Python producer](../runtime/producer.py).
 - [Rust producer](../runtime/producer.rs), compiled with `rustc --edition=2021 -O`.
@@ -104,11 +104,11 @@ Native probes confirm modular increment yielding zero and binary64
 reassociation yielding 1 versus 0 in all four selected fixtures. TypeScript also
 executes `x | 0` and confirms `[4294967296,1]` converts to `[0,1]`.
 
-[Final execution log](../code-runtime-results.json) retains tool versions,
+[Final execution log](../results/code-runtime-results.json) retains tool versions,
 source/runner SHA-256 identities, exact commands, expected and actual exit codes,
 stdout/stderr, adapter outputs, and raw benchmark samples. Native binaries were
 built only in a temporary directory. The preliminary
-[execution log](../runtime-results.json) is retained separately; final records
+[execution log](../results/runtime-results.json) is retained separately; final records
 use the log with explicit expected rejection/error codes and runner identity.
 
 ### Measured scan/index tradeoff
@@ -123,8 +123,8 @@ with `tracemalloc`, so it does not perturb timing samples.
 
 | Queries per build | Scan median ms | Index median ms | Scan peak traced bytes | Index peak traced bytes |
 | --- | --- | --- | --- | --- |
-| 1 | 0.089958 | 0.134375 | 136 | 2621704 |
-| 200 | 19.382833 | 0.144792 | 1704 | 2621704 |
+| 1 | 0.088083 | 0.132417 | 136 | 2621704 |
+| 200 | 19.215583 | 0.141708 | 1704 | 2621704 |
 
 The one-query indexed candidate is slower here when setup is included; the
 200-query candidate is faster. The index uses substantially more traced peak
@@ -136,7 +136,7 @@ are retained; no speed threshold is asserted in the regression suite.
 Reproduce using an existing compatible Lean executable:
 
 ```bash
-python3 evals/run_code_runtime.py --lean /path/to/lean --output /tmp/code-runtime-new.json
+python3 evals/tools/run_code_runtime.py --lean /path/to/lean --output /tmp/code-runtime-new.json
 ```
 
 The runner preserves existing output paths and installs nothing. Source hashes

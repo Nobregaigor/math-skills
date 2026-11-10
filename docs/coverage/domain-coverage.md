@@ -118,4 +118,4 @@ These are concrete fixture checks and local workload measurements, not general s
 | --- | --- | --- | --- |
 | [code-runtime-integration](../../evals/runs/code-execution.md#code-runtime-integration) | pass, fixture-integration | Python/Rust/C++/TypeScript fixture adapters accepted the original scalar instance and rejected a changed one using the Lean core; malformed-input and numeric probes passed. Nine paired local timing samples per workload include index build cost, with separate traced-memory measurements. | Finite fixture integration and local workloads only; no universal source translation, static TypeScript check, production assurance, or skill-effectiveness benchmark. |
 
-See [verification results](../../evals/verification-results.json) for digest-bound proof sources, command logs, exact scope and remaining obligations.
+See [verification results](../../evals/results/verification-results.json) for digest-bound proof sources, command logs, exact scope and remaining obligations.

@@ -2,4 +2,4 @@ __pycache__/
 *.py[cod]
 
 # Bulky A/B run outputs (reports and harness stay tracked)
-evals/ab-*/
+evals/ab-runs/

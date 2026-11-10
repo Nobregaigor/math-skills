@@ -59,7 +59,7 @@
         "-O",
         "$REPO/evals/runtime/producer.rs",
         "-o",
-        "$TMPDIR/math-code-runtime-j1_2yghm/producer-rust"
+        "$TMPDIR/math-code-runtime-xvv9d4vo/producer-rust"
       ],
       "exit_code": 0,
       "expected_exit_code": 0,
@@ -75,7 +75,7 @@
         "-ffp-contract=off",
         "$REPO/evals/runtime/producer.cpp",
         "-o",
-        "$TMPDIR/math-code-runtime-j1_2yghm/producer-cpp"
+        "$TMPDIR/math-code-runtime-xvv9d4vo/producer-cpp"
       ],
       "exit_code": 0,
       "expected_exit_code": 0,
@@ -124,7 +124,7 @@
     },
     {
       "command": [
-        "$TMPDIR/math-code-runtime-j1_2yghm/producer-rust"
+        "$TMPDIR/math-code-runtime-xvv9d4vo/producer-rust"
       ],
       "exit_code": 0,
       "expected_exit_code": 0,
@@ -163,7 +163,7 @@
     },
     {
       "command": [
-        "$TMPDIR/math-code-runtime-j1_2yghm/producer-cpp"
+        "$TMPDIR/math-code-runtime-xvv9d4vo/producer-cpp"
       ],
       "exit_code": 0,
       "expected_exit_code": 0,
@@ -291,7 +291,7 @@
     "evals/runtime/producer.py": "fad9dcf6a65a90576bb86fe44cd8d1b4ea22ea765bf07f21bcb6ede9de4a1dce",
     "evals/runtime/producer.rs": "9575d7c9b4129cf55e7f69d3c199705d5725227ac2b47a54d3fab29737a6379d",
     "evals/runtime/producer.ts": "e7b928319900efe967e8f605402ab980ed655479d42bb386b696c53145afd43c",
-    "evals/run_code_runtime.py": "e3bac72b4d39faa2da415cc1d9ad75e81d38dbc904bf58755762eab750bf2ab6"
+    "evals/tools/run_code_runtime.py": "e71b80f3cdc24d06ccbea425a3f4fbf985f1fcac5f8ede70bb6ec649a91af5aa"
   },
   "scope": "four concrete adapters to a Lean checker; finite native probes; local benchmark",
   "tools": {
@@ -406,31 +406,31 @@
         "repeats": 9,
         "raw_ms": {
           "scan": [
-            0.089958,
-            0.0875,
-            0.087291,
-            0.093459,
-            0.087375,
-            0.090416,
-            0.10925,
-            0.087292,
-            0.097417
+            0.089,
+            0.087792,
+            0.087791,
+            0.090833,
+            0.101708,
+            0.088,
+            0.088083,
+            0.090125,
+            0.087833
           ],
           "indexed": [
-            0.153708,
-            0.129916,
-            0.134375,
-            0.129208,
-            0.147792,
-            0.148375,
-            0.1375,
-            0.129167,
-            0.128875
+            0.150791,
+            0.128542,
+            0.130709,
+            0.131042,
+            0.162459,
+            0.131,
+            0.1385,
+            0.132417,
+            0.134542
           ]
         },
         "median_ms": {
-          "scan": 0.089958,
-          "indexed": 0.134375
+          "scan": 0.088083,
+          "indexed": 0.132417
         },
         "peak_traced_python_bytes": {
           "scan": 136,
@@ -444,31 +444,31 @@
         "repeats": 9,
         "raw_ms": {
           "scan": [
-            19.422417,
-            19.382833,
-            19.253416,
-            19.404167,
-            19.270125,
-            19.35475,
-            19.227416,
-            19.46,
-            19.396542
+            19.193416,
+            19.000209,
+            19.320584,
+            19.215583,
+            19.402792,
+            19.253292,
+            19.0505,
+            19.090666,
+            19.219416
           ],
           "indexed": [
-            0.144792,
-            0.143625,
-            0.15425,
-            0.135708,
-            0.150708,
-            0.146208,
-            0.138459,
-            0.13975,
-            0.145792
+            0.161916,
+            0.133125,
+            0.176042,
+            0.133667,
+            0.151291,
+            0.133792,
+            0.141708,
+            0.129958,
+            0.141708
           ]
         },
         "median_ms": {
-          "scan": 19.382833,
-          "indexed": 0.144792
+          "scan": 19.215583,
+          "indexed": 0.141708
         },
         "peak_traced_python_bytes": {
           "scan": 1704,

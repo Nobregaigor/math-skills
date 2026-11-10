@@ -46,7 +46,8 @@ a correspondence claim with its own status.
 
 A diagnosed cause, repair, equivalence, or invariant over real code is at
 least Standard, so this default applies to it. A Routine claim, such as a
-one-line arithmetic fact or an evident loop bound, gets an informal check instead. Measured claims stay Observed. Without Lean, give the informal argument and
+one-line arithmetic fact or an evident loop bound, gets an informal check instead. Measured claims stay Observed. Without Lean, follow the
+[tool check](../math-solve/references/tools.md); if Lean stays unavailable, give the informal argument and
 report the claim as not formally checked.
 
 ## Navigate by obligation

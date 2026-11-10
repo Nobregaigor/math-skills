@@ -16,7 +16,8 @@ already loaded. Choose the method that addresses the current question:
 
 Each method selects narrower references. Use installed tools and existing
 project environments; this skill does not require a scientific package.
-If execution is unavailable, derive what can be established by reasoning
+If a needed tool is missing, follow the
+[tool check](../math-solve/references/tools.md). If execution stays unavailable, derive what can be established by reasoning
 and mark the unexecuted calculation explicitly.
 
 To turn observations into a general theorem, use

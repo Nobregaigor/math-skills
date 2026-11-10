@@ -85,8 +85,9 @@ Inspect the existing project before changing dependencies or configuration.
 Keep work portable: no required MCP name, proprietary tool, home directory,
 model identifier, hook, or ability to spawn agents.
 
-When tools are absent, continue the mathematical reasoning possible without
-them and state which verification remains unperformed. Do not describe
+When tools are absent, follow the [tool check](tools.md): tell the user what
+is lost and offer to install, then continue the mathematical reasoning possible
+without them and state which verification remains unperformed. Do not describe
 unexecuted code as checked. Keep exploratory holes separate from completed
 proof artifacts. Preserve the original statement and accepted source files.
 

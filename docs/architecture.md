@@ -7,7 +7,7 @@ All eight remain manually invocable; file links let the agent read workflow
 instructions on demand. Other hosts may expose all entries because this policy
 is Codex-specific.
 
-The expanded implementation has 22 method guides and 62 references, including
+The expanded implementation has 22 method guides and 63 references, including
 41 new focused domain leaves. Reference count is governed by meaningful method
 coverage; only entry files participate in discovery. The
 [coverage matrix](coverage/domain-coverage.md) records implemented scope and evaluation

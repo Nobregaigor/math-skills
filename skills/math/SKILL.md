@@ -23,3 +23,7 @@ entry's links as the live obligation requires, carrying the user's target,
 assumptions, and evidence forward. When the user is not an expert or asks what a result means, finish with
 math-explain. Read only the relevant entry and supporting
 guides. Paths are relative to the file containing the link.
+
+If the task would use Lean, Python, or a math library, run the
+[tool check](../math-solve/references/tools.md) first: tell the user what a
+missing tool costs and ask before installing anything.

@@ -20,7 +20,8 @@ location. Preserve its mathematical strength through proof repair.
 Read [statement and trust](../references/statement-and-trust.md) when translating a
 source, auditing a claimed result, or accepting externally produced data.
 
-If Lean or a required dependency is unavailable, retain the statement and
+If Lean or a required dependency is unavailable, follow the
+[tool check](../../math-solve/references/tools.md); if it stays unavailable, retain the statement and
 informal argument, identify the missing check, and report formal validation as
 unperformed. Installation, toolchain changes, dependency updates, and cache
 deletion require their own task justification and existing authorization.

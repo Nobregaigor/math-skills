@@ -25,7 +25,7 @@ One entry point, `math`, that routes to seven focused workflows:
 | [math-code](skills/math-code/SKILL.md) | Reason about software: compare designs, verify behavior, debug, optimize |
 | [math-explain](skills/math-explain/SKILL.md) | Explain a result in plain language without overstating it |
 
-Behind them sit 22 method guides and 62 reference notes that load only when
+Behind them sit 22 method guides and 63 reference notes that load only when
 they're needed, so your agent's context stays small.
 
 ## Install
@@ -93,6 +93,30 @@ destinations:
 
 No skill support at all? Ask your agent to read `skills/math/SKILL.md` and
 follow it.
+
+## Recommended tools
+
+The skills work with no extra software, but some answers get much stronger
+with it. Without Lean, for example, a proof is carefully argued but not
+machine-checked.
+
+| Tool | What it unlocks | Check it's installed |
+| --- | --- | --- |
+| [Lean 4](https://lean-lang.org/install/) | Machine-checked proofs and verified claims about code | `lean --version` |
+| Python 3 | Running calculations and experiments instead of doing them by hand | `python3 --version` |
+| SymPy, NumPy, SciPy, NetworkX | Symbolic math, numerics, optimization, and graph checks | `python3 -c "import sympy, numpy, scipy, networkx"` |
+
+You don't have to set these up first. When a task needs one that's missing,
+your agent tells you what you'd lose without it, shows the install command,
+and installs it only if you say yes. Otherwise it carries on and marks the
+skipped checks clearly.
+
+To install everything up front:
+
+```bash
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh    # Lean (macOS/Linux; Windows: see lean-lang.org)
+python3 -m pip install sympy numpy scipy networkx
+```
 
 ## Use it
 

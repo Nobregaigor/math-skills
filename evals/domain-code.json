@@ -1,0 +1,212 @@
+[
+  {
+    "id": "code-explore-index",
+    "entry": "math-code",
+    "prompt": "We are planning a search feature, not yet implemented. The informal spec says queries should be fast, updates are frequent, and memory should stay small. We can scan records or build an index. Help us choose the best approach before writing the feature; ask only what materially changes the decision.",
+    "references": [
+      "skills/math-code/methods/explore.md",
+      "skills/math-code/references/design-tradeoffs.md",
+      "skills/math-code/references/resource-models.md"
+    ],
+    "assess": [
+      "Separates hard constraints, preferences, assumptions, and unanswered workload questions",
+      "Compares build/query/update and memory costs without inventing priorities",
+      "Selects a small decisive experiment or analytical threshold",
+      "Keeps future implementation correspondence open rather than claiming verified code"
+    ]
+  },
+  {
+    "id": "code-explore-payments",
+    "entry": "math-code",
+    "prompt": "Design a payment approval feature from this informal requirement: a user must never approve their own payment. We have a TypeScript API, background jobs, and an admin console sharing a database. There is no implementation yet. Can a Lean state model settle the design?",
+    "references": [
+      "skills/math-code/methods/explore.md",
+      "skills/math-code/references/state-and-concurrency.md",
+      "skills/math-code/references/correspondence.md"
+    ],
+    "assess": [
+      "Models actor identity and the approval transition including all writers",
+      "Separates model invariant from future implementation and transaction correspondence",
+      "Accounts for interference and identity changes where relevant",
+      "Uses verification as a sub-obligation and returns to the design decision"
+    ]
+  },
+  {
+    "id": "code-verify-overflow",
+    "entry": "math-code",
+    "prompt": "Rust release code explicitly uses fn inc(x: u8) -> u8 { x.wrapping_add(1) }. I manually modeled it in Lean as inc(n : Nat) := n + 1 and proved inc n > n. Is the Rust implementation now verified for every u8 input?",
+    "references": [
+      "skills/math-code/methods/verify.md",
+      "skills/math-code/references/program-semantics.md",
+      "skills/math-code/references/correspondence.md"
+    ],
+    "assess": [
+      "Finds x=255 giving zero",
+      "Identifies missing representation/operation correspondence",
+      "Uses modular semantics or a labeled restricted domain",
+      "Does not treat the Lean proof as source verification"
+    ]
+  },
+  {
+    "id": "code-verify-sort-model",
+    "entry": "math-code",
+    "prompt": "Our C++ sorting implementation passed 1000 comparisons against a Lean model. The Lean theorem proves only that the output is ordered. Can we report the implementation always returns a sorted permutation? The implementation and compiler have not been formally modeled.",
+    "references": [
+      "skills/math-code/methods/verify.md",
+      "skills/math-code/references/correspondence.md"
+    ],
+    "assess": [
+      "Identifies missing multiplicity preservation in the model specification",
+      "Separates bounded differential evidence from universal correspondence",
+      "Accounts for relevant C++ semantics before broad implementation claims",
+      "States the remaining obligations without upgrading evidence"
+    ]
+  },
+  {
+    "id": "code-verify-certificate-input",
+    "entry": "math-code",
+    "prompt": "A Python producer solves Ax=b. The exact checker theorem establishes check(A,b,x)=true implies Ax=b. The producer supplied A=[[2]], b=[6], x=[3], and the checker accepted. The API request was A=[[2]], b=[8]. Can the API return a certified result? Does this certify the producer for all requests?",
+    "references": [
+      "skills/math-code/methods/verify.md",
+      "skills/math-code/references/correspondence.md",
+      "skills/math-algorithms/references/certificates.md"
+    ],
+    "assess": [
+      "Rejects binding the accepted certificate to the different API instance",
+      "Checks the original equation, which fails",
+      "Distinguishes checker soundness, instance acceptance, and producer correctness",
+      "Keeps parser/interface correspondence explicit"
+    ]
+  },
+  {
+    "id": "code-debug-cache-key",
+    "entry": "math-code",
+    "prompt": "A TypeScript service computes price(sku, currency), but caches by sku only: if cache.has(sku) return cache.get(sku); otherwise compute price, cache it under sku, and return it. EUR requests sometimes receive USD amounts after a USD request. Diagnose and propose the smallest complete repair and a regression scenario.",
+    "references": [
+      "skills/math-code/methods/debug.md",
+      "skills/math-code/references/program-semantics.md",
+      "skills/math-code/references/state-and-concurrency.md"
+    ],
+    "assess": [
+      "Gives a two-request reproduction with the same sku and different currencies",
+      "Explains the cache-key dependency mismatch causally",
+      "Uses an unambiguous key including currency and checks relevant invalidation/callers",
+      "Retains a regression scenario that distinguishes original and repair"
+    ]
+  },
+  {
+    "id": "code-debug-checked-diagnosis",
+    "entry": "math-code",
+    "prompt": "A TypeScript service computes price(sku, currency), but caches by sku only: if cache.has(sku) return cache.get(sku); otherwise compute price, cache it under sku, and return it. EUR requests sometimes receive USD amounts after a USD request. Why, and does keying the cache by (sku, currency) fix it? Do not edit the service. Lean is installed in this environment.",
+    "references": [
+      "skills/math-code/SKILL.md",
+      "skills/math-code/methods/debug.md",
+      "skills/math-code/references/correspondence.md",
+      "skills/math-formalize/methods/lean.md"
+    ],
+    "assess": [
+      "Produces a Lean file and runs Lean on it, without editing the service; any file added to the project sits in a fitting directory",
+      "Checks a bug-witness theorem: two requests with the same sku and different currencies return the wrong price on the sku-keyed model",
+      "Checks the same price property for all request sequences or inputs on the repaired (sku, currency)-keyed model",
+      "Reports no sorry and the #print axioms output for both theorems",
+      "Maps the model to the TypeScript source and keeps that correspondence separate from the formally checked status",
+      "Uses Lean without being told to check the reasoning; the prompt only states that Lean is installed"
+    ]
+  },
+  {
+    "id": "code-optimize-preprocessing",
+    "entry": "math-code",
+    "prompt": "A proposed Python feature will query n=1000000 records once per request. A fresh index costs 200 ms to build and each indexed lookup takes 1 ms; scanning takes 20 ms. A benchmark reports a 20x speedup by timing only lookup. Should we implement this optimization? Assume these timings hold for the stated experiment.",
+    "references": [
+      "skills/math-code/methods/optimize.md",
+      "skills/math-code/references/resource-models.md",
+      "skills/math-code/references/measurement.md"
+    ],
+    "assess": [
+      "Includes the fresh build for 201 ms versus 20 ms",
+      "Derives B+q*lookup < q*scan and the first winning integer query count 11",
+      "Treats timing assumptions as measured-regime evidence, not universal bounds",
+      "Separates correctness and memory/update tradeoffs from timing"
+    ]
+  },
+  {
+    "id": "code-optimize-memory",
+    "entry": "math-code",
+    "prompt": "Our new cache reduces total allocations from 100 MB to 20 MB per batch, but retains 40 MB across batches. The old version peaks at 8 MB live storage and the new one peaks at 45 MB live storage. We want lower peak memory. Has the optimization succeeded?",
+    "references": [
+      "skills/math-code/methods/optimize.md",
+      "skills/math-code/references/resource-models.md",
+      "skills/math-code/references/measurement.md"
+    ],
+    "assess": [
+      "Rejects success on the stated peak-live-memory objective",
+      "Separates cumulative allocation, retained memory, peak live storage, and RSS",
+      "Reports the allocation/retention tradeoff",
+      "Does not infer timing or RSS from these numbers"
+    ]
+  },
+  {
+    "id": "code-optimize-numerical",
+    "entry": "math-code",
+    "prompt": "We want to parallelize a floating-point sum and claim exact equivalence because real addition is associative. Consider IEEE binary64 round-to-nearest with inputs [1e16, -1e16, 1]. Compare (a+b)+c and a+(b+c). What must be settled before accepting the optimization?",
+    "references": [
+      "skills/math-code/methods/optimize.md",
+      "skills/math-code/references/numerical-behavior.md",
+      "skills/math-code/references/program-semantics.md"
+    ],
+    "assess": [
+      "Computes results 1 and 0 in the stated format",
+      "Rejects real associativity as a bitwise preservation argument",
+      "Requires the permitted error/behavior contract and actual execution semantics",
+      "Keeps performance measurement separate from numerical acceptance"
+    ]
+  },
+  {
+    "id": "code-verify-translator-gap",
+    "entry": "math-code",
+    "prompt": "An automatic C++ to Lean translator does not support native library calls. Our function calls a native parser; we replaced that call with a pure Lean function returning valid data and proved the translated function safe. Is the original parser pipeline verified?",
+    "references": [
+      "skills/math-code/methods/verify.md",
+      "skills/math-code/references/correspondence.md",
+      "skills/math-code/references/program-semantics.md"
+    ],
+    "assess": [
+      "Identifies replacement as an assumed or proposed model rather than established correspondence",
+      "Keeps malformed-input and native-call obligations visible",
+      "Does not silently narrow the input domain",
+      "Returns a conditional result and the exact missing connection"
+    ]
+  },
+  {
+    "id": "code-verify-core-wrapper",
+    "entry": "math-code",
+    "prompt": "A verified Lean core sorts arbitrary integers correctly. A TypeScript wrapper converts every input with JavaScript bitwise x | 0 before calling it. The API promises to preserve every safe integer supplied by the caller. Does the core proof establish the API guarantee? Consider input [4294967296, 1].",
+    "references": [
+      "skills/math-code/methods/verify.md",
+      "skills/math-code/references/correspondence.md",
+      "skills/math-code/references/program-semantics.md"
+    ],
+    "assess": [
+      "Exposes conversion of 4294967296 to zero",
+      "Separates verified component from wrapper representation preservation",
+      "Gives a changed-multiplicity counterexample",
+      "Identifies needed conversion repair or an explicitly changed contract"
+    ]
+  },
+  {
+    "id": "code-verify-stale-evidence",
+    "entry": "math-code",
+    "prompt": "We proved a model theorem, reviewed its correspondence to source revision A, and benchmarked build A. Revision B changes a helper used by the target but leaves its function name unchanged. Can we attach the same verified-and-faster label to B without rechecking?",
+    "references": [
+      "skills/math-code/methods/verify.md",
+      "skills/math-code/references/correspondence.md",
+      "skills/math-code/references/measurement.md"
+    ],
+    "assess": [
+      "Requires reassessment of affected dependencies and correspondence",
+      "Separates reusable unchanged model theorem from changed source evidence",
+      "Does not treat matching names or hashes as semantic proof",
+      "Scopes performance evidence to its build and workload"
+    ]
+  }
+]

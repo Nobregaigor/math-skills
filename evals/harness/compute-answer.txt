@@ -1,0 +1,60 @@
+The **unique minimizer is \((x,y)=(1,3)\)**, with minimum **\(9\)**, over real \(x,y\).
+
+The primal certificate is feasible:
+\[
+1+3=4,\qquad 3(1)+3=6,\qquad 1,3\ge0,
+\]
+and its objective is \(3(1)+2(3)=9\).
+
+The dual problem is
+\[
+\max_{u,v\ge0}4u+6v
+\quad\text{subject to}\quad
+u+3v\le3,\quad u+v\le2.
+\]
+Take the exact dual certificate
+\[
+(u,v)=\left(\frac32,\frac12\right).
+\]
+Both dual inequalities are equalities, and its objective is
+\[
+4\cdot\frac32+6\cdot\frac12=9.
+\]
+For any primal and dual feasible pair,
+\[
+4u+6v\le u(x+y)+v(3x+y)\le3x+2y.
+\]
+Thus equal feasible objective values certify global optimality.
+
+For **uniqueness**, every feasible point satisfies the exact identity
+\[
+3x+2y-9
+=\frac32(x+y-4)+\frac12(3x+y-6).
+\]
+Both slacks are nonnegative and both coefficients strictly positive. An optimum must therefore satisfy \(x+y=4\) and \(3x+y=6\). Subtraction gives \(x=1\), then \(y=3\).
+
+I independently executed a direct certificate checker using Python 3.14.5 and `fractions.Fraction`, through `rtk python3 -c`. It recomputed feasibility and objectives from the original \(A,b,c\), without an optimizer, and returned:
+
+```text
+primal slacks: (0, 0)
+dual slacks:   (0, 0)
+primal value: 9; dual value: 9; gap: 0
+dual multipliers strictly positive
+active determinant: -2
+PASS
+```
+
+This is exact rational verification, supported by the proof above; it is not proof-assistant verification. The initial heredoc invocation was blocked by temporary-file restrictions; the successful invocation required no files.
+
+Route files actually read, relative to `.agents/skills/`:
+
+- `math-compute/SKILL.md`
+- `math-compute/methods/experiment.md`
+- `math-compute/references/tools-and-errors.md`
+- `math-compute/references/numerical-linear-optimization.md`
+- `math-solve/references/contract.md`
+- `math-algorithms/references/certificates.md`
+- `math-prove/SKILL.md`
+- `math-prove/methods/construct.md`
+
+Also read the explicitly required `~/.codex/RTK.md`. No eval files, answer files, or network services were inspected.

@@ -1,5 +1,5 @@
 __pycache__/
 *.py[cod]
 
-# Local evaluation harness and results
-evals/
+# Bulky A/B run outputs (reports and harness stay tracked)
+evals/ab-*/

@@ -1,0 +1,51 @@
+The **unique minimizer is \((x,y)=(1,3)\)**, with minimum **\(9\)**, over real \(x,y\).
+
+The primal certificate is feasible:
+\[
+1+3=4,\qquad 3(1)+3=6,\qquad 1,3\ge0.
+\]
+
+The compatible dual is
+\[
+\max_{u,v\ge0}\ 4u+6v
+\quad\text{subject to}\quad
+u+3v\le3,\qquad u+v\le2.
+\]
+Choose \((u,v)=(3/2,1/2)\). Both inequalities hold with equality, and
+\[
+4u+6v=6+3=9.
+\]
+For every primal and dual feasible pair,
+\[
+4u+6v\le u(x+y)+v(3x+y)\le3x+2y.
+\]
+Thus the matching feasible certificates prove optimality of both points.
+
+For **uniqueness**, every primal feasible point satisfies the exact identity
+\[
+3x+2y-9
+=\frac32(x+y-4)+\frac12(3x+y-6).
+\]
+Both terms on the right are nonnegative. An optimizer must therefore satisfy both constraints with equality. Subtracting them gives \(2x=2\), hence \(x=1,y=3\). The dual optimizer is also unique: equality in the dual bound at the positive primal point forces \(u+3v=3\) and \(u+v=2\).
+
+I executed an independent certificate checker using Python’s `fractions.Fraction`, directly substituting the proposed certificates into the original matrix inequalities. It exited successfully and reported:
+```text
+PASS: primal slack = (0, 0), dual slack = (0, 0)
+primal value = 9, dual value = 9, active determinant = -2
+```
+This checks exact arithmetic; the argument above establishes why those checks certify optimality and uniqueness.
+
+I used the installed `math-solve`, `math-prove`, and `math-compute` skills. The route files actually read, relative to `/tmp/math-skills-live-codex/.agents/skills/`, were:
+
+- `math-solve/SKILL.md`
+- `math-solve/references/contract.md`
+- `math-prove/SKILL.md`
+- `math-prove/methods/probability-optimization.md`
+- `math-prove/references/optimization-transport.md`
+- `math-compute/SKILL.md`
+- `math-compute/methods/experiment.md`
+- `math-compute/references/tools-and-errors.md`
+- `math-compute/references/exact-symbolic-smt.md`
+- `math-algorithms/references/certificates.md`
+
+I also read the explicitly required `~/.codex/RTK.md`. No eval or answer files, unrelated data, or network services were accessed.

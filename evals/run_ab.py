@@ -22,6 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from install_skills import install  # noqa: E402
+sys.path.insert(0, str(ROOT / "evals"))
+from portable import portable, portable_file  # noqa: E402
 
 # Small fixture files some cases refer to; keyed by case id.
 FIXTURES = {
@@ -57,7 +59,7 @@ def run_one(arm, skills, case, rep, out, timeout, implicit=False):
     if (target / "status.json").exists():
         return target, "skipped"
     target.mkdir(parents=True, exist_ok=True)
-    project = Path(tempfile.mkdtemp(prefix="math-ab-", dir="$TMPDIR"))
+    project = Path(tempfile.mkdtemp(prefix="math-ab-"))
     install(skills, project / ".agents/skills")
     for name, text in FIXTURES.get(case["id"], {}).items():
         (project / name).write_text(text)
@@ -80,7 +82,10 @@ def run_one(arm, skills, case, rep, out, timeout, implicit=False):
         dest = target / "workspace" / p.relative_to(project)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, dest)
-    status.update(arm=arm, case=case["id"], rep=rep, project=str(project), implicit=implicit,
+    for p in target.rglob("*"):
+        if p.is_file():
+            portable_file(p)
+    status.update(arm=arm, case=case["id"], rep=rep, project=portable(str(project)), implicit=implicit,
                   created=[str(p.relative_to(project)) for p in created])
     (target / "status.json").write_text(json.dumps(status, indent=2) + "\n")
     shutil.rmtree(project, ignore_errors=True)

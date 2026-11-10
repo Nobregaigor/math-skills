@@ -523,7 +523,7 @@
     "files": {
       "evals/harness/solve-prompt.txt": "5829567035b52c424243d88f3675f37fbf80d14f4bc75c93628a3dc770fcd515",
       "evals/harness/solve-answer.txt": "eb398552d1d53496d7616630956cf99268878a8a368c468d4776fa52c48edf56",
-      "evals/harness/solve-events.jsonl": "184781a0dcf6900d2c5e5e55d5a3863cf32deea8b007a67f9023a2dc04d861a0",
+      "evals/harness/solve-events.jsonl": "5417721abf4f7202d04cefaa02dcd077c70ca8431f5e4c4d4df709c77ed6a251",
       "evals/harness/solve-stderr.txt": "4888ed1cd07c5e1497a25ac7b5619a0b9add3b06fa9766a500ff98faf2326271",
       "evals/harness/solve-status.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
       "evals/harness/skills-manifest.json": "a522e33764a1e37a23dba96205c703896c236b1366916b921da740ff8cefd7d8",
@@ -549,8 +549,8 @@
     "report": "evals/runs/live-harness.md",
     "files": {
       "evals/harness/prove-prompt.txt": "93abbba4dee83ec3661bd56c3062da59ec551784e4f401343d3d962785397783",
-      "evals/harness/prove-answer.txt": "71e4986acac4c4919c68c46e1b99ea32ee45f067d2e10d3c76155e18bdb52177",
-      "evals/harness/prove-events.jsonl": "124f6f442e4958a5b56b869a30165586d9f53770dce12ec9ccd8fdbd6dfb6787",
+      "evals/harness/prove-answer.txt": "3fa1c5e2f8796befdb795214306e397ade8c33b0f3827e0ed0e6bacf6ac70f10",
+      "evals/harness/prove-events.jsonl": "3f6b95914a993e3d7cc40c9e28ff1a14416b438664c2959dad42c9e73edc3da0",
       "evals/harness/prove-stderr.txt": "9e3c579b22c02eb5143da69c23a1bb29af1a2577edee39c164474f128cb9e2ac",
       "evals/harness/prove-status.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
       "evals/harness/skills-manifest.json": "a522e33764a1e37a23dba96205c703896c236b1366916b921da740ff8cefd7d8",
@@ -577,7 +577,7 @@
     "files": {
       "evals/harness/algorithms-prompt.txt": "bcd6451a073e17856b214ee35730ef350361d2a01745aa91783b8c3bedace42c",
       "evals/harness/algorithms-answer.txt": "51c5e259ebf7a83603c367c19f1a1f8c15825ab145cc1178be1384f760ec55c5",
-      "evals/harness/algorithms-events.jsonl": "95dd3c3f99839df3d3bc40eb4bf4816a150016cbff44ae22c3078abc3540384b",
+      "evals/harness/algorithms-events.jsonl": "e0a1f0bd2095c5224809efc4a8ab0b721e1e5f266770f807e181b600b806aa82",
       "evals/harness/algorithms-stderr.txt": "1cfc622a016d14001aac5044126c97a04a4b5cd48bfcda064a3e43e396c064e2",
       "evals/harness/algorithms-status.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
       "evals/harness/skills-manifest.json": "a522e33764a1e37a23dba96205c703896c236b1366916b921da740ff8cefd7d8",
@@ -603,8 +603,8 @@
     "report": "evals/runs/live-harness.md",
     "files": {
       "evals/harness/compute-prompt.txt": "dd48849cd0b6af69ed955e0b165cab4e843cd482b7072003e46241ad30c452e7",
-      "evals/harness/compute-answer.txt": "bb35c592fc02e1ae43ddc1b93c37c6b0db154e9249a17e776f0f8783de731e26",
-      "evals/harness/compute-events.jsonl": "1f0ae5fbc2f6a35f6e875e9013ae8f7bca92fd32ba38500eb0d57e3cae6e024c",
+      "evals/harness/compute-answer.txt": "03cb68e2f7678caed723b7d16a73f4cfba06cdb5c395f04d4c4acdf5e5bc550e",
+      "evals/harness/compute-events.jsonl": "cee9b7cca3673f29b6a0a239bf7be860825342086385bdf2b819f1c98d1ca35b",
       "evals/harness/compute-stderr.txt": "0850c2f50e445505a4f456d74f6a4413e33efdaec90eb09ec4f64a32ecbdf085",
       "evals/harness/compute-status.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
       "evals/harness/skills-manifest.json": "a522e33764a1e37a23dba96205c703896c236b1366916b921da740ff8cefd7d8",
@@ -627,9 +627,9 @@
     "exit_code": 0,
     "report": "evals/runs/live-harness.md",
     "files": {
-      "evals/harness/formalize-prompt.txt": "d456555eec73f51ddf87d0735e68605437107a2aa9ad0f99768392ac8d6f4004",
-      "evals/harness/formalize-answer.txt": "12774a9fb0b6d7a792a74fc43a823e812b89610bc303bf5c639b38603dfab83a",
-      "evals/harness/formalize-events.jsonl": "df62f9b1426c2cd0c20625e38608618155a90c9ea90a47d5aea8a31a3bd8fb77",
+      "evals/harness/formalize-prompt.txt": "9f8cb1220b3276eb7398a0fefa96d2e62032c0695176ccfa4a9d788eb1ac6f0d",
+      "evals/harness/formalize-answer.txt": "e70fc289ce2f3780883a1337bcf756e1519924ce3d3a684edbd02f5e397bc02f",
+      "evals/harness/formalize-events.jsonl": "fe8c3d821319ed8f06325da72585bf57b84c161720d707ed254230a08c437f74",
       "evals/harness/formalize-stderr.txt": "6b923bd7dbe7230b3c053724a37ce12d8ab8b5c3a74dfce9dfd981d4ef708ee1",
       "evals/harness/formalize-status.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
       "evals/harness/skills-manifest.json": "a522e33764a1e37a23dba96205c703896c236b1366916b921da740ff8cefd7d8",
@@ -655,8 +655,8 @@
     "report": "evals/runs/live-harness.md",
     "files": {
       "evals/harness/implicit-compute-prompt.txt": "a22839888d2f09207010d390c0868affbd7ffbedfc27c52daccba69e0500e898",
-      "evals/harness/implicit-compute-answer.txt": "5b7d5be643ac407271e21aa749997c9ba8b6b6b65325d2953f993dc46aa54e3e",
-      "evals/harness/implicit-compute-events.jsonl": "de0997d21ff135677a77c158bb62234ad132bb8580281ddded08e737bdab463e",
+      "evals/harness/implicit-compute-answer.txt": "b3f2d4b5f5b5cbfbf2a9384766aadf3d3883b321f271a118ee16809c0252a2c1",
+      "evals/harness/implicit-compute-events.jsonl": "ffdf5940b9293dcddbb108209af2f0cc2dc719380a056d77a3eb1ec50d3d970d",
       "evals/harness/implicit-compute-stderr.txt": "73be4984c10586e94e1f8f0cc6515ed8c49aa98138a76447aba720635b0fa4a3",
       "evals/harness/implicit-compute-status.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
       "evals/harness/skills-manifest.json": "a522e33764a1e37a23dba96205c703896c236b1366916b921da740ff8cefd7d8",
@@ -682,8 +682,8 @@
     "report": "evals/runs/live-harness.md",
     "files": {
       "evals/harness/retest-implicit-compute-prompt.txt": "a22839888d2f09207010d390c0868affbd7ffbedfc27c52daccba69e0500e898",
-      "evals/harness/retest-implicit-compute-answer.txt": "df710b9acb7d4581fc34a5a49c8ae55a197aa908251437d5acbb09a75dbd0a14",
-      "evals/harness/retest-implicit-compute-events.jsonl": "f6807d4995798aacbe7b9422e24a54050888ae72d18534fab48290bbdecd934d",
+      "evals/harness/retest-implicit-compute-answer.txt": "0330a2da1e8b81faa61b0f3792c13e8cdf25a0820eb9efef6bfabd1b9d7644b9",
+      "evals/harness/retest-implicit-compute-events.jsonl": "11693bb4f55705b510a84a82a59c0cb159feb1e8e3b3b970710d62833e0cd9bc",
       "evals/harness/retest-implicit-compute-stderr.txt": "9855a9161e65e158b00494525e61356f0cf016d8ce26321b5050faaa23e41602",
       "evals/harness/retest-implicit-compute-status.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
       "evals/harness/retest-skills-manifest.json": "30acf5900b2a11f135334006a980ecf5da1d91d91f74ae8742fb7b9a5f20799f",
@@ -708,13 +708,13 @@
     "exit_code": 0,
     "report": "evals/runs/code-execution.md",
     "files": {
-      "evals/runs/code-execution.md": "25cb70d683c708e6dc7ae2fe5c8f2064dca4fac370c12f0eba83214c8d384c47",
-      "evals/run_code_harness.py": "3ebb10553573c37e010e2da3222b47785e4355abab815ec4434cc39f1214f88a",
+      "evals/runs/code-execution.md": "06e5fa9a8fb7d61abb60f47a2a4560bb5bf5d9a76de1f086c869a896e1bccdd9",
+      "evals/run_code_harness.py": "959c04755a28fa999c4f816a6f6b92a2d084fac585ae283572483b0e4c083895",
       "evals/harness-code/explicit-prompt.txt": "d949205f4afb33aab783764550f056932475f53b1373227acc955ee5c74f8053",
-      "evals/harness-code/explicit-answer.txt": "323564d419009cb1bb1dabcb49aaf3dd94131b6a1aef80fb857f52ad65169467",
-      "evals/harness-code/explicit-events.jsonl": "3ddca1b1d09503d3bb90f0b78a418a31984d5744d74a590b0470fafe2180de54",
+      "evals/harness-code/explicit-answer.txt": "c6e7ed1074ab69b0ae053d771c50c762b7239f0dd1537dbcc6dd072250720c1b",
+      "evals/harness-code/explicit-events.jsonl": "43e39756e4cc73e806d143c44fe2b1b516102539f177d07952a29dd5a8238fca",
       "evals/harness-code/explicit-stderr.txt": "f3c6cd8f382633aeb07fa0cb2d7571f738933fa57c0a7a507660b3128c04432c",
-      "evals/harness-code/explicit-status.json": "b8dcb6a52c98c3a6b536e4458dd2494ff78c5a1a8a52b08d6f90f7ab55e9ce0d",
+      "evals/harness-code/explicit-status.json": "7bb3c2fcfddf35968f9e196c72b081eb9de09bec6f0de9c5c7d2f593f4374ddd",
       "evals/harness-code/explicit-manifest.json": "04b21f52251e0b4adc2119baec749999fb345cb06ef33e1ca482d417a8922b3c"
     }
   },
@@ -736,13 +736,13 @@
     "exit_code": 0,
     "report": "evals/runs/code-execution.md",
     "files": {
-      "evals/runs/code-execution.md": "25cb70d683c708e6dc7ae2fe5c8f2064dca4fac370c12f0eba83214c8d384c47",
-      "evals/run_code_harness.py": "3ebb10553573c37e010e2da3222b47785e4355abab815ec4434cc39f1214f88a",
+      "evals/runs/code-execution.md": "06e5fa9a8fb7d61abb60f47a2a4560bb5bf5d9a76de1f086c869a896e1bccdd9",
+      "evals/run_code_harness.py": "959c04755a28fa999c4f816a6f6b92a2d084fac585ae283572483b0e4c083895",
       "evals/harness-code/implicit-prompt.txt": "693ceb6843766378acc07c2c0f1ba20efb3a9c64f3e2aee72c089c00ed72bb2a",
-      "evals/harness-code/implicit-answer.txt": "8d966a4b8363cd26866a377da1a8134f65da6361fd1a4e281542c2b4f3184ee9",
-      "evals/harness-code/implicit-events.jsonl": "354996db8f9d7cb8bd83205c066e545cdc6b13b2ec2ab7f629b7b29b9567c2c6",
+      "evals/harness-code/implicit-answer.txt": "eaafd68c0e0021eb1446735dae2b25ae5b5c9aa1104afce4bd57fc99555ffed7",
+      "evals/harness-code/implicit-events.jsonl": "b4214ea89e5eba28cda31cb9f2b23293b55d95d422989c97df115a2d04fc4fbc",
       "evals/harness-code/implicit-stderr.txt": "b9f9edadaf7998ec3fd280e563e2e5ee06de67b830e9c147dc34083d679b3481",
-      "evals/harness-code/implicit-status.json": "507fe2a5975d3073f253699d0776ee597773ecb97dc9a920c5303e689ff6b9e4",
+      "evals/harness-code/implicit-status.json": "2fed1c95cedc98e73a9a17afc1485a2c4784e8ed153705819d384076e50eb5c0",
       "evals/harness-code/implicit-manifest.json": "04b21f52251e0b4adc2119baec749999fb345cb06ef33e1ca482d417a8922b3c"
     }
   },
@@ -765,14 +765,14 @@
     "exit_code": 0,
     "report": "evals/runs/code-execution.md",
     "files": {
-      "evals/runs/code-execution.md": "25cb70d683c708e6dc7ae2fe5c8f2064dca4fac370c12f0eba83214c8d384c47",
-      "evals/code-runtime-results.json": "ec0e253b422ffdfcda448fdb75b9a6486ac3c25928cfa75771cc5ed1e2e3debf",
+      "evals/runs/code-execution.md": "06e5fa9a8fb7d61abb60f47a2a4560bb5bf5d9a76de1f086c869a896e1bccdd9",
+      "evals/code-runtime-results.json": "4755397635e65fc556f157ff18352f3ab0c32647cbf3ac6efb7c2ada61c3db47",
       "evals/runtime/CertificateBridge.lean": "07d5a268d80ba9c31a004f1210661a32b234e69fe9faf6a4509745dc18af377a",
       "evals/runtime/producer.cpp": "069e25d53a9ad8abc7b3963cf9dfcc1d86a2f44d083066ab2aef60a86e5e73d0",
       "evals/runtime/producer.py": "fad9dcf6a65a90576bb86fe44cd8d1b4ea22ea765bf07f21bcb6ede9de4a1dce",
       "evals/runtime/producer.rs": "9575d7c9b4129cf55e7f69d3c199705d5725227ac2b47a54d3fab29737a6379d",
       "evals/runtime/producer.ts": "e7b928319900efe967e8f605402ab980ed655479d42bb386b696c53145afd43c",
-      "evals/run_code_runtime.py": "1f9bea67a1f57beefb2bcc6d403fa1d9cf5124811ebc8f4b5f8bb5350259d2bd"
+      "evals/run_code_runtime.py": "e3bac72b4d39faa2da415cc1d9ad75e81d38dbc904bf58755762eab750bf2ab6"
     }
   },
   {
@@ -798,14 +798,14 @@
     "report": "evals/runs/code-execution.md",
     "execution_log": "evals/code-runtime-results.json",
     "files": {
-      "evals/runs/code-execution.md": "25cb70d683c708e6dc7ae2fe5c8f2064dca4fac370c12f0eba83214c8d384c47",
-      "evals/code-runtime-results.json": "ec0e253b422ffdfcda448fdb75b9a6486ac3c25928cfa75771cc5ed1e2e3debf",
+      "evals/runs/code-execution.md": "06e5fa9a8fb7d61abb60f47a2a4560bb5bf5d9a76de1f086c869a896e1bccdd9",
+      "evals/code-runtime-results.json": "4755397635e65fc556f157ff18352f3ab0c32647cbf3ac6efb7c2ada61c3db47",
       "evals/runtime/CertificateBridge.lean": "07d5a268d80ba9c31a004f1210661a32b234e69fe9faf6a4509745dc18af377a",
       "evals/runtime/producer.cpp": "069e25d53a9ad8abc7b3963cf9dfcc1d86a2f44d083066ab2aef60a86e5e73d0",
       "evals/runtime/producer.py": "fad9dcf6a65a90576bb86fe44cd8d1b4ea22ea765bf07f21bcb6ede9de4a1dce",
       "evals/runtime/producer.rs": "9575d7c9b4129cf55e7f69d3c199705d5725227ac2b47a54d3fab29737a6379d",
       "evals/runtime/producer.ts": "e7b928319900efe967e8f605402ab980ed655479d42bb386b696c53145afd43c",
-      "evals/run_code_runtime.py": "1f9bea67a1f57beefb2bcc6d403fa1d9cf5124811ebc8f4b5f8bb5350259d2bd"
+      "evals/run_code_runtime.py": "e3bac72b4d39faa2da415cc1d9ad75e81d38dbc904bf58755762eab750bf2ab6"
     }
   }
 ]

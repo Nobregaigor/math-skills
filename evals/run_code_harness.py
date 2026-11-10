@@ -12,7 +12,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "evals"))
 from install_skills import install
+from portable import portable, portable_file
 
 
 def main():
@@ -29,7 +31,7 @@ def main():
               ("stderr", "txt"), ("status", "json"), ("manifest", "json"))}
     if any(path.exists() for path in paths.values()):
         parser.error("label already has artifacts; choose a fresh label")
-    project = Path(tempfile.mkdtemp(prefix="math-code-discovery-", dir="$TMPDIR"))
+    project = Path(tempfile.mkdtemp(prefix="math-code-discovery-"))
     install(ROOT / "skills", project / ".agents/skills")
     (project / "AGENTS.md").write_text("Prefix shell commands with rtk. Diagnose only; do not edit files.\n")
     (project / "wrapper.ts").write_text(
@@ -61,11 +63,13 @@ def main():
             status = {"exit_code": result.returncode, "timed_out": False}
         except subprocess.TimeoutExpired:
             status = {"exit_code": None, "timed_out": True}
-    status.update(mode=args.mode, project=str(project), command=command,
+    for name in ("answer", "events", "stderr"):
+        portable_file(paths[name])
+    status.update(mode=args.mode, project=portable(str(project)), command=[portable(c) for c in command],
                   cli_version=subprocess.run(["rtk", "proxy", "codex", "--version"],
                                              capture_output=True, text=True).stdout.strip())
     paths["status"].write_text(json.dumps(status, indent=2) + "\n")
-    print(json.dumps({"label": args.label, "exit_code": status["exit_code"], "project": str(project)}))
+    print(json.dumps({"label": args.label, "exit_code": status["exit_code"], "project": portable(str(project))}))
     return status["exit_code"] if status["exit_code"] is not None else 1
 
 

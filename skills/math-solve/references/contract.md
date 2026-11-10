@@ -114,14 +114,19 @@ shows the task is harder or easier than it looked.
 | Tier | Signal | Exploration | Assurance |
 | --- | --- | --- | --- |
 | Routine | Textbook fact or calculation, one evident method, little rides on it | None | A short informal check; no formal artifact |
-| Standard | Known problem class with a real choice of method or representation | Brief [candidate spread](#candidate-spread) | The entry's usual evidence; claims the answer depends on are eligible for a formal check |
-| Hard | Open-ended design, optimization, research-level claim, or an obvious approach that looks weak or merely adequate | Full candidate spread, including reformulations | The entry's usual evidence; decisive claims are eligible for a formal check, with refutation on the rejected model or approach when that separates them |
+| Standard | Known problem class with a real choice of method or representation | Brief [candidate spread](#candidate-spread) | The entry's usual evidence; claims the answer depends on are checked in Lean when it is available |
+| Hard | Open-ended design, optimization, research-level claim, or an obvious approach that looks weak or merely adequate | Full candidate spread, including reformulations | The entry's usual evidence; decisive claims are checked in Lean when it is available, with refutation on the rejected model or approach when that separates them |
 
-Each entry keeps its own default for when an eligible claim is checked
-formally. Formalize a claim only when it is load-bearing, not evident on
-inspection, and an informal argument could plausibly be wrong. Tool availability alone
-does not justify a formal artifact; neither does the user's mention of a
-method for an evident step. State the tier in one line when it limits what
+On a Standard or Hard task, check each load-bearing claim in Lean through
+[math-formalize](../../math-formalize/SKILL.md) when Lean is installed, and
+apply its coverage rule. A Routine step gets no formal artifact, even when
+Lean is installed or the user mentions a method for it. Routine means basic
+or easily checked mathematics: arithmetic, a direct substitution, a textbook
+identity or definition, or any step whose correctness is evident on
+inspection. A proof of a basic fact stays Routine. A task with several claims to
+prove, or one asking for a sharp bound, completeness, uniqueness, or every
+solution, is at least Standard, however familiar its method. If the claim needs Mathlib and Mathlib is missing,
+the [tool check](tools.md) asks the user first. State the tier in one line when it limits what
 was checked, so the user can raise it. A user's explicit request for a method,
 artifact, or assurance level overrides the tier. A conclusion that rests on supplied or measured
 numbers is Observed: state that status and the regime on the same line as the

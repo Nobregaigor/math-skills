@@ -161,8 +161,10 @@ Every answer states what was actually established: proved, computed,
 machine-checked, or still open. Nothing is quietly upgraded.
 
 **Lean is optional.** Without it everything still works; claims are simply
-marked as not machine-checked. With Lean installed, `math-formalize` and
-`math-code` can check claims as theorems. New to Lean? The included
+marked as not machine-checked. With Lean installed, the workflows check the
+claims an answer depends on as theorems, unless the maths is basic. When a
+claim needs Mathlib and it is missing, the skill asks you before installing it
+(several gigabytes) and records your answer. New to Lean? The included
 [Lean guide](docs/lean/README.md) walks from first steps to verified
 algorithms, with every example compiled.
 
@@ -178,10 +180,14 @@ domains with their limits.
   cases have assessed answers. 19 also have Lean proofs checked with
   `--trust=0`: one covers its whole case, the rest cover part of theirs.
 - **Real agents:** live Codex CLI runs showed the workflows being found and
-  chosen from plain requests. Later live runs of `math-formalize` on three
-  algorithm cases produced Lean that recompiles with `--trust=0`, and the
-  answers reported its coverage accurately. Two `math` router runs were
-  also made. These are single runs with one model.
+  chosen from plain requests. Later live runs had agents write the Lean
+  themselves, on three algorithm cases and, with Mathlib, a spectral-graph
+  case and a game-theory case. Every file recompiles with `--trust=0`. With
+  Mathlib, the game case was proved in full. Each of two spectral runs proved
+  all but one required item: one left out sharpness, the other the identity
+  linking the edge sum to the Laplacian. The router used
+  Lean without being asked, and when Mathlib was missing it asked about
+  installing it. These are single runs with one model.
 
 Every result is tied to its recorded evidence. The [evaluation notes](evals/README.md)
 spell out exactly what was checked and what wasn't.

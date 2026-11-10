@@ -26,7 +26,11 @@ guides. Paths are relative to the file containing the link.
 
 If the task would use Lean, Python, or a math library, run the
 [tool check](../math-solve/references/tools.md) first: tell the user what a
-missing tool costs and ask before installing anything.
+missing tool costs and ask before installing anything. A Standard or Hard task
+(see [effort triage](../math-solve/references/contract.md#effort-triage)) uses
+Lean for its load-bearing claims whenever Lean is installed. Basic or
+easily checked mathematics, such as arithmetic, a textbook identity, or a step
+evident on inspection, does not.
 
 If no formal proof or executed check ran, say so in one line of the answer,
 so the user knows the result is an informal argument.

@@ -5,7 +5,7 @@ of three local skill-collection snapshots on 2026-11-02. New instructions and
 helpers were written for this library; third-party skill files, helper
 implementations, and fixtures were not copied into the bundle.
 
-The [source inventory](docs/skill-source-inventory.json) records all 183 source
+The [source inventory](docs/coverage/inputs/source-inventory.json) records all 183 source
 entry points and their hashes. Its paths are relative to each supplied snapshot.
 No upstream Git commit was established for those downloaded directories.
 
@@ -35,9 +35,9 @@ the license of every later upstream revision. Any future incorporation of
 third-party text or code must preserve its applicable notices and terms.
 The new material in this repository is distributed under [MIT](LICENSE).
 
-The expanded [domain matrix](docs/domain-coverage.md) and
-[source-entry mapping](docs/source-coverage.md) retain specific source-resource
-locators. [Resource digests](docs/domain-source-evidence.json) identify those
+The expanded [domain matrix](docs/coverage/domain-coverage.md) and
+[source-entry mapping](docs/coverage/source-coverage.md) retain specific source-resource
+locators. [Resource digests](docs/coverage/domain-source-evidence.json) identify those
 local files. Rebuilding with `--sources-root` checks snapshot entry hashes and
 referenced resources; ordinary validation uses the retained ledger when the
 downloaded trees are unavailable.

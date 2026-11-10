@@ -10,7 +10,7 @@ is Codex-specific.
 The expanded implementation has 22 method guides and 62 references, including
 41 new focused domain leaves. Reference count is governed by meaningful method
 coverage; only entry files participate in discovery. The
-[coverage matrix](domain-coverage.md) records implemented scope and evaluation
+[coverage matrix](coverage/domain-coverage.md) records implemented scope and evaluation
 evidence separately.
 
 A large flat catalog makes many descriptions compete for attention and makes
@@ -224,7 +224,7 @@ The test expectations are regression checks, not another runtime route registry.
 ## Source analysis and design choices
 
 The supplied local inputs contain 183 skills. The
-[inventory](skill-source-inventory.json) records every entry path, line count,
+[inventory](coverage/inputs/source-inventory.json) records every entry path, line count,
 and SHA-256, plus aggregate snapshot identities. These are identities of
 the supplied files, not verified upstream commits.
 
@@ -244,12 +244,12 @@ source collections was executed as a mathematical benchmark.
 The domain expansion subsequently read relevant playbooks, method-selection
 guides, acceptance cases, and selected helper implementations across all 86
 research domains. Exact supporting resources and their digests are in
-[domain-source-evidence.json](domain-source-evidence.json). Subject labels remain
+[domain-source-evidence.json](coverage/domain-source-evidence.json). Subject labels remain
 broader than the implemented methods: each matrix row states scope and limits.
 
 All 183 source entries have a disposition: 113 map to scoped domain guidance,
 47 to shared workflows, 14 are deliberately not ported, and 9 retain explicit
-gaps. [Source coverage](source-coverage.md) identifies them individually.
+gaps. [Source coverage](coverage/source-coverage.md) identifies them individually.
 This accounting does not imply equivalence with every source helper or
 exhaustive coverage of any mathematical field.
 

@@ -24,14 +24,14 @@ class CoverageTests(unittest.TestCase):
         reference.parent.mkdir()
         method.write_text("[Choose this method](../references/test.md)\n", encoding="utf-8")
         reference.write_text("A scoped proof procedure.\n", encoding="utf-8")
-        (self.root / "docs").mkdir()
+        (self.root / "docs/coverage/inputs").mkdir(parents=True)
         inventory = {"skills": [
             {"snapshot": "math-skills-main", "path": "research-set-theory/SKILL.md", "sha256": "a"},
             {"snapshot": "math-skills-main", "path": "research-real-analysis/SKILL.md", "sha256": "b"}
         ]}
-        (self.root / "docs/skill-source-inventory.json").write_text(json.dumps(inventory), encoding="utf-8")
+        (self.root / "docs/coverage/inputs/source-inventory.json").write_text(json.dumps(inventory), encoding="utf-8")
         ledger = [{"collection": "math-skills-main", "resource": "research-set-theory/SKILL.md", "sha256": "1" * 64}]
-        (self.root / "docs/domain-source-evidence.json").write_text(json.dumps(ledger), encoding="utf-8")
+        (self.root / "docs/coverage/domain-source-evidence.json").write_text(json.dumps(ledger), encoding="utf-8")
         self.domains = [{"id": "sets", "title": "Sets", "entry": "math-prove",
                          "method": "skills/math-prove/methods/test.md", "reference": "skills/math-prove/references/test.md",
                          "scope": "One cardinal construction", "limits": "No forcing",
@@ -43,7 +43,7 @@ class CoverageTests(unittest.TestCase):
     def test_prepared_case_is_not_execution_evidence(self):
         validate_records(self.root, self.domains, self.cases, [])
         rendered = outputs(self.root, self.domains, self.cases, [])
-        matrix = rendered[self.root / "docs/domain-coverage.md"]
+        matrix = rendered[self.root / "docs/coverage/domain-coverage.md"]
         self.assertIn("0 cases have recorded results", matrix)
         self.assertIn("case-sets: not run", matrix)
 
@@ -58,7 +58,7 @@ class CoverageTests(unittest.TestCase):
         cases = copy.deepcopy(self.cases)
         cases[0]["entry"] = "math-code"
         validate_records(self.root, self.domains, cases, [])
-        matrix = outputs(self.root, self.domains, cases, [])[self.root / "docs/domain-coverage.md"]
+        matrix = outputs(self.root, self.domains, cases, [])[self.root / "docs/coverage/domain-coverage.md"]
         self.assertIn("Software connection evaluations", matrix)
         self.assertIn("| case-sets |", matrix)
         self.assertIn("not run", matrix)
@@ -72,7 +72,7 @@ class CoverageTests(unittest.TestCase):
         domains = copy.deepcopy(self.domains)
         domains[0]["evaluations"] = ["graph-case-sets"]
         validate_records(self.root, domains, cases, [])
-        matrix = outputs(self.root, domains, cases, [])[self.root / "docs/domain-coverage.md"]
+        matrix = outputs(self.root, domains, cases, [])[self.root / "docs/coverage/domain-coverage.md"]
         self.assertIn("Cross-skill navigation evaluations", matrix)
         self.assertNotIn("Software connection evaluations", matrix)
         self.assertIn("| graph-case-sets |", matrix)

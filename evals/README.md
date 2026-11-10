@@ -131,7 +131,7 @@ only the eight remaining prompts and relevant entry, without assessment criteria
 or earlier responses. Its [retained responses](runs/code-remaining.md) were
 assessed against their criteria and all eight passed. All twelve software cases
 now have assessed responses. The
-[coverage matrix](../docs/domain-coverage.md#software-connection-evaluations)
+[coverage matrix](../docs/coverage/domain-coverage.md#software-connection-evaluations)
 lists each status separately. These are two agent sessions containing multiple
 cases, not twelve isolated trials or a comparative benchmark.
 
@@ -169,7 +169,7 @@ without assessment criteria, prior responses, or tests. Its
 handoff obligations, returned evidence, and limitations. Parent deductive
 assessment found all six responses satisfy their criteria; the records in
 [domain-results.json](domain-results.json) bind those verdicts to the response
-bytes. The [navigation matrix](../docs/domain-coverage.md#cross-skill-navigation-evaluations)
+bytes. The [navigation matrix](../docs/coverage/domain-coverage.md#cross-skill-navigation-evaluations)
 keeps these results separate from the original software and mathematical cases.
 
 These are six case responses in one independent agent session, not six isolated

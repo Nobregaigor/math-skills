@@ -35,6 +35,10 @@ libraries can express. A claim stays informal only for a named reason:
 - it is a cost in a machine model with no available formalization;
 - it was attempted and blocked, with the obstruction named.
 
+Call a claim checked only when a checked theorem states it. A claim that
+follows from checked theorems without being stated, such as sharpness from a
+bound and an equality condition, is reported as following from them.
+
 Report the claims that stayed informal with their reasons.
 
 | Situation | Method |

@@ -194,6 +194,6 @@ finite-example checks.
 
 ## License
 
-[MIT](LICENSE). `docs/lean/` is pre-existing third-party material and is not covered by the MIT license.
+[MIT](LICENSE).
 Source inputs and their licenses are credited in [PROVENANCE.md](PROVENANCE.md).
 

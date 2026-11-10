@@ -1,0 +1,48 @@
+'FiniteCertificates.spectral_eigenpairs' does not depend on any axioms
+'FiniteCertificates.spectral_orthogonal' depends on axioms: [propext]
+'FiniteCertificates.spectral_nonzero' does not depend on any axioms
+'FiniteCertificates.spectral_equality_vector' does not depend on any axioms
+'FiniteCertificates.projection_basis' does not depend on any axioms
+'FiniteCertificates.projection_commutes_basis' depends on axioms: [propext]
+'FiniteCertificates.complement_equation' depends on axioms: [propext, Quot.sound]
+'FiniteCertificates.game_saddle' does not depend on any axioms
+'FiniteCertificates.game_unique_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCertificates.crt_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCertificates.crt_all_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCertificates.crt_incompatible_int' depends on axioms: [propext, Quot.sound]
+'FiniteCertificates.crt_incompatible' depends on axioms: [propext, Quot.sound]
+'FiniteCertificates.bezout' does not depend on any axioms
+'FiniteCertificates.modular_power' does not depend on any axioms
+'FiniteCertificates.edge_potential' does not depend on any axioms
+'FiniteCertificates.walk_potential' depends on axioms: [propext, Quot.sound]
+'FiniteCertificates.shortest_lower' depends on axioms: [propext, Quot.sound]
+'FiniteCertificates.shortest_witness' does not depend on any axioms
+'FiniteCertificates.flow_witness' does not depend on any axioms
+'FiniteCertificates.flow_cut_bound' depends on axioms: [propext, Quot.sound]
+'FiniteCertificates.flow_value' does not depend on any axioms
+'FiniteCertificates.lp_lower' depends on axioms: [propext, Quot.sound]
+'FiniteCertificates.lp_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCertificates.lp_primal_dual' does not depend on any axioms
+'FiniteCertificates.audit_reject' does not depend on any axioms
+'FiniteCertificates.audit_optimum' does not depend on any axioms
+'FiniteCertificates.audit_witness' does not depend on any axioms
+'FiniteCertificates.bounded_smt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCertificates.smt_modulus' depends on axioms: [propext, Quot.sound]
+'FiniteCertificates.ols_orthogonal' does not depend on any axioms
+'FiniteCertificates.ols_predictions' does not depend on any axioms
+'FiniteCertificates.ridge_stationary' does not depend on any axioms
+'FiniteCertificates.beta_parameters' does not depend on any axioms
+'FiniteCertificates.hull_enclosure' does not depend on any axioms
+'FiniteCertificates.hull_vertices_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCertificates.hull_turns' does not depend on any axioms
+'FiniteCertificates.hull_twice_area' does not depend on any axioms
+'FiniteCertificates.delicate_orientation' does not depend on any axioms
+'FiniteCertificates.code_kernel' does not depend on any axioms
+'FiniteCertificates.code_distance' does not depend on any axioms
+'FiniteCertificates.code_distance_exact' does not depend on any axioms
+'FiniteCertificates.code_injective' does not depend on any axioms
+'FiniteCertificates.code_kernel_complete' does not depend on any axioms
+'FiniteCertificates.decoder_correct' does not depend on any axioms
+'FiniteCertificates.mask_coordinate_bijection' depends on axioms: [propext, Quot.sound]
+'FiniteCertificates.mask_coordinate_cancel' does not depend on any axioms
+'FiniteCertificates.reused_key_difference' does not depend on any axioms

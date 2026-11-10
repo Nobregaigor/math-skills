@@ -1,0 +1,480 @@
+{
+  "result": "pass",
+  "commands": [
+    {
+      "command": [
+        "rustc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25) (Homebrew)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "clang++",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "v26.8.1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "'CertificateBridge.accepts_iff' depends on axioms: [propext]\n'CertificateBridge.accepted_sound' depends on axioms: [propext]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rustc",
+        "--edition=2021",
+        "-O",
+        "$REPO/evals/runtime/producer.rs",
+        "-o",
+        "$TMPDIR/math-code-runtime-tw0dtd8n/producer-rust"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "$REPO/evals/runtime/producer.cpp",
+        "-o",
+        "$TMPDIR/math-code-runtime-tw0dtd8n/producer-cpp"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "$REPO/evals/runtime/producer.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"candidate\": 3, \"increment\": 0, \"reassociated\": [1.0, 0.0]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "2",
+        "6",
+        "3"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "accepted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "2",
+        "8",
+        "3"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "rejected\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "$TMPDIR/math-code-runtime-tw0dtd8n/producer-rust"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"candidate\":3,\"increment\":0,\"reassociated\":[1,0]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "2",
+        "6",
+        "3"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "accepted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "2",
+        "8",
+        "3"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "rejected\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "$TMPDIR/math-code-runtime-tw0dtd8n/producer-cpp"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"candidate\":3,\"increment\":0,\"reassociated\":[1,0]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "2",
+        "6",
+        "3"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "accepted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "2",
+        "8",
+        "3"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "rejected\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "$REPO/evals/runtime/producer.ts"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"candidate\":3,\"increment\":0,\"reassociated\":[1,0],\"converted\":[0,1]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "2",
+        "6",
+        "3"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "accepted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "2",
+        "8",
+        "3"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "rejected\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "2",
+        "6",
+        "3.0"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "stdout": "",
+      "stderr": "malformed integer\n"
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "2",
+        "6"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "stdout": "",
+      "stderr": "expected coefficient, target, candidate\n"
+    },
+    {
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "--trust=0",
+        "--run",
+        "$REPO/evals/runtime/CertificateBridge.lean",
+        "0",
+        "0",
+        "10000000000000000000000000000000000000000"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "accepted\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "evals/runtime/CertificateBridge.lean": "07d5a268d80ba9c31a004f1210661a32b234e69fe9faf6a4509745dc18af377a",
+    "evals/runtime/producer.cpp": "069e25d53a9ad8abc7b3963cf9dfcc1d86a2f44d083066ab2aef60a86e5e73d0",
+    "evals/runtime/producer.py": "fad9dcf6a65a90576bb86fe44cd8d1b4ea22ea765bf07f21bcb6ede9de4a1dce",
+    "evals/runtime/producer.rs": "9575d7c9b4129cf55e7f69d3c199705d5725227ac2b47a54d3fab29737a6379d",
+    "evals/runtime/producer.ts": "e7b928319900efe967e8f605402ab980ed655479d42bb386b696c53145afd43c",
+    "evals/run_code_runtime.py": "1f9bea67a1f57beefb2bcc6d403fa1d9cf5124811ebc8f4b5f8bb5350259d2bd"
+  },
+  "scope": "four concrete adapters to a Lean checker; finite native probes; local benchmark",
+  "tools": {
+    "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25) (Homebrew)",
+    "clang++": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "node": "v26.8.1",
+    "lean": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "adapters": [
+    {
+      "language": "python",
+      "producer": {
+        "candidate": 3,
+        "increment": 0,
+        "reassociated": [
+          1.0,
+          0.0
+        ]
+      },
+      "original_instance": [
+        2,
+        6
+      ],
+      "accepted": true,
+      "changed_instance": [
+        2,
+        8
+      ],
+      "changed_rejected": true
+    },
+    {
+      "language": "rust",
+      "producer": {
+        "candidate": 3,
+        "increment": 0,
+        "reassociated": [
+          1,
+          0
+        ]
+      },
+      "original_instance": [
+        2,
+        6
+      ],
+      "accepted": true,
+      "changed_instance": [
+        2,
+        8
+      ],
+      "changed_rejected": true
+    },
+    {
+      "language": "cpp",
+      "producer": {
+        "candidate": 3,
+        "increment": 0,
+        "reassociated": [
+          1,
+          0
+        ]
+      },
+      "original_instance": [
+        2,
+        6
+      ],
+      "accepted": true,
+      "changed_instance": [
+        2,
+        8
+      ],
+      "changed_rejected": true
+    },
+    {
+      "language": "typescript",
+      "producer": {
+        "candidate": 3,
+        "increment": 0,
+        "reassociated": [
+          1,
+          0
+        ],
+        "converted": [
+          0,
+          1
+        ]
+      },
+      "original_instance": [
+        2,
+        6
+      ],
+      "accepted": true,
+      "changed_instance": [
+        2,
+        8
+      ],
+      "changed_rejected": true
+    }
+  ],
+  "benchmark": {
+    "scope": "one local process; fixed integer membership workloads; no mutation",
+    "included": "set construction and result list inside every indexed invocation",
+    "excluded": "shared input/query construction, process startup, and external services",
+    "method": "one warm-up each; alternating order; GC before timing; memory sampled separately",
+    "memory_scope": "peak traced Python allocations during call, not RSS or cumulative allocated bytes",
+    "workloads": [
+      {
+        "n": 20000,
+        "queries": 1,
+        "query_rule": "alternate last-element hits and missing -1, starting with a hit",
+        "repeats": 9,
+        "raw_ms": {
+          "scan": [
+            0.088,
+            0.087834,
+            0.087625,
+            0.087916,
+            0.087292,
+            0.087458,
+            0.087542,
+            0.087375,
+            0.087458
+          ],
+          "indexed": [
+            0.137167,
+            0.129958,
+            0.157708,
+            0.131125,
+            0.13,
+            0.131,
+            0.138792,
+            0.1295,
+            0.13375
+          ]
+        },
+        "median_ms": {
+          "scan": 0.087542,
+          "indexed": 0.131125
+        },
+        "peak_traced_python_bytes": {
+          "scan": 136,
+          "indexed": 2621704
+        }
+      },
+      {
+        "n": 20000,
+        "queries": 200,
+        "query_rule": "alternate last-element hits and missing -1, starting with a hit",
+        "repeats": 9,
+        "raw_ms": {
+          "scan": [
+            18.802125,
+            18.788667,
+            18.802833,
+            18.898416,
+            18.734541,
+            19.096875,
+            18.863958,
+            18.854875,
+            18.837958
+          ],
+          "indexed": [
+            0.132125,
+            0.145666,
+            0.147208,
+            0.13575,
+            0.134125,
+            0.133417,
+            0.133083,
+            0.131167,
+            0.131375
+          ]
+        },
+        "median_ms": {
+          "scan": 18.837958,
+          "indexed": 0.133417
+        },
+        "peak_traced_python_bytes": {
+          "scan": 1704,
+          "indexed": 2621704
+        }
+      }
+    ]
+  }
+}

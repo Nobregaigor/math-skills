@@ -115,8 +115,12 @@ To call a skill directly:
 | Codex | `$math` | `$math-prove` |
 | Other agents | `/math` or your agent's equivalent | `math-prove` by name |
 
-Only `math` is offered to the agent automatically. The seven workflows stay
-out of its context until the router or you call one, which keeps things fast.
+Plugin installs may show the skills with a `math-skills:` prefix; type `$` or
+`/` to see the exact names your agent uses.
+
+In Claude Code, and in Codex with copied skills, only `math` is offered to the
+agent automatically: the seven workflows stay out of its context until the
+router or you call one. Other agents may list all eight.
 
 ## How it works
 
@@ -147,10 +151,11 @@ domains with their limits.
 - **Structure:** a validator checks every link, metadata field, and file-size
   limit under `skills/`.
 - **Mathematics:** 47 math cases, 12 of 13 software cases, and 6 navigation
-  cases have assessed answers; 19 of them are also backed by Lean proofs checked
-  with `--trust=0`.
-- **Real agents:** live Codex CLI runs confirm that the skills are discovered and
-  routed correctly.
+  cases have assessed answers. 19 also have Lean proofs checked with
+  `--trust=0`: one covers its whole case, the rest cover part of theirs.
+- **Real agents:** live Codex CLI runs showed the workflows being found and
+  chosen from plain requests. Those runs predate the `math` router, which
+  hasn't had a live run yet.
 
 Every result is tied to its recorded evidence. The [evaluation notes](evals/README.md)
 spell out exactly what was checked and what wasn't.

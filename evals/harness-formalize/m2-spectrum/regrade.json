@@ -1,0 +1,10 @@
+[
+  {
+    "file": "Bipartite.lean",
+    "exit_code": 0,
+    "errors": [],
+    "sorry_in_source": false,
+    "declarations": 31,
+    "nonstandard_axioms": {}
+  }
+]

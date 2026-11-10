@@ -1,10 +1,10 @@
 [
   {
-    "file": "Main.lean",
+    "file": "Answer.lean",
     "exit_code": 0,
     "errors": [],
     "sorry_in_source": false,
-    "declarations": 38,
+    "declarations": 29,
     "nonstandard_axioms": {}
   }
 ]

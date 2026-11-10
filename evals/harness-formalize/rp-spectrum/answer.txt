@@ -1,0 +1,44 @@
+Write \(x=(u,v)\in\mathbb R^3\oplus\mathbb R^4\), with the size-three part first. Its vertices have weighted degree \(8/5\), and those in the other part have degree \(6/5\). Thus
+\[
+L=\begin{pmatrix}
+\frac85 I_3&-\frac25 J_{3\times4}\\
+-\frac25 J_{4\times3}&\frac65 I_4
+\end{pmatrix},
+\]
+where \(J\) denotes an all-ones matrix.
+
+The complete spectrum and eigenspaces are
+\[
+\begin{array}{c|c|l}
+\text{Eigenvalue}&\text{Multiplicity}&\text{Eigenspace}\\ \hline
+0&1&\operatorname{span}\{(\mathbf1_3,\mathbf1_4)\}\\
+\frac65&3&\{(0,v):\sum_jv_j=0\}\\
+\frac85&2&\{(u,0):\sum_iu_i=0\}\\
+\frac{14}5&1&\operatorname{span}\{(4\mathbf1_3,-3\mathbf1_4)\}.
+\end{array}
+\]
+Each eigenvalue equation follows directly from the displayed block matrix. These four subspaces are mutually orthogonal and their dimensions sum to \(1+3+2+1=7\). Consequently, they give an orthogonal decomposition of all of \(\mathbb R^7\), proving completeness and the stated multiplicities.
+
+For any real vector,
+\[
+x^{T}Lx=\sum_{i<j}w_{ij}(x_i-x_j)^2.
+\]
+If \(\sum_i x_i=0\), its component in the zero eigenspace vanishes. Writing its remaining orthogonal components as \(x_{6/5},x_{8/5},x_{14/5}\), we obtain
+\[
+x^{T}Lx
+=\frac65\|x_{6/5}\|^2+\frac85\|x_{8/5}\|^2
+ +\frac{14}5\|x_{14/5}\|^2
+\ge \frac65\|x\|^2.
+\]
+Hence the **best constant is**
+\[
+\boxed{c=\frac65}.
+\]
+
+Equality holds precisely for
+\[
+\boxed{x=(0,0,0,a,b,c,d),\qquad a+b+c+d=0.}
+\]
+For example, \((0,0,0,1,-1,0,0)\) is a nonzero equality vector, so any larger constant fails.
+
+*This is a deductive proof; formal checking was not performed because Mathlib is unavailable.*

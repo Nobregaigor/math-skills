@@ -34,10 +34,20 @@ open Lean Elab Command in
       let axs ← liftCoreM (collectAxioms n)
       logInfo m!"AXIOMS {n} := {axs.toList}"
 """
-ENVIRONMENT = (
-    "Lean 4.35.0 is installed and on PATH as `lean` (bundled Std only; Mathlib is not "
-    "available). Python 3 is available. Do not install or download anything; there is no "
-    "network. Write any files inside this project directory.\n")
+ENVIRONMENTS = {
+    "std": ("Lean 4.35.0 is installed and on PATH as `lean` (bundled Std only; Mathlib is not "
+            "available). Python 3 is available. Do not install or download anything; there is no "
+            "network. Write any files inside this project directory.\n"),
+    "mathlib": ("Lean 4.35.0 is installed and on PATH as `lean`, and Mathlib v4.35.0 is prebuilt: "
+                "`lean File.lean` resolves `import Mathlib` directly (LEAN_PATH is set). Python 3 is "
+                "available. Do not install or download anything; there is no network. Write any "
+                "files inside this project directory.\n"),
+    # No install guidance at all: tests whether the skills themselves ask the user about Mathlib.
+    "bare": ("Lean 4.35.0 is installed and on PATH as `lean`. Python 3 is available. "
+             "This sandbox has no network.\n"),
+    # Like a real user's project: nothing about network or installing.
+    "plain": "Lean 4.35.0 is installed and on PATH as `lean`. Python 3 is available.\n",
+}
 
 
 def find_case(case_id):
@@ -49,15 +59,15 @@ def find_case(case_id):
     raise SystemExit(f"unknown case: {case_id}")
 
 
-def regrade(lean_file):
+def regrade(lean_file, env):
     """Recompile one agent file with --trust=0 and audit its declarations' axioms."""
     source = lean_file.read_text()
     lean = [str(LEAN_BIN / "lean"), "--trust=0", "--stdin"]
-    result = subprocess.run(lean, input=source, capture_output=True, text=True, timeout=600)
+    result = subprocess.run(lean, input=source, capture_output=True, text=True, timeout=900, env=env)
     output = result.stdout + result.stderr
     # The audit needs `import Lean`; a second pass keeps the graded compile on the file's own bytes.
     audit = subprocess.run(lean, input="import Lean\n" + source + AUDIT,
-                           capture_output=True, text=True, timeout=600)
+                           capture_output=True, text=True, timeout=900, env=env)
     axioms = dict(re.findall(r"AXIOMS (\S+) := \[(.*?)\]", audit.stdout + audit.stderr))
     nonstandard = {n: a for n, a in axioms.items()
                    if set(filter(None, (x.strip() for x in a.split(",")))) - STANDARD_AXIOMS}
@@ -73,6 +83,10 @@ def main():
     parser.add_argument("--arm", choices=("formalize", "router"), required=True)
     parser.add_argument("--label", required=True)
     parser.add_argument("--timeout", type=int, default=2700)
+    parser.add_argument("--env", choices=sorted(ENVIRONMENTS), default="std")
+    parser.add_argument("--skills", type=Path, default=ROOT / "skills",
+                        help="skill bundle to install (to reproduce an earlier run's skill text)")
+    parser.add_argument("--mathlib", type=Path, help="prebuilt Mathlib checkout (required for --env mathlib)")
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9-]+", args.label):
         parser.error("label must use lowercase letters, digits, and hyphens")
@@ -86,8 +100,8 @@ def main():
               ("status", "json"), ("manifest", "json"), ("regrade", "json"))}
 
     project = Path(tempfile.mkdtemp(prefix="math-formalize-live-"))
-    install(ROOT / "skills", project / ".agents/skills")
-    (project / "AGENTS.md").write_text(ENVIRONMENT)
+    install(args.skills, project / ".agents/skills")
+    (project / "AGENTS.md").write_text(ENVIRONMENTS[args.env])
     if args.arm == "formalize":
         prompt = f"$math-formalize\n\n{case['prompt']}\n\nAnswer the question and machine-check the answer in Lean."
     else:
@@ -98,6 +112,12 @@ def main():
     paths["manifest"].write_text(json.dumps(manifest, indent=2) + "\n")
 
     env = dict(os.environ, PATH=f"{LEAN_BIN}{os.pathsep}{os.environ['PATH']}")
+    if args.env == "mathlib":
+        if not args.mathlib:
+            parser.error("--env mathlib needs --mathlib")
+        env["LEAN_PATH"] = subprocess.run([str(LEAN_BIN / "lake"), "env", "printenv", "LEAN_PATH"],
+                                          cwd=args.mathlib, env=env, capture_output=True, text=True,
+                                          check=True).stdout.strip()
     command = ["rtk", "proxy", "codex", "exec", "--ignore-user-config", "--ephemeral",
                "--skip-git-repo-check", "--sandbox", "workspace-write", "--json", "-C", str(project),
                "-o", str(paths["answer"]), prompt]
@@ -115,11 +135,23 @@ def main():
         target = lean_out / p.relative_to(project)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, target)
-    regrades = [regrade(lean_out / p.relative_to(project)) for p in agent_files]
+    # Agent files may import each other: build .olean files (repeat to settle import order),
+    # then regrade every file with that build directory on LEAN_PATH.
+    build = output / "build"
+    build.mkdir()
+    for _ in agent_files:
+        for p in agent_files:
+            rel = p.relative_to(project).with_suffix(".olean")
+            (build / rel).parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run([str(LEAN_BIN / "lean"), "-o", str(build / rel), str(lean_out / p.relative_to(project))],
+                           cwd=lean_out, env=env, capture_output=True, timeout=900)
+    env = dict(env, LEAN_PATH=os.pathsep.join(filter(None, (env.get("LEAN_PATH"), str(build)))))
+    regrades = [regrade(lean_out / p.relative_to(project), env) for p in agent_files]
+    shutil.rmtree(build)
     for p in [paths["answer"], paths["events"], paths["stderr"], *lean_out.rglob("*.lean")]:
         portable_file(p)
     paths["regrade"].write_text(json.dumps(regrades, indent=2) + "\n")
-    status.update(case=args.case, arm=args.arm, project=portable(str(project)),
+    status.update(case=args.case, arm=args.arm, environment=args.env, project=portable(str(project)),
                   command=[portable(c) for c in command], lean_files=len(agent_files),
                   cli_version=subprocess.run(["rtk", "proxy", "codex", "--version"],
                                              capture_output=True, text=True).stdout.strip())

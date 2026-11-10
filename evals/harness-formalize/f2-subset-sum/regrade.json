@@ -1,10 +1,18 @@
 [
   {
+    "file": "Audit.lean",
+    "exit_code": 0,
+    "errors": [],
+    "sorry_in_source": false,
+    "declarations": 1,
+    "nonstandard_axioms": {}
+  },
+  {
     "file": "SubsetSum.lean",
     "exit_code": 0,
     "errors": [],
     "sorry_in_source": false,
-    "declarations": 51,
+    "declarations": 68,
     "nonstandard_axioms": {}
   }
 ]

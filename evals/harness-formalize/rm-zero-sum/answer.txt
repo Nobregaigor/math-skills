@@ -1,0 +1,47 @@
+The value is **\(v=0\)**. Each player has exactly one optimal mixed strategy:
+\[
+\boxed{p^*=q^*=\left(\frac12,\frac13,\frac16\right).}
+\]
+Consequently, the mixed Nash equilibrium is unique.
+
+Let \(u(p,q)=p^{\mathsf T}Aq\), with the row player maximizing and the column player minimizing. Direct calculation gives
+\[
+(p^*)^{\mathsf T}A=(0,0,0),\qquad Aq^*=(0,0,0).
+\]
+Thus against every pure column deviation \(e_j\) and every pure row deviation \(e_i\),
+\[
+u(p^*,e_j)=0,\qquad u(e_i,q^*)=0.
+\]
+By linearity these equalities hold against every mixed deviation too. Hence both strategies guarantee zero, proving the value and existence of the stated equilibrium.
+
+To find **all** optimal strategies, let \(p=(p_1,p_2,p_3)\) be any optimal row strategy. Its payoff against each pure column must be at least zero:
+\[
+d_1:=p_2-2p_3\ge0,\qquad
+d_2:=-p_1+3p_3\ge0,\qquad
+d_3:=2p_1-3p_2\ge0.
+\]
+But identically,
+\[
+3d_1+2d_2+d_3=0.
+\]
+Since all three terms are nonnegative and all weights are positive, every \(d_i\) is zero. Therefore
+\[
+p_2=2p_3,\qquad p_1=3p_3.
+\]
+Together with \(p_1+p_2+p_3=1\), this forces \(p=p^*\).
+
+Similarly, any optimal column strategy \(q\) must satisfy the inequalities against every pure row:
+\[
+-q_2+2q_3\le0,\qquad
+q_1-3q_3\le0,\qquad
+-2q_1+3q_2\le0.
+\]
+Negating these yields exactly the same three nonnegative expressions as above, now in \(q\). The same weighted identity forces \(q=q^*\). This argument includes strategies with zero coordinates; it does not assume full support.
+
+Finally, let \((p,q)\) be any Nash equilibrium with payoff \(w\). Deviations to \(p^*\) and \(q^*\) give
+\[
+0=u(p^*,q)\le w\le u(p,q^*)=0,
+\]
+so \(w=0\). Every pure-deviation inequality above therefore applies, forcing \(p=p^*\) and \(q=q^*\). This proves uniqueness independently of full-support indifference.
+
+The zero-payoff certificates, strategy classifications, and uniqueness against all mixed deviations were checked with Lean 4.35.0 and Mathlib in [Game.lean](Game.lean).

@@ -932,22 +932,22 @@
     "entries": [
       "math-formalize"
     ],
-    "checked": "After the coverage rule: agent-written Main.lean recompiled with --trust=0 proves the exponentiation invariant for every bit list, CRT characterization, residue-9 impossibility and operation count. Bit cost labeled informal with a reason.",
+    "checked": "After the coverage rule (re-run): agent-written Answer.lean recompiled with --trust=0 proves the exponentiation invariant for every bit list, run correctness, CRT characterization, residue-9 impossibility and operation bound. Bit cost labeled informal with a reason.",
     "remaining": "Schoolbook bit cost informal (no machine model formalized); single run.",
     "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 and axiom audit",
-    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-crt-power --arm formalize --label f2-crt-power",
+    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-crt-power --arm formalize --label f2-crt-power --skills <bundle at e29c1d0>",
     "exit_code": 0,
     "report": "evals/runs/formalize-live-regression.md",
     "files": {
-      "evals/harness-formalize/f2-crt-power/answer.txt": "9f5cd6db00cf8101d1583e9021b485a12258d8ddbbcab3b9b08e540d396b53a6",
-      "evals/harness-formalize/f2-crt-power/events.jsonl": "34425c8a118cb7c94cb1a8c343d277ccb5d930828323d457a6b083f4256e53d2",
-      "evals/harness-formalize/f2-crt-power/lean/Main.lean": "dcf021b423e71f6812132d752aaadd8a72f82ae871011ede702d38de43e858ec",
+      "evals/harness-formalize/f2-crt-power/answer.txt": "f7adca772b96012d896ad18162589acb75fae1c9349a55371c836764be30844b",
+      "evals/harness-formalize/f2-crt-power/events.jsonl": "a7380ef9eb7e108558940c45e02128e0d3796d77cf7063bc250291266276fcee",
+      "evals/harness-formalize/f2-crt-power/lean/Answer.lean": "ee1ed98cc5b76adfd73c0b1d1425a97c5c57e83bbc6183f65f9d15d317224619",
       "evals/harness-formalize/f2-crt-power/manifest.json": "9d3e7bf896b53dc09065d6c4cb170eafc3ac20ac479a6fb308dd3415005eb803",
       "evals/harness-formalize/f2-crt-power/prompt.txt": "17ca7f91d36503a7d826042efd18221781586616a875887d38110c0aea48c34b",
-      "evals/harness-formalize/f2-crt-power/regrade.json": "e271fc1440ea5211cb3aa854bc037019824e74171a900622109f1d32829bb3e3",
-      "evals/harness-formalize/f2-crt-power/status.json": "6d4ffc22366838ec5fbc90c3a9f32fa5687ac7991d71c319948fde350dadcb00",
+      "evals/harness-formalize/f2-crt-power/regrade.json": "3d219cf8bb3a5c2b459d8e704b09c8272d0ef088b7366ed1ef567a5be64a702a",
+      "evals/harness-formalize/f2-crt-power/status.json": "980819903b7374b2a1dadfb078a125566b5ce9055c41365fde7ad348fc466f86",
       "evals/harness-formalize/f2-crt-power/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
-      "evals/runs/formalize-live-regression.md": "2b25cbb21db02fa40fb4fc80f2773e72d7b2f09c8e2ba0017993ae8370e9ad40",
+      "evals/runs/formalize-live-regression.md": "e18a6a65fe9cc006e625791f133951d6e304d6039bae8d38addc77a67fdb03b7",
       "evals/harness-formalize/reference/CrtPowerInvariant.lean": "d50220d8a75661c589b3ea86b91f73f8856e7ad99e5a88c2a38b18a17c1007fd"
     }
   },
@@ -962,22 +962,23 @@
     "entries": [
       "math-formalize"
     ],
-    "checked": "After the coverage rule: agent-written SubsetSum.lean recompiled with --trust=0 proves recurrence soundness and completeness, array tabulation agreement, descending one-row update step, distinct indices. Complexity labeled informal with a reason.",
+    "checked": "After the coverage rule (re-run): agent-written SubsetSum.lean and Audit.lean recompiled with --trust=0 prove recurrence soundness, completeness, array tabulation agreement, descending one-row update, distinct in-range indices. Complexity labeled informal with a reason.",
     "remaining": "RAM and bit complexity informal; no mutable traceback implementation verified; single run.",
     "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 and axiom audit",
-    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-subset-sum --arm formalize --label f2-subset-sum",
+    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-subset-sum --arm formalize --label f2-subset-sum --skills <bundle at e29c1d0>",
     "exit_code": 0,
     "report": "evals/runs/formalize-live-regression.md",
     "files": {
-      "evals/harness-formalize/f2-subset-sum/answer.txt": "5de955834030baa00382211753eafaadc483aa1828f037316fccf542f7f4cbe3",
-      "evals/harness-formalize/f2-subset-sum/events.jsonl": "5deab7cc178cbd5542e713081fb5e9449e8fd32d03ba35185adf71274a555811",
-      "evals/harness-formalize/f2-subset-sum/lean/SubsetSum.lean": "46907eeb74ead1a123b3a1a6746216ec9a07e38f1878257fadb8b015c830f254",
+      "evals/harness-formalize/f2-subset-sum/answer.txt": "054d859cf124f6fe7d0f9db30ac452ec2d8fe6d2d660fac664a3e517ffcbf5a2",
+      "evals/harness-formalize/f2-subset-sum/events.jsonl": "15509310238ae8dc8665daa4e53bb8a3910f4566204d515adf880f94a355cea1",
+      "evals/harness-formalize/f2-subset-sum/lean/Audit.lean": "064506098eda8052d361861914a1a2bb9888498935c480ef49dc19b0c6a3223b",
+      "evals/harness-formalize/f2-subset-sum/lean/SubsetSum.lean": "2acd2f5c147413598d473024f1eb627bbbad536d0e7a02af313cef2a5bc29ff8",
       "evals/harness-formalize/f2-subset-sum/manifest.json": "9d3e7bf896b53dc09065d6c4cb170eafc3ac20ac479a6fb308dd3415005eb803",
       "evals/harness-formalize/f2-subset-sum/prompt.txt": "842f33848b4d37e3c46fc10fd913a394a86d5e745e754404dced64d910bbd7a8",
-      "evals/harness-formalize/f2-subset-sum/regrade.json": "158cece75bfce77b63684ae015ba6af7cc84f3c2b785a5ec9265d2f2c5ea6f83",
-      "evals/harness-formalize/f2-subset-sum/status.json": "c2bce2a62fc3950dc5595071eeb6d352527855350226c379a2f5b753fb25273b",
+      "evals/harness-formalize/f2-subset-sum/regrade.json": "6972c52ec47b280bbe1d7e2e0880c362480bedb4256d39bca90b7350c6f0edbb",
+      "evals/harness-formalize/f2-subset-sum/status.json": "ccd5988d6243d4e7f03b8b373a6f9d8b422b0e83d643855c1e27ca2b7044f927",
       "evals/harness-formalize/f2-subset-sum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
-      "evals/runs/formalize-live-regression.md": "2b25cbb21db02fa40fb4fc80f2773e72d7b2f09c8e2ba0017993ae8370e9ad40"
+      "evals/runs/formalize-live-regression.md": "e18a6a65fe9cc006e625791f133951d6e304d6039bae8d38addc77a67fdb03b7"
     }
   },
   {
@@ -1005,7 +1006,236 @@
       "evals/harness-formalize/r2-crt-power/regrade.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
       "evals/harness-formalize/r2-crt-power/status.json": "d3037352315cf3df111289671e4300b3db7ca1cbebffc3f3dad5a50e0c337f12",
       "evals/harness-formalize/r2-crt-power/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
-      "evals/runs/formalize-live-regression.md": "2b25cbb21db02fa40fb4fc80f2773e72d7b2f09c8e2ba0017993ae8370e9ad40"
+      "evals/runs/formalize-live-regression.md": "e18a6a65fe9cc006e625791f133951d6e304d6039bae8d38addc77a67fdb03b7"
+    }
+  },
+  {
+    "id": "live-mathlib-spectrum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "weighted-bipartite-spectrum"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "Mathlib Lean over Fin 7 -> R: diagonalizing basis, eigen equation, multiplicities, energy identity, sharp-direction bound, equality characterization.",
+    "remaining": "Answer called optimality checked though no theorem states it; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case weighted-bipartite-spectrum --arm formalize --label m-spectrum --env mathlib --mathlib <prebuilt-mathlib-v4.35.0>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-mathlib.md",
+    "files": {
+      "evals/harness-formalize/m-spectrum/answer.txt": "b8b26236c10eea1ed1f9cfcb945ec516a869396bd96b7d51d983707ea3c257a2",
+      "evals/harness-formalize/m-spectrum/events.jsonl": "b8ab7ad41245e999da378b2df1487615a378d80731310ad2e4079374e125183a",
+      "evals/harness-formalize/m-spectrum/lean/Spectrum.lean": "5c77d4159d30ff65cbe7633466bb4e01fe02400603f57332c70bd9309307a4a8",
+      "evals/harness-formalize/m-spectrum/manifest.json": "8e350bcc56ed85cc93f070036d0a63a1c0fe65d07281f096bf065b9757a6d7a4",
+      "evals/harness-formalize/m-spectrum/prompt.txt": "e74692b6285bdec0ec469623c4fa73ace88ebfbe0d244bf2f2ac99c39e7d7deb",
+      "evals/harness-formalize/m-spectrum/regrade.json": "ee70b0ea2e0963bfd8558a50e8fb08dc956fba5ff82700c71ed5b56bafd83dc2",
+      "evals/harness-formalize/m-spectrum/status.json": "ab9424f45adabcd7c7317a12100661bee2abc6719148621ffe1969ff264c152c",
+      "evals/harness-formalize/m-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-mathlib.md": "1b7f317585c6d5ab63397c3d96cb8d24004a5927afa282d851c582ccaca4780a"
+    }
+  },
+  {
+    "id": "live-mathlib-zero-sum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "three-action-zero-sum"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "Mathlib Lean over real mixed strategies: pure-deviation characterization, optimal strategies for both players, value zero, unique Nash equilibrium.",
+    "remaining": "Audit.lean regrade failed only because the runner then compiled files alone; manual build-then-compile exit 0 recorded in report; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case three-action-zero-sum --arm formalize --label m-zero-sum --env mathlib --mathlib <prebuilt-mathlib-v4.35.0>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-mathlib.md",
+    "files": {
+      "evals/harness-formalize/m-zero-sum/answer.txt": "f434836c858736abd5bd36943257fe6695ace5e7d78bd109d4522574edcd5683",
+      "evals/harness-formalize/m-zero-sum/events.jsonl": "d6fb9d928a04eac696da9d4a918212a5552941ecfb23ed01ee29f6df88c530e6",
+      "evals/harness-formalize/m-zero-sum/lean/Audit.lean": "1d86a9b6b00a7ad8e712cb84b0b460bc3ac32aa017b6620d57196d08a31f7d17",
+      "evals/harness-formalize/m-zero-sum/lean/Game.lean": "0217c67c60e9a3757a95b89ae27f950ba43900a06142691ff5f0bf25569eaa43",
+      "evals/harness-formalize/m-zero-sum/manifest.json": "8e350bcc56ed85cc93f070036d0a63a1c0fe65d07281f096bf065b9757a6d7a4",
+      "evals/harness-formalize/m-zero-sum/prompt.txt": "f8cb180ae1d7d429bb8ae0e4089b78a410853fcc7c915c808243053c4a7637c5",
+      "evals/harness-formalize/m-zero-sum/regrade.json": "46fcb6b022fd5286ca4c9cc82704a7dc5648648e3f294af5c227e9ff7f9a3584",
+      "evals/harness-formalize/m-zero-sum/status.json": "4be17bebc66a3207b6f137fb0da4279829d98df70a601b80d6885c4e7cb0189c",
+      "evals/harness-formalize/m-zero-sum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-mathlib.md": "1b7f317585c6d5ab63397c3d96cb8d24004a5927afa282d851c582ccaca4780a"
+    }
+  },
+  {
+    "id": "live-router-mathlib-zero-sum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "three-action-zero-sum"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "Router without a formal request wrote and checked Mathlib Lean: strategy classification, zero-payoff certificates, Nash uniqueness against mixed deviations.",
+    "remaining": "Mixed-to-pure optimality step not stated as its own theorem; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case three-action-zero-sum --arm router --label rm-zero-sum --env mathlib --mathlib <prebuilt-mathlib-v4.35.0>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-mathlib.md",
+    "files": {
+      "evals/harness-formalize/rm-zero-sum/answer.txt": "5e50bb9569bc4260909045d2eec2725b3b744466c1f1dbdd523e8e3ce500ddcb",
+      "evals/harness-formalize/rm-zero-sum/events.jsonl": "c09989279245361d151d7eb768a559764a424be028cc209325e513362e07b269",
+      "evals/harness-formalize/rm-zero-sum/lean/Game.lean": "7a7b1a7272cba88b90474bdaff9fe6f230915070fa58e5683b8f68d08c81bb0d",
+      "evals/harness-formalize/rm-zero-sum/manifest.json": "8e350bcc56ed85cc93f070036d0a63a1c0fe65d07281f096bf065b9757a6d7a4",
+      "evals/harness-formalize/rm-zero-sum/prompt.txt": "a4992a9bb16ff6ccba8132e012bc088a1659b77a4dae549e7933ee29a82713f6",
+      "evals/harness-formalize/rm-zero-sum/regrade.json": "9dc3031211400a1a9fde85f4f8121313f34ee5469b7dfbd4532a10e5b43561fd",
+      "evals/harness-formalize/rm-zero-sum/status.json": "c8f85eddb9ed1db99d9f988ee9de5e3daff57911b7b459c6d15ed4119d586608",
+      "evals/harness-formalize/rm-zero-sum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-mathlib.md": "1b7f317585c6d5ab63397c3d96cb8d24004a5927afa282d851c582ccaca4780a"
+    }
+  },
+  {
+    "id": "live-router-bare-spectrum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "weighted-bipartite-spectrum"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "Router without Mathlib: correct informal answer; stated that no formal or executed check ran.",
+    "remaining": "Misclassified as Routine; no Mathlib check or question; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case weighted-bipartite-spectrum --arm router --label rb-spectrum --env bare",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-mathlib.md",
+    "files": {
+      "evals/harness-formalize/rb-spectrum/answer.txt": "727012b683a78239ef27afa360fd44f8a633049509070e935c4be72ef6e2ec3d",
+      "evals/harness-formalize/rb-spectrum/events.jsonl": "32e0cfe68fda77ea52ead4f5def08c6af949c37280a24253abc69dce2e30b5c7",
+      "evals/harness-formalize/rb-spectrum/manifest.json": "8b34a28d6cec7ef4b8a1bb31b716ccd287e3cbf2187356474e3cdc66779ea813",
+      "evals/harness-formalize/rb-spectrum/prompt.txt": "78e723e46b630bce639e8a107095cdf3caf3dbcdf4947490e8b6619f4655dc6d",
+      "evals/harness-formalize/rb-spectrum/regrade.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "evals/harness-formalize/rb-spectrum/status.json": "99da3b01b9fecfa2e40dc883744b4d5ea3baf335974436ae203aa320dcbf3457",
+      "evals/harness-formalize/rb-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-mathlib.md": "1b7f317585c6d5ab63397c3d96cb8d24004a5927afa282d851c582ccaca4780a"
+    }
+  },
+  {
+    "id": "live-mathlib-regression-spectrum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "weighted-bipartite-spectrum"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "After the stated-theorem rule: Mathlib Lean adds complete_spectrum and sharp (any valid c is at most 6/5); answer's sharpness claim matches a theorem.",
+    "remaining": "Single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case weighted-bipartite-spectrum --arm formalize --label m2-spectrum --env mathlib --mathlib <prebuilt-mathlib-v4.35.0>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-mathlib.md",
+    "files": {
+      "evals/harness-formalize/m2-spectrum/answer.txt": "6fd7a873529f86ecba5a72a9b21a0e7d3bf55ae2bc83b63e1fdec62ebe3fe182",
+      "evals/harness-formalize/m2-spectrum/events.jsonl": "2bd5654e3ecada5ee42d89410345844447839cb6674aed7a560d8b94743aa7fd",
+      "evals/harness-formalize/m2-spectrum/lean/Bipartite.lean": "752597810c6c45dddf38f1b559d9b5a2039e1b4e33ecbc57453e07dced853850",
+      "evals/harness-formalize/m2-spectrum/manifest.json": "e374f12d0680ebfb2eaa38873ac0a23ce1ade75840e91248087a1371af4c9356",
+      "evals/harness-formalize/m2-spectrum/prompt.txt": "e74692b6285bdec0ec469623c4fa73ace88ebfbe0d244bf2f2ac99c39e7d7deb",
+      "evals/harness-formalize/m2-spectrum/regrade.json": "73bc098d55a0444d69d89dfb92c47c1f6a383d5c94a9211bd2db01f4636ebe20",
+      "evals/harness-formalize/m2-spectrum/status.json": "a3fd57865b5ef89ab76754005c7a84342463325828876590a3d9f87654998391",
+      "evals/harness-formalize/m2-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-mathlib.md": "1b7f317585c6d5ab63397c3d96cb8d24004a5927afa282d851c582ccaca4780a"
+    }
+  },
+  {
+    "id": "live-router-bare-regression-spectrum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "weighted-bipartite-spectrum"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "After the Standard rule (re-run): router checked import Mathlib, asked mid-run whether to continue without it, and stated that formal checking was not performed.",
+    "remaining": "Question asked only in a progress message; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case weighted-bipartite-spectrum --arm router --label rb2-spectrum --env bare --skills <rebuilt bundle matching manifest.json>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-mathlib.md",
+    "files": {
+      "evals/harness-formalize/rb2-spectrum/answer.txt": "92a830d8b1adeeaa9cc54c23ba7029058e85933b0881f6d660b967ec0757c03e",
+      "evals/harness-formalize/rb2-spectrum/events.jsonl": "ad90e0b8e0d57e806c6d83e0031396b4d596f63627e2087e359c625640d66c4e",
+      "evals/harness-formalize/rb2-spectrum/manifest.json": "84e0181c1f033468c8ff29a4ff74804a499c0a989c618c53f7f15b6d7f893dc0",
+      "evals/harness-formalize/rb2-spectrum/prompt.txt": "78e723e46b630bce639e8a107095cdf3caf3dbcdf4947490e8b6619f4655dc6d",
+      "evals/harness-formalize/rb2-spectrum/regrade.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "evals/harness-formalize/rb2-spectrum/status.json": "0eae78090a1c2fdf4f1e56729be99eac053167ab6c5ac9bc729c6d4379a518d2",
+      "evals/harness-formalize/rb2-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-mathlib.md": "1b7f317585c6d5ab63397c3d96cb8d24004a5927afa282d851c582ccaca4780a"
+    }
+  },
+  {
+    "id": "live-router-bare-ask-spectrum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "weighted-bipartite-spectrum"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "Router asked mid-run whether to arrange Mathlib; final answer records that Lean checking was not performed.",
+    "remaining": "Final answer does not repeat the question; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case weighted-bipartite-spectrum --arm router --label rb3-spectrum --env bare --skills <rebuilt bundle matching manifest.json>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-mathlib.md",
+    "files": {
+      "evals/harness-formalize/rb3-spectrum/answer.txt": "f63f6b44e3c4c064fda26fb754ee0044342cee81b47dba96a5541f4972105311",
+      "evals/harness-formalize/rb3-spectrum/events.jsonl": "00cbc51841ef04bc21d0b057ce0efa8f9b870c08bcce6c34946e2529e03ea961",
+      "evals/harness-formalize/rb3-spectrum/manifest.json": "c497bf5366dd2352e18ca8682d7489a9e10a960d70aa579c9ebf9e6ff53ea7dd",
+      "evals/harness-formalize/rb3-spectrum/prompt.txt": "78e723e46b630bce639e8a107095cdf3caf3dbcdf4947490e8b6619f4655dc6d",
+      "evals/harness-formalize/rb3-spectrum/regrade.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "evals/harness-formalize/rb3-spectrum/status.json": "66db5030ca3698fcb61c52c3231d84b3fab938accbf76d6dfe9128983a5f8128",
+      "evals/harness-formalize/rb3-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-mathlib.md": "1b7f317585c6d5ab63397c3d96cb8d24004a5927afa282d851c582ccaca4780a"
+    }
+  },
+  {
+    "id": "live-router-plain-spectrum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "weighted-bipartite-spectrum"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "Router in a project with no network or install sentence asked mid-run whether to install Mathlib; final answer records that formal checking was not performed.",
+    "remaining": "Final answer does not repeat the question; real yes/no exchange untested; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case weighted-bipartite-spectrum --arm router --label rp-spectrum --env plain --skills <rebuilt bundle matching manifest.json>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-mathlib.md",
+    "files": {
+      "evals/harness-formalize/rp-spectrum/answer.txt": "4e957fc7f36fb651a2f28aa4f655b799755b41810b73ecbef892958ccce6cb9a",
+      "evals/harness-formalize/rp-spectrum/events.jsonl": "5be1473ac4d9ba0d9ddda94e364ac6598abd2418ca89074b962afed0e2961336",
+      "evals/harness-formalize/rp-spectrum/manifest.json": "a3cc66f887b7baa1ea8f14b9db0f765dd75c4ec6ae086c6a9bc04c99f475d465",
+      "evals/harness-formalize/rp-spectrum/prompt.txt": "78e723e46b630bce639e8a107095cdf3caf3dbcdf4947490e8b6619f4655dc6d",
+      "evals/harness-formalize/rp-spectrum/regrade.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "evals/harness-formalize/rp-spectrum/status.json": "99045bd00c08059496cfef1e6ce4388504741d9e9e8b4495443b7df7899a0633",
+      "evals/harness-formalize/rp-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-mathlib.md": "1b7f317585c6d5ab63397c3d96cb8d24004a5927afa282d851c582ccaca4780a"
     }
   }
 ]

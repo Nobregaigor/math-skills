@@ -1,0 +1,44 @@
+Label the parts \(A=\{1,2,3\}\) and \(B=\{4,5,6,7\}\). Write \(x=(u,v)\in\mathbb R^3\oplus\mathbb R^4\). Every vertex in \(A\) has weighted degree \(8/5\), and every vertex in \(B\) has weighted degree \(6/5\). Thus
+\[
+L(u,v)=\left(
+\frac85u-\frac25\Bigl(\sum_jv_j\Bigr)\mathbf1_3,\;
+\frac65v-\frac25\Bigl(\sum_iu_i\Bigr)\mathbf1_4
+\right).
+\]
+
+The eigenspaces are
+\[
+\begin{array}{c|c|c}
+\text{Eigenvalue}&\text{Eigenspace}&\text{Multiplicity}\\ \hline
+0&\operatorname{span}\{(\mathbf1_3,\mathbf1_4)\}&1\\
+\frac65&\{(0,v):\sum_jv_j=0\}&3\\
+\frac85&\{(u,0):\sum_iu_i=0\}&2\\
+\frac{14}5&\operatorname{span}\{(4\mathbf1_3,-3\mathbf1_4)\}&1
+\end{array}
+\]
+Each assertion follows by substitution into the displayed formula for \(L\). These subspaces are pairwise orthogonal and their dimensions sum to \(1+3+2+1=7\), so they give a **complete spectral decomposition**.
+
+For the sharp inequality, recall that
+\[
+\sum_{i<j}w_{ij}(x_i-x_j)^2=x^\mathsf TLx.
+\]
+If \(\sum_i x_i=0\), the component in the \(0\)-eigenspace vanishes. Write the remaining orthogonal decomposition as
+\(x=x_{6/5}+x_{8/5}+x_{14/5}\). Then
+\[
+x^\mathsf TLx
+=\frac65\|x_{6/5}\|^2+\frac85\|x_{8/5}\|^2
++\frac{14}5\|x_{14/5}\|^2
+\ge \frac65\|x\|^2.
+\]
+Consequently, the **largest possible constant is**
+\[
+\boxed{c=\frac65}.
+\]
+
+Equality holds exactly for
+\[
+\boxed{x=(0,0,0,a,b,d,-a-b-d),\qquad a,b,d\in\mathbb R.}
+\]
+For example, \((0,0,0,1,-1,0,0)\) is nonzero and attains equality, proving that any larger constant fails.
+
+Verification: routine textbook argument; no formal proof or executed computational check was performed.

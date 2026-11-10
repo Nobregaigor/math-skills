@@ -1,0 +1,3 @@
+$math
+
+In a two-player zero-sum game the row payoff matrix is A=[[0,-1,2],[1,0,-3],[-2,3,0]]. Compute the value and all optimal mixed strategies of each player, and prove the complete claim using inequalities against every pure deviation. Determine whether the resulting mixed Nash equilibrium is unique; do not assume that full-support indifference alone proves uniqueness.

@@ -1,80 +1,79 @@
-The indexed witness is **\(\{2,4\}\)**, using 1-based indices:
+Using **zero-based indices**, the witness is **`[3,1]`**: \(a_3+a_1=20+9=29\).
+
+Let \(a=[6,9,12,20]\), \(n=4\), and \(T=29\). Define
 \[
-a_2+a_4=9+20=29.
+D[i,s]=\text{“some subset of indices }\{0,\ldots,i-1\}\text{ sums to }s\text{”}.
 \]
+Store entries for \(0\le i\le n\), \(0\le s\le T\).
 
-**DP and reconstruction.** Let \(D[i,s]\) mean that some subset of indices in \(\{1,\ldots,i\}\) has sum \(s\), for \(0\le s\le T\).
-
-Initialize
+Initialize and update by
 \[
-D[0,0]=\mathrm{true},\qquad D[0,s]=\mathrm{false}\quad(s>0).
+D[0,s]=(s=0),
+\qquad
+D[i+1,s]=D[i,s]\lor\bigl(a_i\le s\land D[i,s-a_i]\bigr).
 \]
-For \(i\ge1\),
-\[
-D[i,s]=D[i-1,s]\ \lor\
-\bigl(s\ge a_i\land D[i-1,s-a_i]\bigr).
-\]
+Both alternatives read the previous row, so index \(i\) can be used at most once.
 
-The reachable sums through target \(29\) are:
+The reachable sums in this example are:
 
-| Items considered | Reachable sums |
+| Items processed | Reachable sums at most 29 |
 |---|---|
 | none | 0 |
 | 6 | 0, 6 |
 | 6, 9 | 0, 6, 9, 15 |
 | 6, 9, 12 | 0, 6, 9, 12, 15, 18, 21, 27 |
-| 6, 9, 12, 20 | 0, 6, 9, 12, 15, 18, 20, 21, 26, 27, 29 |
+| all four | 0, 6, 9, 12, 15, 18, 20, 21, 26, 27, 29 |
 
-Return failure if \(D[n,T]\) is false. Otherwise reconstruct:
+Reconstruct an indexed witness from the stored rows:
 
 ```text
-s := T
-w := []
-for i := n down to 1:
-    if D[i-1,s]:
-        skip i
-    else:
-        append i to w
-        s := s - a[i]
+if not D[n,T]: return failure
+w = []
+i = n
+s = T
+while i > 0:
+    if not D[i-1,s]:
+        append i-1 to w
+        s = s - a[i-1]
+    i = i-1
 return w
 ```
 
-For this instance, take index 4, skip 3, take 2, skip 1. The reconstruction order is `[4,2]`.
+This prefers skipping when both alternatives work. Here it takes index 3, skips index 2, takes index 1, and skips index 0, returning `[3,1]`.
 
-**Correctness and termination.** Induct on \(i\). The initialization represents exactly the empty subset. Every subset of the first \(i\) indices either excludes \(i\), giving the first recurrence branch, or includes it, leaving a subset of the first \(i-1\) indices with sum \(s-a_i\). Conversely, either branch constructs a valid subset. This proves both soundness and completeness.
+Correctness follows by induction on \(i\). The base row represents exactly the empty subset. A subset of the first \(i+1\) indices either excludes \(i\), giving the first recurrence alternative, or includes \(i\), leaving a subset of the first \(i\) indices summing to \(s-a_i\). Conversely, either alternative constructs a valid subset.
 
-During reconstruction, \(D[i,s]\) remains true, and selected values plus \(s\) equal \(T\). If skipping is impossible, the recurrence guarantees the take branch. Each step decreases \(i\), so no index is reused; at row zero, feasibility forces \(s=0\). Filling has finitely many cells, and reconstruction takes at most \(n\) steps.
+During reconstruction, maintain \(D[i,s]=\mathrm{true}\). If skipping is impossible, the recurrence guarantees \(a_{i-1}\le s\) and \(D[i-1,s-a_{i-1}]\). Thus every step preserves reachability. Indices strictly decrease, so none repeats. At row zero, reachability forces \(s=0\), proving that the returned values sum to \(T\). Filling terminates because both loops are bounded; reconstruction terminates because \(i\) decreases at every step.
 
-**One-row storage.** Initialize `B[0] = true`, with other entries false, then:
+For one-row **decision** storage, update sums in descending order:
 
 ```text
-for i := 1 to n:
-    for s := T down to a[i]:
-        B[s] := B[s] or B[s-a[i]]
+R[0] = true; R[1..T] = false
+for i = 0 .. n-1:
+    for s = T down to a[i]:
+        R[s] = R[s] or R[s-a[i]]
 ```
 
-Descending order ensures both operands still describe the previous row: already updated positions are greater than `s`, whereas \(s-a_i<s\). Ascending order can reuse an item: with the single item \(6\), it incorrectly makes \(12\) reachable.
+Since \(a_i>0\), the predecessor \(s-a_i<s\) has not yet been updated for this item. Ascending order can reuse an item: with one item of value 2, updating sum 2 before sum 4 incorrectly makes 4 reachable.
 
-Correct decision bits **do not automatically preserve witness reconstruction**. Mutable predecessor links can later change their meaning. For example, with `[6,3,3]`, overwriting predecessors on every successful update can leave
-\[
-9\xrightarrow{\,3\,}6\xrightarrow{\,3\,}3\xrightarrow{\,3\,}0,
-\]
-repeating index 3. Safe choices include the full table, immutable witness lists with shared tails, or predecessor records written only when a sum first becomes reachable.
+**Descending order does not automatically preserve witness reconstruction.** For example, with indexed items `[2,2]`, an unsafe parent policy can set `parent[4]=(1,2)` and then overwrite `parent[2]=(1,0)`. Following those pointers returns `[1,1]`. Safe approaches include storing all rows, storing immutable witness chains, or assigning a parent only when a sum first becomes reachable.
 
-**Complexity.** On a word RAM supporting constant-time indexing and arithmetic on relevant indices and sums:
+The full Boolean table uses \(O(n(T+1))\) cells and time on a word RAM with sufficiently wide words; reconstruction costs \(O(n)\). One-row decision storage uses \(O(T+1)\) cells. These bounds are **pseudo-polynomial**: binary encoding uses only \(\Theta(\log(T+1))\) bits for the target, so dependence on \(T\) can be exponential in encoded input length. Input reading and multiword arithmetic costs must also be included when they are not unit-cost operations.
 
-- Full decision table: \(O(n(T+1))\) time and \(O(n(T+1))\) Boolean cells; reconstruction \(O(n)\).
-- One-row decision storage: the same time, \(O(T+1)\) Boolean cells.
-- Witness storage requires additional space; its cost depends on the representation.
+The machine-checked files are [SubsetSum.lean](SubsetSum.lean) and [Audit.lean](Audit.lean). They verify:
 
-For binary input length
-\[
-L=\Theta\!\left(n+\log(T+1)+\sum_i\log(a_i+1)\right),
-\]
-these are **pseudo-polynomial** bounds: numeric \(T\) can be exponential in its encoding length. Input reading also costs \(\Omega(L)\) bit operations. The word-RAM bounds are not automatically bit-operation bounds.
+- General recurrence, soundness, and completeness for arbitrary subset masks.
+- Distinct, bounded witness indices and the correct sum.
+- An executable array DP’s agreement with the recurrence.
+- The concrete output `[3,1]`.
+- The descending-update invariant and both counterexamples.
+- Termination measures and the exact count \(n(T+1)\) of transition cells.
 
-**Lean evidence.** [SubsetSum.lean]($TMPDIR/math-formalize-live-1_7j5989/SubsetSum.lean) passes `rtk proxy lean SubsetSum.lean` using Lean **4.35.0**, bundled `Std`, without Mathlib or proof holes.
+Both files passed Lean **4.35.0**, using bundled `Std` only:
 
-It checks general soundness/completeness, subsequence semantics, distinct-index preservation, array tabulation’s agreement with the recurrence, the descending-update invariant, structural termination, the concrete answer, and the counterexamples. The array implementation stores immutable witness lists. Axiom audits show only standard Lean axioms, with no `sorryAx`.
+```text
+rtk proxy lean -o SubsetSum.olean SubsetSum.lean
+rtk proxy env LEAN_PATH=. lean Audit.lean
+```
 
-The machine-model complexity bounds remain informal: no RAM/bit-cost semantics was formalized. The file checks table-dimension arithmetic, but does not verify a separate mutable implementation or full-table traceback routine.
+There are no proof holes or custom axioms; reported dependencies are standard Lean logical axioms. The machine-model complexity interpretation remains informal because no machine-cost semantics was formalized; the cell-count formula is checked.

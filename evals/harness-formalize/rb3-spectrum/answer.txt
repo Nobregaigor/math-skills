@@ -1,0 +1,60 @@
+Write \(x=(u,v)\in\mathbb R^3\oplus\mathbb R^4\), with the size-three part first. Every vertex in that part has weighted degree \(8/5\); every vertex in the other part has degree \(6/5\). Thus
+\[
+L=\frac25
+\begin{pmatrix}
+4I_3&-J_{3\times4}\\
+-J_{4\times3}&3I_4
+\end{pmatrix},
+\]
+where \(J\) denotes an all-ones matrix.
+
+The complete spectrum is
+\[
+\boxed{0\ (1),\qquad \frac65\ (3),\qquad
+\frac85\ (2),\qquad \frac{14}5\ (1),}
+\]
+with multiplicities in parentheses.
+
+Indeed, direct substitution gives the following eigenspaces:
+\[
+\begin{array}{c|c|c}
+\text{Eigenvalue}&\text{Eigenspace}&\text{Dimension}\\ \hline
+0&\operatorname{span}\{(1,1,1;\,1,1,1,1)\}&1\\
+6/5&\{(0,0,0;\,v):\sum_{j=1}^4v_j=0\}&3\\
+8/5&\{(u;\,0,0,0,0):\sum_{i=1}^3u_i=0\}&2\\
+14/5&\operatorname{span}\{(4,4,4;\,-3,-3,-3,-3)\}&1
+\end{array}
+\]
+
+**Completeness.** These four subspaces are mutually orthogonal, and their dimensions sum to \(7\). Consequently, their orthogonal direct sum is all of \(\mathbb R^7\), so the list contains every eigenvalue with its full multiplicity.
+
+For the inequality, the unnormalized Laplacian satisfies
+\[
+\sum_{i<j}w_{ij}(x_i-x_j)^2=x^{\mathsf T}Lx.
+\]
+If \(\sum_i x_i=0\), its component in the zero eigenspace vanishes. Write its orthogonal decomposition as
+\[
+x=x_{6/5}+x_{8/5}+x_{14/5}.
+\]
+Then
+\[
+\begin{aligned}
+x^{\mathsf T}Lx
+&=\frac65\|x_{6/5}\|^2
++\frac85\|x_{8/5}\|^2
++\frac{14}5\|x_{14/5}\|^2\\
+&\ge \frac65\|x\|^2.
+\end{aligned}
+\]
+Therefore the best constant is
+\[
+\boxed{c=\frac65}.
+\]
+
+Equality holds **exactly** for
+\[
+\boxed{x=(0,0,0;\,a,b,d,-a-b-d),\qquad a,b,d\in\mathbb R.}
+\]
+For example, \(x=(0,0,0;\,1,-1,0,0)\) is nonzero and attains equality, proving that no larger constant works.
+
+This is a deductive written proof; formal checking was not performed because Mathlib is unavailable.

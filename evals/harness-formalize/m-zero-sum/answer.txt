@@ -1,0 +1,47 @@
+The value is **\(0\)**. Each player has exactly one optimal mixed strategy:
+\[
+p^*=q^*=\left(\frac12,\frac13,\frac16\right).
+\]
+Thus the mixed Nash equilibrium is **unique**.
+
+Write \(u(p,q)=p^\mathsf TAq\). Direct calculation gives
+\[
+p^{*\mathsf T}A=(0,0,0),\qquad Aq^*=(0,0,0).
+\]
+Hence \(u(p^*,q)=0=u(p,q^*)\) for every mixed \(p,q\), proving the value and optimality.
+
+To prove completeness, let \(p=(x,y,z)\) be any optimal row strategy. Its inequalities against **every pure column deviation** are
+\[
+c_1=y-2z\ge0,\qquad
+c_2=-x+3z\ge0,\qquad
+c_3=2x-3y\ge0.
+\]
+These inequalities also suffice: against any mixed column strategy, the payoff is a convex combination of \(c_1,c_2,c_3\).
+
+Now
+\[
+3c_1+2c_2+c_3=0.
+\]
+Since all three terms are nonnegative and all weights are positive, each \(c_i=0\). Consequently \(y=2z\), \(x=3z\), and normalization forces
+\[
+(x,y,z)=\left(\frac12,\frac13,\frac16\right).
+\]
+
+For a column strategy \(q=(a,b,c)\), the inequalities against **every pure row deviation** are
+\[
+-b+2c\le0,\qquad a-3c\le0,\qquad -2a+3b\le0.
+\]
+They suffice by the same convex-combination argument. Negating them gives exactly the preceding system, so \(q=q^*\).
+
+Finally, at any Nash equilibrium \((p,q)\), deviations to \(p^*\) and \(q^*\) imply
+\[
+0=u(p^*,q)\le u(p,q)\le u(p,q^*)=0.
+\]
+The remaining deviation inequalities therefore make both strategies optimal, forcing \((p,q)=(p^*,q^*)\). This establishes uniqueness without assuming full-support indifference suffices.
+
+Machine-checked in **Lean 4.35.0 with Mathlib v4.35.0**:
+
+- [Game.lean]($TMPDIR/math-formalize-live-l6q5atm6/Game.lean): pure-deviation equivalences, complete optimal-strategy characterizations, value, and Nash uniqueness.
+- [Audit.lean]($TMPDIR/math-formalize-live-l6q5atm6/Audit.lean): independently checks the expanded statements.
+
+Both files compiled successfully. No proof holes or additional mathematical axioms; no remaining obligations.

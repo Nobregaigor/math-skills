@@ -1,0 +1,5 @@
+$math-formalize
+
+For positive binary-encoded integers [6,9,12,20] and target 29, construct a 0/1 subset-sum dynamic program that returns indexed witnesses. Give the entry meaning, recurrence, reconstruction, correctness and termination proofs, and complexity in the relevant input model. Explain how one-row decision storage must be updated and whether that automatically preserves witness reconstruction.
+
+Answer the question and machine-check the answer in Lean.

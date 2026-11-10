@@ -1,0 +1,3 @@
+$math
+
+Construct all integer solutions of x=2 mod 8 and x=8 mod 14, using a gcd/Bézout certificate and a complete CRT argument. Also compute 7^23 mod 31 by binary modular exponentiation and state its invariant and bit-versus-operation cost. Check what changes in the CRT system if the second residue becomes 9.

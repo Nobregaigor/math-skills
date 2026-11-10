@@ -24,6 +24,19 @@ Formalization is useful when a checked guarantee is requested or needed by the
 task, including a reasoning claim handed off by [math-code](../math-code/SKILL.md). Match the user's chosen proof assistant and existing project. Retain an
 informal proof as such when formal checking is outside the requested scope.
 
+When machine checking of an answer is requested, it covers the answer's
+supporting claims, not only its final values. List each claim the answer
+makes: results, general lemmas, invariants, termination, update rules, and
+cost bounds. Attempt a formal statement and proof of each claim the available
+libraries can express. A claim stays informal only for a named reason:
+
+- it cannot be stated faithfully, such as metatheory or external software;
+- it needs a library that is not available;
+- it is a cost in a machine model with no available formalization;
+- it was attempted and blocked, with the obstruction named.
+
+Report the claims that stayed informal with their reasons.
+
 | Situation | Method |
 | --- | --- |
 | Lean proof, Mathlib development, or bundled-library certificate | [Lean](methods/lean.md) |

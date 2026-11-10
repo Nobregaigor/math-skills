@@ -1,0 +1,10 @@
+[
+  {
+    "file": "Main.lean",
+    "exit_code": 0,
+    "errors": [],
+    "sorry_in_source": false,
+    "declarations": 38,
+    "nonstandard_axioms": {}
+  }
+]

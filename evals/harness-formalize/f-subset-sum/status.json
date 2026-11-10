@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "case": "alg-domain-subset-sum",
+  "arm": "formalize",
+  "project": "$TMPDIR/math-formalize-live-0y4x2wau",
+  "command": [
+    "rtk",
+    "proxy",
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "--json",
+    "-C",
+    "$TMPDIR/math-formalize-live-0y4x2wau",
+    "-o",
+    "$REPO/evals/harness-formalize/f-subset-sum/answer.txt",
+    "$math-formalize\n\nFor positive binary-encoded integers [6,9,12,20] and target 29, construct a 0/1 subset-sum dynamic program that returns indexed witnesses. Give the entry meaning, recurrence, reconstruction, correctness and termination proofs, and complexity in the relevant input model. Explain how one-row decision storage must be updated and whether that automatically preserves witness reconstruction.\n\nAnswer the question and machine-check the answer in Lean."
+  ],
+  "lean_files": 1,
+  "cli_version": "codex-cli 0.166.0"
+}

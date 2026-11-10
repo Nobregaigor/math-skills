@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "case": "alg-domain-crt-power",
+  "arm": "router",
+  "project": "$TMPDIR/math-formalize-live-nvkc5pvq",
+  "command": [
+    "rtk",
+    "proxy",
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "--json",
+    "-C",
+    "$TMPDIR/math-formalize-live-nvkc5pvq",
+    "-o",
+    "$REPO/evals/harness-formalize/r-crt-power/answer.txt",
+    "$math\n\nConstruct all integer solutions of x=2 mod 8 and x=8 mod 14, using a gcd/B\u00e9zout certificate and a complete CRT argument. Also compute 7^23 mod 31 by binary modular exponentiation and state its invariant and bit-versus-operation cost. Check what changes in the CRT system if the second residue becomes 9."
+  ],
+  "lean_files": 0,
+  "cli_version": "codex-cli 0.166.0"
+}

@@ -1,0 +1,52 @@
+The complete solution set is
+\[
+\boxed{x=50+56k,\qquad k\in\mathbb Z}.
+\]
+
+The gcd/Bézout certificate is
+\[
+\gcd(8,14)=2,\qquad 2\cdot8-14=2.
+\]
+The compatibility condition holds because \(2\mid(8-2)\).
+
+For completeness, write \(x=2+8t\). The second congruence becomes
+\[
+8t\equiv6\pmod{14}
+\iff4t\equiv3\pmod7
+\iff t\equiv6\pmod7,
+\]
+where \(2\cdot4-7=1\) certifies the inverse of \(4\) modulo \(7\). Thus \(t=6+7k\), giving \(x=50+56k\). Conversely, every such integer has residues \(2\) and \(8\). The period is \(\operatorname{lcm}(8,14)=56\), and the parameter \(k\) is unique.
+
+For binary modular exponentiation, start with \((r,b,e)=(1,7,23)\). At each iteration, multiply \(r\) by \(b\) modulo \(31\) if \(e\) is odd, square \(b\) modulo \(31\), and replace \(e\) by \(\lfloor e/2\rfloor\).
+
+| Step | \(r\) | \(b\) | \(e\) |
+|---|---:|---:|---:|
+| Initial | 1 | 7 | 23 |
+| 1 | 7 | 18 | 11 |
+| 2 | 2 | 14 | 5 |
+| 3 | 28 | 10 | 2 |
+| 4 | 28 | 7 | 1 |
+| 5 | 10 | 18 | 0 |
+
+The invariant is
+\[
+rb^e\equiv7^{23}\pmod{31}.
+\]
+Indeed, writing \(e=2q+d\), \(d\in\{0,1\}\), the update preserves it because
+\[
+(rb^d)(b^2)^q=rb^e.
+\]
+At termination, \(e=0\), so
+\[
+\boxed{7^{23}\equiv10\pmod{31}}.
+\]
+
+Since \(23=(10111)_2\), the displayed algorithm uses **5 squarings and 4 accumulator multiplications**. Omitting the unused final square reduces this to 8 modular multiplications. Generally, an \(L\)-bit exponent requires \(O(L)\) modular multiplications; for an \(n\)-bit modulus, schoolbook arithmetic gives \(O(Ln^2)\) bit operations, assuming the base is already reduced and exponent bits are scanned directly.
+
+If the second residue becomes \(9\), compatibility fails:
+\[
+2\nmid(9-2)=7.
+\]
+Equivalently, the first congruence forces \(x\) even and the second forces \(x\) odd. Hence **there are no integer solutions**.
+
+Lean evidence is in [Answer.lean]($TMPDIR/math-formalize-live-rku6e61w/Answer.lean). Lean **4.35.0**, using bundled `Std` only, accepted the file with exit status 0. It checks the gcd/Bézout certificate, the universally quantified CRT characterization and parameter uniqueness, impossibility for residue 9, every displayed exponentiation transition, the invariant at every displayed state, and the final power residue. The general invariant argument and complexity analysis above are informal proofs. No proof holes or custom axioms remain; CRT proofs use only Lean’s standard logical axioms.

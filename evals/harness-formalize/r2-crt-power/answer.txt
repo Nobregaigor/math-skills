@@ -1,0 +1,63 @@
+**All integer solutions are \(x=50+56k\), \(k\in\mathbb Z\), and \(7^{23}\equiv10\pmod{31}\).**
+
+For the CRT system, the Euclidean algorithm gives
+\[
+14=8+6,\qquad 8=6+2,\qquad 6=3\cdot2.
+\]
+Thus \(\gcd(8,14)=2\), with Bézout certificate
+\[
+2=2\cdot8-14.
+\]
+Compatibility requires \(2\mid(8-2)=6\), which holds. Multiplying the certificate by \(3\) gives
+\[
+6=6\cdot8-3\cdot14,
+\]
+so \(x_0=2+6\cdot8=50=8+3\cdot14\) satisfies both congruences.
+
+To prove completeness, write any solution as \(x=2+8t\). Then
+\[
+8t\equiv6\pmod{14}
+\iff 4t\equiv3\pmod7.
+\]
+Since \(2\cdot4\equiv1\pmod7\), this is equivalent to \(t\equiv6\pmod7\). Hence
+\[
+\boxed{x=50+56k,\quad k\in\mathbb Z}.
+\]
+Conversely, every such integer satisfies both congruences because \(56\) is divisible by both moduli. This is exactly one residue class modulo \(\operatorname{lcm}(8,14)=56\).
+
+For binary modular exponentiation, \(23=(10111)_2=16+4+2+1\). Repeated squaring gives
+
+| \(j\) | \(7^{2^j}\bmod31\) |
+|---:|---:|
+| 0 | 7 |
+| 1 | 18 |
+| 2 | 14 |
+| 3 | 10 |
+| 4 | 7 |
+
+Multiplying the selected powers modulo \(31\),
+\[
+7\cdot18\equiv2,\qquad
+2\cdot14\equiv28,\qquad
+28\cdot7\equiv\boxed{10}.
+\]
+
+The right-to-left algorithm starts with \((r,b,e)=(1,7,23)\). Each iteration multiplies \(r\) by \(b\) modulo \(31\) if \(e\) is odd, halves \(e\) rounding down, and squares \(b\) modulo \(31\) if another iteration remains. Its invariant is
+\[
+\boxed{r\,b^e\equiv7^{23}\pmod{31}}.
+\]
+Indeed, writing \(e=2q+s\), \(s\in\{0,1\}\), the update preserves it because
+\[
+(rb^s)(b^2)^q=rb^e.
+\]
+The exponent strictly decreases until \(e=0\), when the invariant gives the answer.
+
+For an \(L\)-bit positive exponent, this implementation uses \(L-1\) squarings and \(\operatorname{popcount}(e)\) accumulator multiplications: here **4 squarings + 4 multiplications = 8 modular multiplications**. Thus the arithmetic-operation cost is \(O(L)=O(\log e)\). For a \(B\)-bit modulus, schoolbook multiplication and reduction cost \(O(B^2)\) bit operations each, giving \(O(LB^2)\) bit operations overall; modular multiplication is not constant-cost in that model.
+
+If the second residue becomes \(9\), compatibility fails:
+\[
+2\nmid(9-2)=7.
+\]
+Equivalently, the first congruence forces \(x\) even and the second forces \(x\) odd. **There are no integer solutions.**
+
+Python exact-arithmetic checks confirmed the calculations and both CRT solution sets over one full period; no proof-assistant check was performed.

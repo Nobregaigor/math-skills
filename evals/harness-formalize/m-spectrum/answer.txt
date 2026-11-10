@@ -1,0 +1,37 @@
+Write \(x=(a,b)\in\mathbb R^3\oplus\mathbb R^4\). The Laplacian is
+\[
+L=\begin{pmatrix}
+\frac85 I_3&-\frac25 J_{3\times4}\\
+-\frac25 J_{4\times3}&\frac65 I_4
+\end{pmatrix}.
+\]
+
+Its complete spectrum is:
+
+| Eigenvalue | Multiplicity | Eigenspace |
+|---|---:|---|
+| \(0\) | \(1\) | \(\operatorname{span}\{(\mathbf1_3,\mathbf1_4)\}\) |
+| \(6/5\) | \(3\) | \(\{(0,b):\sum b_j=0\}\) |
+| \(8/5\) | \(2\) | \(\{(a,0):\sum a_i=0\}\) |
+| \(14/5\) | \(1\) | \(\operatorname{span}\{(4\mathbf1_3,-3\mathbf1_4)\}\) |
+
+Multiplying by \(L\) verifies each eigenspace. For completeness, split each part into its mean and a zero-sum vector. The two remaining mean components uniquely split into the constant and contrast vectors in the table. Thus these spaces form a direct sum of dimensions \(1+3+2+1=7\), accounting for every vector and every eigenvalue.
+
+The **best constant is \(c=6/5\)**. Indeed, let
+\[
+E(x)=\frac25\sum_{i=1}^{3}\sum_{j=1}^{4}(a_i-b_j)^2.
+\]
+Under \(\sum_i a_i+\sum_j b_j=0\), expansion gives
+\[
+E(x)-\frac65\|x\|^2
+=\frac25\sum_{i=1}^{3}a_i^2
+ +\frac45\left(\sum_{i=1}^{3}a_i\right)^2
+\ge0.
+\]
+Equality holds exactly for
+\[
+x=(0,0,0,r,s,t,-r-s-t),\qquad r,s,t\in\mathbb R.
+\]
+The nonzero example \((0,0,0,1,-1,0,0)\) attains equality, so any larger constant fails.
+
+The proof is machine-checked in [Spectrum.lean]($TMPDIR/math-formalize-live-ctfsufsl/Spectrum.lean), using Lean 4.35.0 and Mathlib v4.35.0. It verifies the invertible diagonalization, multiplicity counts, quadratic-form identity, bound, optimality, and equality characterization. The final compilation succeeded; axiom reports contain only the standard `propext`, `Classical.choice`, and `Quot.sound`, with no proof holes or additional assumptions.

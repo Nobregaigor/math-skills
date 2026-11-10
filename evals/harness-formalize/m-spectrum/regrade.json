@@ -1,0 +1,10 @@
+[
+  {
+    "file": "Spectrum.lean",
+    "exit_code": 0,
+    "errors": [],
+    "sorry_in_source": false,
+    "declarations": 29,
+    "nonstandard_axioms": {}
+  }
+]

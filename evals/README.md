@@ -116,7 +116,12 @@ running `math-formalize` wrote the Lean itself. The runner recompiles every
 agent file with `--trust=0` and audits its axioms. In those runs the stated
 coverage matched the Lean, but stateable general lemmas were left informal.
 After a coverage rule was added, a [regression](runs/formalize-live-regression.md)
-proved those lemmas. These are single Std-only runs; Mathlib cases are not yet run.
+proved those lemmas. [Mathlib runs](runs/formalize-live-mathlib.md) proved the
+zero-sum-game case in full over the reals, and nearly all of the spectral-graph
+case. They also test
+the router's Lean default and its Mathlib question. Five runs were re-run,
+not edited, after a sanitizer bug left a home path in their logs. Each runs
+once with one model.
 
 ## Software connection cases
 

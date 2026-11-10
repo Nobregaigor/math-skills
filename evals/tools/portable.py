@@ -1,5 +1,6 @@
 """Strip workstation-specific path prefixes from evaluation artifacts before they are kept."""
 
+import json
 import os
 from pathlib import Path
 import re
@@ -14,7 +15,8 @@ def _prefixes():
         pairs.setdefault(tmp, "$TMPDIR")
         pairs.setdefault(os.path.realpath(tmp), "$TMPDIR")
     # Longest first so the repository wins over the home directory that contains it.
-    return [(re.compile(r"(?<![\w.-])" + re.escape(p) + r"(?![\w.-])"), r)
+    # A path may follow a JSON escape such as \n, whose letter would otherwise block the match.
+    return [(re.compile(r"(?:(?<![\w.-])|(?<=\\[ntr]))" + re.escape(p) + r"(?![\w.-])"), r)
             for p, r in sorted(pairs.items(), key=lambda item: -len(item[0]))]
 
 
@@ -43,4 +45,6 @@ if __name__ == "__main__":
     out = portable(sample)
     assert out.startswith("$REPO/skills ~/.elan/bin/lean $TMPDIR/x $TMPDIR/y $REPO/evals/tmp/z /tmpfile"), out
     assert home not in out
+    escaped = portable(json.dumps(f"ok\n{home}/.elan/x"))
+    assert home not in escaped and "\\n~/.elan/x" in escaped, escaped
     print("ok")

@@ -1,47 +1,42 @@
-The integer solutions are
+All integer solutions are
 \[
-\boxed{x=50+56k,\qquad k\in\mathbb Z.}
+\boxed{x=50+56t,\qquad t\in\mathbb Z},
 \]
+and \(\boxed{7^{23}\equiv10\pmod{31}}\).
 
-Indeed, \(\gcd(8,14)=2\), with Bézout certificate
+For the CRT argument, Euclid gives
 \[
-2\cdot8-14=2.
+14=8+6,\qquad8=6+2,\qquad6=3\cdot2,
 \]
-The residue difference \(8-2=6\) is divisible by 2, so the system is compatible. Write \(x=2+8t\). Then
+so \(\gcd(8,14)=2\), with Bézout certificate
 \[
-8t\equiv6\pmod{14}
-\iff4t\equiv3\pmod7.
+2=2\cdot8-14.
 \]
-Dividing the certificate by 2 gives \(2\cdot4-7=1\), so 2 is the inverse of 4 modulo 7. Thus \(t\equiv6\pmod7\), giving \(x=50+56k\).
+The residue difference \(8-2=6\) is divisible by 2, so the compatibility condition holds.
 
-Conversely, every such integer satisfies both congruences. This proves completeness, with one residue class modulo \(\operatorname{lcm}(8,14)=56\).
-
-For exponentiation, \(23=(10111)_2\). Process bits from least significant to most significant, starting with \((r,b,e)=(1,7,23)\). If \(e\) is odd, replace \(r\) by \(rb\bmod31\); then square \(b\) modulo 31 and halve \(e\).
-
-| Remaining exponent \(e\) | Accumulator \(r\) | Base \(b\) |
-|---:|---:|---:|
-| 23 | 1 | 7 |
-| 11 | 7 | 18 |
-| 5 | 2 | 14 |
-| 2 | 28 | 10 |
-| 1 | 28 | 7 |
-| 0 | 10 | 18 |
-
-The invariant is
+Write \(x=2+8k\). Then
 \[
-rb^e\equiv7^{23}\pmod{31}.
+x\equiv8\pmod{14}
+\iff8k\equiv6\pmod{14}
+\iff4k\equiv3\pmod7.
 \]
-For \(e=2q+d\), \(d\in\{0,1\}\), the update preserves it because
-\[
-(rb^d)(b^2)^q=rb^e.
-\]
-The exponent strictly decreases while positive. At termination,
-\[
-\boxed{7^{23}\equiv10\pmod{31}.}
-\]
+Dividing the Bézout identity by 2 gives \(1=2\cdot4-7\), so 2 is the inverse of 4 modulo 7. Hence \(k\equiv6\pmod7\), giving \(x=50+56t\). Conversely, every such integer has residues 2 and 8. This proves completeness; the period is \(\operatorname{lcm}(8,14)=56\).
 
-For an \(L\)-bit positive exponent, this version performs \(L\) squarings and \(\operatorname{popcount}(e)\) accumulator multiplications: at most \(2L\) modular multiplications. Here that is **5 squarings + 4 multiplications = 9**. Omitting the unused final square gives 8. These are arithmetic operation counts; with an \(n\)-bit modulus and schoolbook multiplication and reduction, the bit cost is \(O(Ln^2)\).
+For binary exponentiation, \(23=(10111)_2\). Scan bits from left to right, starting at \(r=1\): square modulo 31, then multiply by 7 modulo 31 when the bit is 1.
 
-If the second residue becomes 9, **there are no solutions**: the first congruence forces \(x\) even, while the second forces it odd. Equivalently, \(2\nmid(9-2)\).
+| Bit | Processed exponent \(p\) | Accumulator \(r\) |
+|---|---:|---:|
+| Start | 0 | 1 |
+| 1 | 1 | 7 |
+| 0 | 2 | 18 |
+| 1 | 5 | 5 |
+| 1 | 11 | 20 |
+| 1 | 23 | 10 |
 
-Lean 4.35.0 successfully checked [Main.lean]($TMPDIR/math-formalize-live-7wxj24p2/Main.lean), using only `Std`, via `rtk proxy lean Main.lean`. It proves the Bézout certificate, complete integer solution characterization, changed-system impossibility, general exponentiation invariant, termination measure, result, and operation bounds. There are no proof holes or added axioms. The schoolbook bit-cost interpretation remains informal because no implementation-level bit-cost model is available; the corresponding abstract cost inequality is checked.
+The invariant is \(r=7^p\bmod31\). Processing bit \(b\in\{0,1\}\) replaces \(p\) by \(2p+b\) and \(r\) by \(r^2\,7^b\bmod31\), preserving it. Each step consumes one bit, so the algorithm terminates.
+
+This convention uses **5 squarings and 4 additional multiplications**, or 9 modular multiplications. For an \(L\)-bit exponent, it uses at most \(2L\). These are arithmetic operations, not bit operations: with a \(k\)-bit modulus and schoolbook multiplication and reduction, the bit cost is \(O(Lk^2)\).
+
+If the second residue becomes 9, there are **no solutions**: \(2\nmid(9-2)=7\). Equivalently, the first congruence forces \(x\) even and the second forces it odd.
+
+Machine-checked in [Answer.lean](<$TMPDIR/math-formalize-live-27uzshob/Answer.lean>) using Lean 4.35.0 and bundled `Std`, via `rtk proxy lean Answer.lean`. Checked claims include the certificates, complete CRT equivalence, incompatible system, binary trace, general invariant and correctness, and operation bound. No proof holes or added axioms; only standard Lean axioms appear. The bit-cost estimate remains informal because no bit-machine cost model was formalized.

@@ -1,227 +1,234 @@
 import Std
+
 namespace SubsetSum
--- Items carry original indices. The list is in reverse processing order.
-abbrev Item := Nat × Nat
-inductive Valid : List Item → Nat → List Nat → Prop where
-  | nil : Valid [] 0 []
-  | skip : Valid xs s w → Valid (p :: xs) s w
-  | take : Valid xs s w → Valid ((j,a) :: xs) (s+a) (j::w)
 
-def cell (xs : List Item) (s : Nat) : Option (List Nat) :=
-  match xs with
-  | [] => if s = 0 then some [] else none
-  | (j,a)::rest =>
-    match cell rest s with
+-- Indices are zero based. A derivation chooses each index at most once.
+inductive Witness (a : Nat → Nat) : Nat → Nat → List Nat → Prop where
+  | empty : Witness a 0 0 []
+  | skip : Witness a n s w → Witness a (n+1) s w
+  | take : Witness a n s w → Witness a (n+1) (s+a n) (n::w)
+
+-- Extensional table specification, with reconstruction attached to each cell.
+-- A tabulating implementation stores each preceding row instead of recomputing it.
+def dp (a : Nat → Nat) : Nat → Nat → Option (List Nat)
+  | 0, s => if s = 0 then some [] else none
+  | n+1, s =>
+    match dp a n s with
     | some w => some w
-    | none => if a ≤ s then (cell rest (s-a)).map (j :: ·) else none
+    | none => if a n ≤ s then (dp a n (s-a n)).map (n :: ·) else none
 
--- Materialized DP: each previous row is computed once, then looked up.
-def tabulate (xs : List Item) (T : Nat) : Array (Option (List Nat)) :=
-  match xs with
-  | [] => Array.ofFn (fun s : Fin (T+1) => if s.val = 0 then some [] else none)
-  | (j,a)::rest =>
-    let old := tabulate rest T
-    Array.ofFn (fun s : Fin (T+1) =>
-      match old.getD s.val none with
-      | some w => some w
-      | none => if a ≤ s.val then (old.getD (s.val-a) none).map (j :: ·) else none)
-
-theorem read_ofFn {α : Type} {N : Nat} (f : Fin N → α) (s : Nat)
-    (hs : s < N) (d : α) : (Array.ofFn f).getD s d = f ⟨s,hs⟩ := by
-  rw [Array.getD_eq_getD_getElem?,Array.getElem?_ofFn]
-  simp [hs]
-
-theorem tabulate_eq (xs : List Item) (T s : Nat) (hs : s < T+1) :
-    (tabulate xs T).getD s none = cell xs s := by
-  induction xs generalizing s with
-  | nil =>
-    unfold tabulate
-    rw [read_ofFn _ s hs]
-    rfl
-  | cons p xs ih =>
-    rcases p with ⟨j,a⟩
-    unfold tabulate
-    rw [read_ofFn _ s hs]
-    change (match (tabulate xs T).getD s none with
-      | some w => some w
-      | none => if a ≤ s then ((tabulate xs T).getD (s-a) none).map (j :: ·)
-        else none) = cell ((j,a)::xs) s
-    rw [ih s hs, ih (s-a) (by omega)]
-    rfl
-
- theorem sound (xs : List Item) (s : Nat) (w : List Nat)
-    (h : cell xs s = some w) : Valid xs s w := by
-  induction xs generalizing s w with
-  | nil =>
-    simp only [cell] at h
+theorem sound (a : Nat → Nat) (n s : Nat) (w : List Nat)
+    (h : dp a n s = some w) : Witness a n s w := by
+  induction n generalizing s w with
+  | zero =>
+    simp only [dp] at h
     split at h
-    · rename_i hs; subst s; cases h; exact Valid.nil
-    · contradiction
-  | cons p xs ih =>
-    rcases p with ⟨j,a⟩
-    simp only [cell] at h
-    cases hp : cell xs s with
-    | some v => simp [hp] at h; subst w; exact Valid.skip (ih _ _ hp)
+    next hs => subst s; cases h; exact .empty
+    next => contradiction
+  | succ n ih =>
+    simp only [dp] at h
+    cases e : dp a n s with
+    | some v =>
+      simp only [e] at h
+      cases h
+      exact .skip (ih _ _ e)
     | none =>
-      simp only [hp] at h
+      simp only [e] at h
       split at h
-      · rename_i ha
-        cases hq : cell xs (s-a) with
-        | none => simp [hq] at h
+      next hs =>
+        cases e' : dp a n (s-a n) with
+        | none => simp [e'] at h
         | some v =>
-          simp [hq] at h; subst w
-          have hv := Valid.take (j := j) (a := a) (ih _ _ hq)
-          have he : s-a+a = s := by omega
-          simpa [he] using hv
-      · contradiction
+          simp only [e', Option.map_some, Option.some.injEq] at h
+          subst w
+          have hv := Witness.take (ih _ _ e')
+          have eq : s-a n+a n = s := by omega
+          rw [eq] at hv
+          exact hv
+      next => contradiction
 
- theorem complete {xs : List Item} {s : Nat} {w : List Nat}
-    (h : Valid xs s w) : ∃ v, cell xs s = some v := by
+theorem complete {a : Nat → Nat} {n s : Nat} {w : List Nat}
+    (h : Witness a n s w) : ∃ v, dp a n s = some v := by
   induction h with
-  | nil => exact ⟨[], by simp [cell]⟩
-  | @skip xs s w p h ih =>
-    rcases p with ⟨j,a⟩
-    obtain ⟨v,hv⟩ := ih
-    exact ⟨v, by simp [cell,hv]⟩
-  | @take xs s w j a h ih =>
-    obtain ⟨v,hv⟩ := ih
-    cases hp : cell xs (s+a) with
-    | some u => exact ⟨u, by simp [cell,hp]⟩
-    | none => exact ⟨j::v, by simp [cell,hp,hv]⟩
+  | empty => exact ⟨[], by simp [dp]⟩
+  | @skip n s w h ih =>
+    obtain ⟨v, hv⟩ := ih
+    exact ⟨v, by simp [dp, hv]⟩
+  | @take n s w h ih =>
+    obtain ⟨v, hv⟩ := ih
+    cases e : dp a n (s+a n) with
+    | some u => exact ⟨u, by simp [dp, e]⟩
+    | none => exact ⟨n::v, by simp [dp, e, hv]⟩
 
- theorem correctness (xs : List Item) (s : Nat) :
-    (∃ w, cell xs s = some w) ↔ ∃ w, Valid xs s w := by
-  constructor
-  · rintro ⟨w,h⟩; exact ⟨w,sound xs s w h⟩
-  · rintro ⟨w,h⟩; exact complete h
+theorem correctness (a : Nat → Nat) (n s : Nat) :
+    (∃ w, dp a n s = some w) ↔ ∃ w, Witness a n s w :=
+  ⟨fun ⟨w,h⟩ => ⟨w, sound a n s w h⟩, fun ⟨_,h⟩ => complete h⟩
 
--- An independent semantic interpretation: select a subsequence of items.
-def selections : List Item → List (List Item)
-  | [] => [[]]
-  | p::xs => selections xs ++ (selections xs).map (p :: ·)
+theorem decision_recurrence (a : Nat → Nat) (n s : Nat) :
+    (dp a (n+1) s).isSome =
+      ((dp a n s).isSome ||
+        (decide (a n ≤ s) && (dp a n (s-a n)).isSome)) := by
+  simp only [dp]
+  cases dp a n s <;> simp
+  split <;> simp_all <;> omega
 
-theorem semantics {xs : List Item} {s : Nat} {w : List Nat}
-    (h : Valid xs s w) : ∃ chosen, chosen ∈ selections xs ∧
-      chosen.map Prod.fst = w ∧ (chosen.map Prod.snd).sum = s := by
+theorem witness_indices {a : Nat → Nat} {n s : Nat} {w : List Nat}
+    (h : Witness a n s w) : w.Nodup ∧ ∀ i ∈ w, i < n := by
   induction h with
-  | nil => exact ⟨[], by simp [selections]⟩
+  | empty => simp
   | skip h ih =>
-    obtain ⟨c,hc,hw,hs⟩ := ih
-    exact ⟨c, by simp [selections,hc], hw, hs⟩
-  | @take xs s w j a h ih =>
-    obtain ⟨c,hc,hw,hs⟩ := ih
-    refine ⟨(j,a)::c, ?_, ?_, ?_⟩
-    · simp [selections,hc]
-    · simp [hw]
-    · simp [hs,Nat.add_comm]
+    exact ⟨ih.1, fun i hi => Nat.lt_succ_of_lt (ih.2 i hi)⟩
+  | @take n s w h ih =>
+    constructor
+    · exact List.nodup_cons.mpr ⟨fun hn => Nat.lt_irrefl n (ih.2 n hn), ih.1⟩
+    · intro i hi
+      simp only [List.mem_cons] at hi
+      rcases hi with rfl | hi
+      · omega
+      · exact Nat.lt_succ_of_lt (ih.2 i hi)
 
-theorem indices_sublist {xs : List Item} {s : Nat} {w : List Nat}
-    (h : Valid xs s w) : List.Sublist w (xs.map Prod.fst) := by
+theorem witness_sum {a : Nat → Nat} {n s : Nat} {w : List Nat}
+    (h : Witness a n s w) : (w.map a).sum = s := by
   induction h with
-  | nil => exact .slnil
-  | skip h ih => exact .cons _ ih
-  | take h ih => exact .cons_cons _ ih
+  | empty => rfl
+  | skip h ih => exact ih
+  | take h ih => simp [ih, Nat.add_comm]
 
-theorem no_reuse {xs : List Item} {s : Nat} {w : List Nat}
-    (h : Valid xs s w) (unique : (xs.map Prod.fst).Nodup) : w.Nodup :=
-  (indices_sublist h).nodup unique
+theorem reconstruction_length {a : Nat → Nat} {n s : Nat} {w : List Nat}
+    (h : Witness a n s w) : w.length ≤ n := by
+  induction h with
+  | empty => simp
+  | skip h ih => omega
+  | take h ih => simp only [List.length_cons]; omega
 
-theorem semantics_converse (xs : List Item) (c : List Item)
-    (hc : c ∈ selections xs) : Valid xs (c.map Prod.snd).sum (c.map Prod.fst) := by
-  induction xs generalizing c with
-  | nil =>
-    simp [selections] at hc
-    subst c
-    exact Valid.nil
-  | cons p xs ih =>
-    simp only [selections, List.mem_append, List.mem_map] at hc
-    rcases hc with hc | ⟨d,hd,rfl⟩
-    · exact Valid.skip (ih c hc)
-    · rcases p with ⟨j,a⟩
-      simpa [Nat.add_comm] using (Valid.take (j := j) (a := a) (ih d hd))
+-- An independent bit-mask definition of an arbitrary subset of [0,n).
+def maskSum (a : Nat → Nat) (b : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | n+1 => maskSum a b n + if b n then a n else 0
 
-def next (old : Nat → Bool) (a s : Nat) :=
-  old s || (decide (a ≤ s) && old (s-a))
+theorem mask_realized (a : Nat → Nat) (b : Nat → Bool) (n : Nat) :
+    ∃ w, Witness a n (maskSum a b n) w := by
+  induction n with
+  | zero => exact ⟨[], .empty⟩
+  | succ n ih =>
+    obtain ⟨w, hw⟩ := ih
+    cases e : b n with
+    | false => exact ⟨w, by simpa [maskSum, e] using Witness.skip hw⟩
+    | true => exact ⟨n::w, by simpa [maskSum, e] using Witness.take hw⟩
 
-def input : List Item := [(4,20),(3,12),(2,9),(1,6)]
-example : cell input 29 = some [4,2] := by decide
-example : Valid input 29 [4,2] := sound _ _ _ (by decide)
-example : 20 + 9 = (29 : Nat) := by decide
+theorem complete_for_every_subset (a : Nat → Nat) (b : Nat → Bool) (n : Nat) :
+    ∃ w, dp a n (maskSum a b n) = some w := by
+  obtain ⟨w, hw⟩ := mask_realized a b n
+  exact complete hw
 
-example : (tabulate input 29).getD 29 none = some [4,2] := by
-  rw [tabulate_eq _ _ _ (by omega)]
-  decide
+-- This executable array implementation computes the previous row just once.
+def tabulate (a : Nat → Nat) (T : Nat) : Nat → Array (Option (List Nat))
+  | 0 => Array.ofFn (fun s : Fin (T+1) => if s.val = 0 then some [] else none)
+  | n+1 =>
+    let old := tabulate a T n
+    Array.ofFn (fun s : Fin (T+1) =>
+      match old[s.val]?.getD none with
+      | some w => some w
+      | none => if a n ≤ s.val then
+          (old[s.val-a n]?.getD none).map (n :: ·) else none)
 
-def reachable (xs : List Item) : List Nat :=
-  (List.range 30).filter (fun s => (cell xs s).isSome)
-example : reachable input = [0,6,9,12,15,18,20,21,26,27,29] := by decide
+theorem tabulate_eq (a : Nat → Nat) (T n s : Nat) (hs : s < T+1) :
+    (tabulate a T n)[s]?.getD none = dp a n s := by
+  induction n generalizing s with
+  | zero => simp [tabulate, hs, dp]
+  | succ n ih =>
+    have hsub : s-a n < T+1 := by omega
+    simp [tabulate, hs, ih s hs, ih (s-a n) hsub, dp]
 
--- One descending in-place update at position k.
-def update (old : Nat → Bool) (a k : Nat) : Nat → Bool :=
-  fun s => if s = k then old s || (decide (a ≤ s) && old (s-a)) else old s
--- Positions already processed are strictly greater than the current position.
-theorem descending_reads (old cur : Nat → Bool) (a s : Nat)
-    (ha : 0 < a) (h : ∀ k, k ≤ s → cur k = old k) :
-    (cur s || (decide (a ≤ s) && cur (s-a))) =
-    (old s || (decide (a ≤ s) && old (s-a))) := by
-  rw [h s (by omega), h (s-a) (by omega)]
-theorem update_lower (old : Nat → Bool) (a k s : Nat) (h : s < k) :
-    update old a k s = old s := by simp [update,show s ≠ k by omega]
--- Before updating k, higher positions hold the new row and lower ones the old row.
-theorem descending_invariant (old cur : Nat → Bool) (a k : Nat)
-    (ha : 0 < a)
-    (h : ∀ s, cur s = if k < s then next old a s else old s) :
-    ∀ s, update cur a k s = if k ≤ s then next old a s else old s := by
-  intro s
-  by_cases hs : s = k
+def input : Nat → Nat
+  | 0 => 6 | 1 => 9 | 2 => 12 | 3 => 20 | _ => 0
+
+theorem result : dp input 4 29 = some [3,1] := by decide
+theorem result_valid : Witness input 4 29 [3,1] := sound _ _ _ _ result
+theorem result_values : ([3,1].map input).sum = 29 := by decide
+theorem executable_result : (tabulate input 29 4)[29]?.getD none = some [3,1] := by
+  rw [tabulate_eq _ _ _ _ (by omega)]
+  exact result
+
+-- A positive item makes the predecessor strictly smaller. In descending order
+-- it has not been overwritten, while in ascending order it may have been.
+def descendingView (old new : Nat → Bool) (s t : Nat) : Bool :=
+  if s < t then old s else new s
+
+theorem descending_predecessor (old new : Nat → Bool) (v t : Nat)
+    (hp : 0 < v) (hle : v ≤ t) :
+    descendingView old new (t-v) t = old (t-v) := by
+  have : t-v < t := by omega
+  simp [descendingView, this]
+
+theorem reconstruction_decreases (n s v : Nat) (h : 0 < v) (hv : v ≤ s) :
+    n < n+1 ∧ s-v < s := by omega
+
+-- Two update cells for a single item 2: ascending updates falsely reach 4.
+def updateCell (r : Nat → Bool) (v t : Nat) : Nat → Bool :=
+  fun s => if s = t then r t || (decide (v ≤ t) && r (t-v)) else r s
+def initial : Nat → Bool := fun s => decide (s=0)
+
+def nextRow (old : Nat → Bool) (v s : Nat) : Bool :=
+  old s || (decide (v ≤ s) && old (s-v))
+
+theorem descending_step (old : Nat → Bool) (v t : Nat) (hp : 0 < v)
+    (hle : v ≤ t) :
+    updateCell (fun s => descendingView old (nextRow old v) s (t+1)) v t =
+      (fun s => descendingView old (nextRow old v) s t) := by
+  funext s
+  by_cases he : s = t
   · subst s
-    simp only [update, ↓reduceIte, Nat.le_refl]
-    unfold next
-    rw [h k, h (k-a)]
-    simp [show ¬ k < k-a by omega]
-  · simp only [update, hs, ↓reduceIte]
-    rw [h s]
-    have he : (k < s) = (k ≤ s) := propext (by omega)
-    simp only [he]
--- Ascending updates reuse a single item of value 6 to reach 12.
-def initial : Nat → Bool := fun s => decide (s = 0)
-example : update (update initial 6 6) 6 12 12 = true := by decide
-example : cell [(1,6)] 12 = none := by decide
--- A mutable predecessor record for 12 points to 6, which can later change.
--- With items [6,3,3], old 6 uses index 1, later 6 uses indices 2,3.
-example : cell [(1,6)] 6 = some [1] := by decide
-example : Valid [(3,3),(2,3),(1,6)] 6 [3,2] := by
-  exact Valid.take (Valid.take (Valid.skip Valid.nil))
+    have h1 : t < t+1 := by omega
+    have h2 : t-v < t+1 := by omega
+    simp [updateCell, descendingView, h1, h2, nextRow, hle]
+  · have heq : (s < t+1) = (s < t) := by
+      apply propext
+      omega
+    simp [updateCell, he, descendingView, heq]
 
--- Bad predecessor implementation: overwrite every reachable predecessor.
--- For [6,3,3], processing index 3 downward sets 9→6, 6→3, 3→0.
-def badParent (s : Nat) : Nat × Nat :=
-  if s = 9 then (3,6) else if s = 6 then (3,3) else (3,0)
-def follow : Nat → Nat → List Nat
-  | 0, _ => []
-  | fuel+1, s => if s = 0 then [] else
-      (badParent s).1 :: follow fuel (badParent s).2
-example : follow 3 9 = [3,3,3] := by decide
-example : ¬ Valid [(3,3),(2,3),(1,6)] 9 [3,3,3] := by
-  intro h
-  have hn := no_reuse h (by decide)
-  have : ¬ ([3,3,3] : List Nat).Nodup := by decide
-  exact this hn
+theorem descending_finish (old : Nat → Bool) (v : Nat) :
+    (fun s => descendingView old (nextRow old v) s v) = nextRow old v := by
+  funext s
+  by_cases h : s < v
+  · have hn : ¬ v ≤ s := by omega
+    simp [descendingView, h, nextRow, hn]
+  · simp [descendingView, h]
+theorem ascending_reuses_item :
+    updateCell (updateCell initial 2 2) 2 4 4 = true := by decide
+theorem descending_does_not_reuse :
+    updateCell (updateCell initial 2 4) 2 2 4 = false := by decide
 
--- Explicit logical table dimensions and reconstruction-step budget.
-def cells (n T : Nat) := (n+1)*(T+1)
-def transitions (n T : Nat) := n*(T+1)
-example (n T : Nat) : cells n T = transitions n T + (T+1) := by
-  simp [cells,transitions,Nat.add_mul]
--- Recursive dependencies strictly lower the row; Lean also checks structural termination.
-example (xs : List Item) (p : Item) : xs.length < (p::xs).length := by simp
-#print axioms tabulate_eq
-#print axioms no_reuse
-#print axioms semantics_converse
-#print axioms descending_invariant
-#print axioms sound
-#print axioms complete
+-- Unsafe policy: replace a parent whenever a take transition is possible,
+-- including when its destination was already reachable.
+def replaceParent (p : Nat → Option (Nat × Nat)) (i v t : Nat) :
+    Nat → Option (Nat × Nat) := fun s => if s=t then some (i,t-v) else p s
+def brokenParents : Nat → Option (Nat × Nat) :=
+  replaceParent (replaceParent (replaceParent (fun _ => none) 0 2 2) 1 2 4) 1 2 2
+theorem parents_reuse_index :
+    brokenParents 4 = some (1,2) ∧ brokenParents 2 = some (1,0) ∧
+      ¬ ([1,1] : List Nat).Nodup := by decide
+
+-- Abstract loop counts; machine costs are explicitly not encoded here.
+def cellCount : Nat → Nat → Nat
+  | 0, _ => 0
+  | n+1, t => cellCount n t + (t+1)
+theorem cellCount_exact (n t : Nat) : cellCount n t = n*(t+1) := by
+  induction n with
+  | zero => simp [cellCount]
+  | succ n ih => simp [cellCount, ih, Nat.add_mul]
+
 #print axioms correctness
-#print axioms semantics
-#print axioms descending_reads
+#print axioms decision_recurrence
+#print axioms witness_indices
+#print axioms witness_sum
+#print axioms result
+#print axioms complete_for_every_subset
+#print axioms tabulate_eq
+#print axioms executable_result
+#print axioms descending_predecessor
+#print axioms descending_step
+#print axioms descending_finish
+#print axioms parents_reuse_index
+#print axioms cellCount_exact
 end SubsetSum

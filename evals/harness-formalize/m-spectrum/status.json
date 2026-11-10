@@ -1,0 +1,27 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "case": "weighted-bipartite-spectrum",
+  "arm": "formalize",
+  "environment": "mathlib",
+  "project": "$TMPDIR/math-formalize-live-ctfsufsl",
+  "command": [
+    "rtk",
+    "proxy",
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "--json",
+    "-C",
+    "$TMPDIR/math-formalize-live-ctfsufsl",
+    "-o",
+    "$REPO/evals/harness-formalize/m-spectrum/answer.txt",
+    "$math-formalize\n\nTake the complete bipartite graph with parts of sizes three and four and give every edge weight 2/5. For the unnormalized real Laplacian L=D-A, compute its complete spectrum with multiplicities. Prove the best constant c for which sum_{i<j} w_ij(x_i-x_j)^2>=c sum_i x_i^2 for every vector with sum_i x_i=0, and provide equality vectors. Justify completeness of the spectral decomposition.\n\nAnswer the question and machine-check the answer in Lean."
+  ],
+  "lean_files": 1,
+  "cli_version": "codex-cli 0.166.0"
+}

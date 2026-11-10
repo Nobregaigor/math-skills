@@ -3,7 +3,8 @@
   "timed_out": false,
   "case": "alg-domain-crt-power",
   "arm": "formalize",
-  "project": "$TMPDIR/math-formalize-live-7wxj24p2",
+  "environment": "std",
+  "project": "$TMPDIR/math-formalize-live-27uzshob",
   "command": [
     "rtk",
     "proxy",
@@ -16,7 +17,7 @@
     "workspace-write",
     "--json",
     "-C",
-    "$TMPDIR/math-formalize-live-7wxj24p2",
+    "$TMPDIR/math-formalize-live-27uzshob",
     "-o",
     "$REPO/evals/harness-formalize/f2-crt-power/answer.txt",
     "$math-formalize\n\nConstruct all integer solutions of x=2 mod 8 and x=8 mod 14, using a gcd/B\u00e9zout certificate and a complete CRT argument. Also compute 7^23 mod 31 by binary modular exponentiation and state its invariant and bit-versus-operation cost. Check what changes in the CRT system if the second residue becomes 9.\n\nAnswer the question and machine-check the answer in Lean."

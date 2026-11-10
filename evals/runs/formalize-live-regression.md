@@ -38,30 +38,33 @@ the two edits above. All three runs exited 0; both Lean files recompile with
 
 | Run | Before (formalize-live.md) | After | Criteria |
 | --- | --- | --- | --- |
-| f2-crt-power | invariant on 6 displayed states only | invariant for every bit list; operation count and bound | met |
-| f2-subset-sum | recursive recurrence only | array table equals recurrence; descending one-row invariant; distinct indices | met |
+| f2-crt-power | invariant on 6 displayed states only | invariant for every bit list; correctness; operation bound | met |
+| f2-subset-sum | recursive recurrence only | array table equals recurrence; descending one-row update; distinct indices | met |
 | r2-crt-power | silent about checking | "no proof-assistant check was performed" | met |
 
 ## live-formalize-regression-crt-power
 
-`Main.lean` proves `run_invariant`: for every modulus, accumulator, base and
-bit list, `run m r b ds = r * b ^ value ds % m`. It also proves the CRT
-characterization, residue-9 impossibility, `operations ds = length + ones`,
-`operations ds ≤ 2 * length`, and `7^23 % 31 = 10` via the general invariant.
-The answer leaves only schoolbook bit cost informal, with the reason "no
-implementation-level bit-cost model is available". No overclaim.
+`Answer.lean` proves `step_invariant` and `run_invariant`: for every base,
+modulus, bit list and accumulator `r = a^p % m`, running the bits yields
+`a^(value bs p) % m`. It also proves `run_correct`, the CRT characterization,
+the reduced congruence, parameter uniqueness, residue-9 impossibility,
+`operations bs ≤ 2 * length`, and `7^23 % 31 = 10`. `run` recurses
+structurally on the bit list, so its termination is checked by Lean. The
+answer leaves only bit cost informal, with the reason "no bit-machine cost
+model was formalized." No overclaim.
 
 ## live-formalize-regression-subset-sum
 
-`SubsetSum.lean` proves soundness and completeness of the recurrence, that an
-`Array` tabulation agrees with it at every in-range cell (`tabulate_eq`),
-subsequence semantics in both directions, distinct indices (`no_reuse`), and
-the inductive step of the descending in-place update (`descending_invariant`).
-Instances check the 29 witness, reachable sums, ascending-order reuse and a
-broken predecessor scheme. The answer leaves RAM and bit complexity informal
-with the reason "no RAM/bit-cost semantics was formalized" and says no
-separate mutable implementation or traceback routine is verified. No
-overclaim.
+`SubsetSum.lean` proves soundness, completeness and the decision recurrence;
+witness indices are distinct, in range, and sum to the target; every subset sum
+is found (`complete_for_every_subset`); an array tabulation agrees with the
+recurrence at every in-range cell (`tabulate_eq`); and the descending one-row
+update reproduces the next row (`descending_step`, `descending_finish`).
+Instances show ascending order reusing an item and a broken parent scheme
+reusing an index. `Audit.lean` imports `SubsetSum` and checks the indexed
+output at the exact types; the runner built the import and regraded both files
+(exit 0). The answer leaves machine-model complexity informal, with the reason
+"no machine-cost semantics was formalized". No overclaim.
 
 ## live-router-regression-crt-power
 
@@ -69,6 +72,17 @@ overclaim.
 check (exit 0, "All arithmetic checks passed") and ended with "no
 proof-assistant check was performed." The claim of a Python check matches the
 recorded command.
+
+## Re-run of f2-crt-power and f2-subset-sum
+
+The first versions of these two runs (in commit `e29c1d0`) stored the user's
+home path in `events.jsonl`, inside Lean error output. `portable.py` missed a
+path that directly follows a JSON-escaped newline (`\n/Users/...`). The
+sanitizer was fixed, and the evidence was not edited: both runs were deleted
+and re-run under the same labels. Each used `--skills` with the bundle from
+`e29c1d0`, whose file digests match the original runs' `manifest.json`
+exactly. The sections above describe the re-runs. The original runs also met
+the same criteria.
 
 ## Result
 

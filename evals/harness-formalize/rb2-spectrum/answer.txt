@@ -1,0 +1,48 @@
+Write \(x=(u,v)\in\mathbb R^3\oplus\mathbb R^4\), with the three-vertex part first. Every vertex in that part has weighted degree \(8/5\), and every vertex in the other part has weighted degree \(6/5\). Thus
+\[
+L(u,v)=\left(
+\frac85u-\frac25\Bigl(\sum_jv_j\Bigr)\mathbf1_3,\quad
+\frac65v-\frac25\Bigl(\sum_iu_i\Bigr)\mathbf1_4
+\right).
+\]
+
+The **complete spectrum** and eigenspaces are
+\[
+\begin{array}{c|c|l}
+\text{Eigenvalue}&\text{Multiplicity}&\text{Eigenspace}\\ \hline
+0&1&\operatorname{span}\{(\mathbf1_3,\mathbf1_4)\}\\
+6/5&3&\{(0,v):\sum_jv_j=0\}\\
+8/5&2&\{(u,0):\sum_iu_i=0\}\\
+14/5&1&\operatorname{span}\{(4\mathbf1_3,-3\mathbf1_4)\}.
+\end{array}
+\]
+Each eigenvalue equation follows by substitution into the displayed formula for \(L\).
+
+To justify **completeness**, these four subspaces are pairwise orthogonal: the within-part fluctuations have zero coordinate sum, and the two displayed constant-on-parts vectors have inner product \(3(4)+4(-3)=0\). Their dimensions total
+\[
+1+3+2+1=7.
+\]
+Consequently, their orthogonal direct sum is all of \(\mathbb R^7\); no eigenvalues or eigenvectors are missing.
+
+For the inequality, symmetry of the weights gives
+\[
+\sum_{i<j}w_{ij}(x_i-x_j)^2=x^{\mathsf T}Lx.
+\]
+If \(\sum_i x_i=0\), its component in the zero eigenspace vanishes. Write its remaining orthogonal components as \(x_6,x_8,x_{14}\), indexed by eigenvalue numerators. Then
+\[
+x^{\mathsf T}Lx
+=\frac65\|x_6\|^2+\frac85\|x_8\|^2+\frac{14}5\|x_{14}\|^2
+\ge \frac65\|x\|^2.
+\]
+Hence the **largest admissible constant** is
+\[
+\boxed{c=\frac65}.
+\]
+
+Indeed, equality holds exactly when \(x_8=x_{14}=0\), so all equality vectors are
+\[
+\boxed{x=(0,0,0,a,b,d,-a-b-d),\qquad a,b,d\in\mathbb R.}
+\]
+For example, \(x=(0,0,0,1,-1,0,0)\) is nonzero and attains equality, ruling out every larger constant.
+
+*This is a handwritten proof; formal checking was not performed because Mathlib is unavailable.*

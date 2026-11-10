@@ -66,16 +66,15 @@ def local_file(root: Path, value: str) -> Path:
 
 def records(root: Path) -> tuple[list[dict], list[dict], list[dict]]:
     domains = [row for path in sorted((root / "docs/coverage/inputs").glob("domain-*.json")) for row in read_json(path)]
-    cases = [row for path in sorted((root / "evals").glob("domain-*.json"))
-             if path.name != "domain-results.json" for row in read_json(path)]
-    results_path = root / "evals/domain-results.json"
+    cases = [row for path in sorted((root / "evals/cases").glob("domain-*.json")) for row in read_json(path)]
+    results_path = root / "evals/results/domain-results.json"
     results = read_json(results_path) if results_path.exists() else []
     return domains, cases, results
 
 
 def verification_records(root: Path, cases: list[dict]) -> list[dict]:
     """Bind additional checks to retained bytes without upgrading their scope."""
-    path = root / "evals/verification-results.json"
+    path = root / "evals/results/verification-results.json"
     rows = read_json(path) if path.exists() else []
     known_cases = {c["id"] for c in cases}
     seen = set()
@@ -285,7 +284,7 @@ def outputs(root: Path, domains: list[dict], cases: list[dict], results: list[di
             lines.append("| " + " | ".join(map(cell, (
                 f"[{row['id']}](../../{row['report']}#{row['id']})", f"{row['result']}, {row['scope']}",
                 row["checked"], row["remaining"]))) + " |")
-    lines += ["", "See [verification results](../../evals/verification-results.json) for digest-bound proof sources, command logs, exact scope and remaining obligations.", ""] if verifications else [""]
+    lines += ["", "See [verification results](../../evals/results/verification-results.json) for digest-bound proof sources, command logs, exact scope and remaining obligations.", ""] if verifications else [""]
     source_lines = ["# Source-entry coverage", "", "Generated from the inspected snapshot inventory and scoped domain records. Snapshot hashes identify local inputs, not upstream commits.", "",
                     "| Collection | Source entry | Disposition | Local guides / scope note |", "| --- | --- | --- | --- |"]
     for row in source_rows:

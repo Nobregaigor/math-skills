@@ -288,9 +288,9 @@ The standard skill-creator validator was also run on each entry using an
 existing PyYAML installation; the library itself does not depend on it.
 The included certificate compiles with Lean 4.35.0. Independent forward tests
 exercise selected mathematical traps and a fresh checked theorem; their
-[report](../evals/results-2026-11-02.md) records the scope.
+[report](../evals/runs/results-2026-11-02.md) records the scope.
 
-The [expanded report](../evals/expanded-results-2026-11-02.md) adds 47 prepared
+The [expanded report](../evals/runs/expanded-results-2026-11-02.md) adds 47 prepared
 domain cases, all 47 completed response assessments, and 11 suites of exact finite
 oracles. The final 29 responses include replayable exact and numerical checks.
 Supplemental [Lean checks](../evals/runs/lean-checks.md) now attach exact-scope
@@ -309,7 +309,7 @@ transfer. No baseline, cross-harness or repeated-trial comparison was made.
 These checks establish package consistency and selected observed behavior.
 They do not establish effectiveness across all mathematical domains, live
 discovery in every harness, or correctness of arbitrary generated proofs.
-The [software cases](../evals/domain-code.json) extend evaluation to early
+The [software cases](../evals/cases/domain-code.json) extend evaluation to early
 design decisions and source/execution connections. All twelve now have assessed
 responses. Their results are recorded separately from the original mathematical
 and live-harness evidence;

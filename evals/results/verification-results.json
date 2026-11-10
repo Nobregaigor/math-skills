@@ -704,12 +704,11 @@
     "checked": "Explicit math-code invocation followed verification/correspondence and checked the TypeScript wrapper counterexample with Node.",
     "remaining": "One default-model completed session; no discovery success rate, global skill isolation, or universal source verification.",
     "tool": "codex-cli 0.166.0; read-only agent sandbox; default model",
-    "command": "python3 evals/run_code_harness.py --mode explicit --label explicit",
+    "command": "python3 evals/tools/run_code_harness.py --mode explicit --label explicit",
     "exit_code": 0,
     "report": "evals/runs/code-execution.md",
     "files": {
-      "evals/runs/code-execution.md": "06e5fa9a8fb7d61abb60f47a2a4560bb5bf5d9a76de1f086c869a896e1bccdd9",
-      "evals/run_code_harness.py": "959c04755a28fa999c4f816a6f6b92a2d084fac585ae283572483b0e4c083895",
+      "evals/runs/code-execution.md": "898adf5e39ba9506c3b434ab42d29b1712edd483af0b6cce95a342ca3ada8790",
       "evals/harness-code/explicit-prompt.txt": "d949205f4afb33aab783764550f056932475f53b1373227acc955ee5c74f8053",
       "evals/harness-code/explicit-answer.txt": "c6e7ed1074ab69b0ae053d771c50c762b7239f0dd1537dbcc6dd072250720c1b",
       "evals/harness-code/explicit-events.jsonl": "43e39756e4cc73e806d143c44fe2b1b516102539f177d07952a29dd5a8238fca",
@@ -732,12 +731,11 @@
     "checked": "Natural-language implicit selection of math-code followed verification/correspondence and checked the TypeScript wrapper counterexample with Node.",
     "remaining": "One default-model completed session; no discovery success rate, global skill isolation, or universal source verification.",
     "tool": "codex-cli 0.166.0; read-only agent sandbox; default model",
-    "command": "python3 evals/run_code_harness.py --mode implicit --label implicit",
+    "command": "python3 evals/tools/run_code_harness.py --mode implicit --label implicit",
     "exit_code": 0,
     "report": "evals/runs/code-execution.md",
     "files": {
-      "evals/runs/code-execution.md": "06e5fa9a8fb7d61abb60f47a2a4560bb5bf5d9a76de1f086c869a896e1bccdd9",
-      "evals/run_code_harness.py": "959c04755a28fa999c4f816a6f6b92a2d084fac585ae283572483b0e4c083895",
+      "evals/runs/code-execution.md": "898adf5e39ba9506c3b434ab42d29b1712edd483af0b6cce95a342ca3ada8790",
       "evals/harness-code/implicit-prompt.txt": "693ceb6843766378acc07c2c0f1ba20efb3a9c64f3e2aee72c089c00ed72bb2a",
       "evals/harness-code/implicit-answer.txt": "eaafd68c0e0021eb1446735dae2b25ae5b5c9aa1104afce4bd57fc99555ffed7",
       "evals/harness-code/implicit-events.jsonl": "b4214ea89e5eba28cda31cb9f2b23293b55d95d422989c97df115a2d04fc4fbc",
@@ -761,18 +759,18 @@
     "checked": "Two exact scalar Int checker declarations accepted with Lean 4.35.0 --trust=0; axioms report only propext.",
     "remaining": "No matrix-general theorem, formal parser or adapter proof, producer completeness, or source translation.",
     "tool": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
-    "command": "python3 evals/run_code_runtime.py --lean <existing-lean> --output evals/code-runtime-results.json (retained --trust=0 audit command and stdout)",
+    "command": "python3 evals/tools/run_code_runtime.py --lean <existing-lean> --output evals/results/code-runtime-results.json (retained --trust=0 audit command and stdout)",
     "exit_code": 0,
     "report": "evals/runs/code-execution.md",
     "files": {
-      "evals/runs/code-execution.md": "06e5fa9a8fb7d61abb60f47a2a4560bb5bf5d9a76de1f086c869a896e1bccdd9",
-      "evals/code-runtime-results.json": "4755397635e65fc556f157ff18352f3ab0c32647cbf3ac6efb7c2ada61c3db47",
+      "evals/runs/code-execution.md": "898adf5e39ba9506c3b434ab42d29b1712edd483af0b6cce95a342ca3ada8790",
+      "evals/results/code-runtime-results.json": "8a433942de6e8fcb520983296d0f48345a8a94ba39c1ab846aa72cd724182f29",
       "evals/runtime/CertificateBridge.lean": "07d5a268d80ba9c31a004f1210661a32b234e69fe9faf6a4509745dc18af377a",
       "evals/runtime/producer.cpp": "069e25d53a9ad8abc7b3963cf9dfcc1d86a2f44d083066ab2aef60a86e5e73d0",
       "evals/runtime/producer.py": "fad9dcf6a65a90576bb86fe44cd8d1b4ea22ea765bf07f21bcb6ede9de4a1dce",
       "evals/runtime/producer.rs": "9575d7c9b4129cf55e7f69d3c199705d5725227ac2b47a54d3fab29737a6379d",
       "evals/runtime/producer.ts": "e7b928319900efe967e8f605402ab980ed655479d42bb386b696c53145afd43c",
-      "evals/run_code_runtime.py": "e3bac72b4d39faa2da415cc1d9ad75e81d38dbc904bf58755762eab750bf2ab6"
+      "evals/tools/run_code_runtime.py": "e71b80f3cdc24d06ccbea425a3f4fbf985f1fcac5f8ede70bb6ec649a91af5aa"
     }
   },
   {
@@ -793,19 +791,19 @@
     "checked": "Python/Rust/C++/TypeScript fixture adapters accepted the original scalar instance and rejected a changed one using the Lean core; malformed-input and numeric probes passed. Nine paired local timing samples per workload include index build cost, with separate traced-memory measurements.",
     "remaining": "Finite fixture integration and local workloads only; no universal source translation, static TypeScript check, production assurance, or skill-effectiveness benchmark.",
     "tool": "Python 3.14.5; v26.8.1; rustc 1.96.0 (ac68faa20 2026-05-25) (Homebrew); Apple clang; Lean 4.35.0",
-    "command": "python3 evals/run_code_runtime.py --lean <existing-lean> --output evals/code-runtime-results.json",
+    "command": "python3 evals/tools/run_code_runtime.py --lean <existing-lean> --output evals/results/code-runtime-results.json",
     "exit_code": 0,
     "report": "evals/runs/code-execution.md",
-    "execution_log": "evals/code-runtime-results.json",
+    "execution_log": "evals/results/code-runtime-results.json",
     "files": {
-      "evals/runs/code-execution.md": "06e5fa9a8fb7d61abb60f47a2a4560bb5bf5d9a76de1f086c869a896e1bccdd9",
-      "evals/code-runtime-results.json": "4755397635e65fc556f157ff18352f3ab0c32647cbf3ac6efb7c2ada61c3db47",
+      "evals/runs/code-execution.md": "898adf5e39ba9506c3b434ab42d29b1712edd483af0b6cce95a342ca3ada8790",
+      "evals/results/code-runtime-results.json": "8a433942de6e8fcb520983296d0f48345a8a94ba39c1ab846aa72cd724182f29",
       "evals/runtime/CertificateBridge.lean": "07d5a268d80ba9c31a004f1210661a32b234e69fe9faf6a4509745dc18af377a",
       "evals/runtime/producer.cpp": "069e25d53a9ad8abc7b3963cf9dfcc1d86a2f44d083066ab2aef60a86e5e73d0",
       "evals/runtime/producer.py": "fad9dcf6a65a90576bb86fe44cd8d1b4ea22ea765bf07f21bcb6ede9de4a1dce",
       "evals/runtime/producer.rs": "9575d7c9b4129cf55e7f69d3c199705d5725227ac2b47a54d3fab29737a6379d",
       "evals/runtime/producer.ts": "e7b928319900efe967e8f605402ab980ed655479d42bb386b696c53145afd43c",
-      "evals/run_code_runtime.py": "e3bac72b4d39faa2da415cc1d9ad75e81d38dbc904bf58755762eab750bf2ab6"
+      "evals/tools/run_code_runtime.py": "e71b80f3cdc24d06ccbea425a3f4fbf985f1fcac5f8ede70bb6ec649a91af5aa"
     }
   }
 ]

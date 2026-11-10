@@ -188,7 +188,7 @@ not a substitute for it.
 Routes read: `skills/math-formalize/SKILL.md`, its Lean adapter, shared claim
 contract, proof-dependencies-and-audit reference, and the algorithm
 `dynamic-programming.md` reference. The case prompts were read from
-`evals/domain-foundations.json` and `evals/domain-algorithms.json`.
+`evals/cases/domain-foundations.json` and `evals/cases/domain-algorithms.json`.
 
 Not formalized here: rational support reduction, cyclic derived functors,
 optimized table storage, input parsing, runtime performance, or bit complexity.

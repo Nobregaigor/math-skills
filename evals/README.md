@@ -1,6 +1,6 @@
 # Behavioral evaluation
 
-[cases.json](cases.json) contains reusable prompts and assessment criteria.
+[cases.json](cases/cases.json) contains reusable prompts and assessment criteria.
 They test mathematical behavior, not matching headings or preferred wording.
 Some ask for false conclusions deliberately: preserving the real assumptions
 and returning a valid refutation is the correct behavior in those cases.
@@ -22,7 +22,7 @@ Record artifact paths or portable copies, commands, tool versions, checking
 outcomes, and unavailable checks. For code or formal artifacts, execute the
 relevant checks. Assess an informal proof by its actual deductions.
 
-The initial [results](results-2026-11-02.md) cover ten scenarios, including
+The initial [results](runs/results-2026-11-02.md) cover ten scenarios, including
 three follow-up checks. They do not establish a success rate, improvement over a baseline,
 or automatic discovery in a live harness. Cases not run are marked explicitly.
 
@@ -42,14 +42,14 @@ derived cyclic groups, uniform estimates, weak PDE solutions, graph certificates
 exact numerical constructions, and foundational maps. Assessment criteria are
 separate from the prompts.
 
-[domain-results.json](domain-results.json) records those 47 response assessments
+[domain-results.json](results/domain-results.json) records those 47 response assessments
 and separately identified software assessments described below.
 Each is bound to an exact case heading in a dedicated `runs/` artifact and its
 SHA-256. All 47 prepared domain cases have now been run and reviewed. These are acceptance checks, not a
 held-out benchmark or measurement of improvement. Some tasks resemble the guides'
 worked examples; the run records identify that limitation.
 
-Read the [expanded report](expanded-results-2026-11-02.md) and actual records
+Read the [expanded report](runs/expanded-results-2026-11-02.md) and actual records
 for mathematical arguments, tools invoked, route observations, and unavailable
 checks. The original verdicts were assessed deductively; selected finite
 calculations used exact standard-library arithmetic. Supplemental Lean and live
@@ -62,7 +62,7 @@ Fox colorings, and review counterexamples. These support those computations,
 rather than general agent ability.
 
 ```bash
-python3 evals/check_domain_examples.py
+python3 evals/tools/check_domain_examples.py
 python3 scripts/build_coverage.py --check
 ```
 
@@ -85,7 +85,7 @@ or refreshing a changed run artifact's digest.
 
 ## Lean and live harness evidence
 
-[verification-results.json](verification-results.json) retains 22 scoped Lean
+[verification-results.json](results/verification-results.json) retains 22 scoped Lean
 records covering 19 case IDs, nine completed Codex CLI runs, and one concrete
 runtime-integration record. The software additions are scoped separately in
 [execution evidence](runs/code-execution.md). Each record binds
@@ -113,7 +113,7 @@ model comparisons and general domain success rates remain untested.
 
 ## Software connection cases
 
-[domain-code.json](domain-code.json) adds 12 original software cases, using the
+[domain-code.json](cases/domain-code.json) adds 12 original software cases, using the
 existing case/result schema and integrity checks. They cover the four math-code
 methods and all five connection approaches, including early design, overflow,
 incomplete specifications, certificates bound to the wrong input, cache keys,
@@ -125,7 +125,7 @@ An independent subagent received only four prompts, the entry path, and basic
 execution instructions, without assessment criteria or prior answers. Its
 [retained responses](runs/code-forward.md) cover exploration, verification,
 debugging, and optimization. The parent assessed those responses against their
-criteria and recorded four passes in [domain-results.json](domain-results.json),
+criteria and recorded four passes in [domain-results.json](results/domain-results.json),
 bound to the retained response bytes. A second independent subagent received
 only the eight remaining prompts and relevant entry, without assessment criteria
 or earlier responses. Its [retained responses](runs/code-remaining.md) were
@@ -157,7 +157,7 @@ or measured improvement from using the skill.
 
 ## Cross-skill navigation cases
 
-[domain-navigation.json](domain-navigation.json) adds six cases starting inside
+[domain-navigation.json](cases/domain-navigation.json) adds six cases starting inside
 methods from all six entries. They exercise formulation to design exploration,
 proof to implementation coverage, cost analysis to runtime claims, computation
 to debugging, non-Lean checking to interface verification, and software
@@ -168,7 +168,7 @@ without assessment criteria, prior responses, or tests. Its
 [retained responses](runs/graph-forward.md) include reported loaded paths,
 handoff obligations, returned evidence, and limitations. Parent deductive
 assessment found all six responses satisfy their criteria; the records in
-[domain-results.json](domain-results.json) bind those verdicts to the response
+[domain-results.json](results/domain-results.json) bind those verdicts to the response
 bytes. The [navigation matrix](../docs/coverage/domain-coverage.md#cross-skill-navigation-evaluations)
 keeps these results separate from the original software and mathematical cases.
 
@@ -190,9 +190,9 @@ navigation cases remain distinct from software result evidence.
 Use the existing tools on the host; these runners install nothing:
 
 ```bash
-python3 evals/run_code_harness.py --mode explicit --label explicit-new
-python3 evals/run_code_harness.py --mode implicit --label implicit-new
-python3 evals/run_code_runtime.py --lean /path/to/lean --output /tmp/code-runtime-new.json
+python3 evals/tools/run_code_harness.py --mode explicit --label explicit-new
+python3 evals/tools/run_code_harness.py --mode implicit --label implicit-new
+python3 evals/tools/run_code_runtime.py --lean /path/to/lean --output /tmp/code-runtime-new.json
 ```
 
 The CLI runner installs the complete sibling skill bundle into a fresh temporary project
@@ -207,7 +207,7 @@ Lean scalar core. It audits the checker with `--trust=0`, rejects wrong-instance
 and malformed inputs, and measures two integer-membership workloads with index
 construction included. Raw timing samples, separate `tracemalloc` peaks, tool
 versions, exact commands, expected rejection codes, and source/runner hashes
-are retained in [code-runtime-results.json](code-runtime-results.json).
+are retained in [code-runtime-results.json](results/code-runtime-results.json).
 
 [Execution details and limits](runs/code-execution.md) distinguish parsed-value
 proofs, tested adapters, and measured workloads. TypeScript was executed without
@@ -228,4 +228,10 @@ reports, and the preliminary runtime log were rewritten: the repository root
 became `$REPO`, the home directory `~`, and temporary directories `$TMPDIR`.
 Nothing else in those files changed, and their recorded digests now bind the
 redacted bytes. The final runtime log and the Lean guide report were re-run
-instead. New runs apply the same rewrite through `evals/portable.py`.
+instead. New runs apply the same rewrite through `evals/tools/portable.py`.
+
+The same day, the loose files here moved into `cases/`, `results/`, and
+`tools/`; ledger keys follow the moves and the final runtime log was re-run
+from the new runner location. The two `codex-code-*` harness records no longer
+bind `run_code_harness.py`: the runner changed after those transcripts were
+recorded, and its original bytes remain in git history.

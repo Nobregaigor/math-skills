@@ -19,10 +19,10 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from install_skills import install  # noqa: E402
-sys.path.insert(0, str(ROOT / "evals"))
+sys.path.insert(0, str(ROOT / "evals/tools"))
 from portable import portable, portable_file  # noqa: E402
 
 # Small fixture files some cases refer to; keyed by case id.
@@ -35,7 +35,7 @@ FIXTURES = {
 
 def load_cases():
     cases = {}
-    for path in [ROOT / "evals/cases.json", *sorted((ROOT / "evals").glob("domain-*.json"))]:
+    for path in [ROOT / "evals/cases/cases.json", *sorted((ROOT / "evals/cases").glob("domain-*.json"))]:
         rows = json.loads(path.read_text())
         for row in rows if isinstance(rows, list) else []:
             if isinstance(row, dict) and "prompt" in row and "entry" in row:

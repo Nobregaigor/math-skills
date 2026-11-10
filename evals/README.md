@@ -111,6 +111,13 @@ the observed symbolic-SMT detour disappeared. These tests use the actual Codex
 CLI and read-only agent sandboxes. Other harnesses, repeated-trial reliability,
 model comparisons and general domain success rates remain untested.
 
+[Live formalize runs](runs/formalize-live.md) are the first in which an agent
+running `math-formalize` wrote the Lean itself. The runner recompiles every
+agent file with `--trust=0` and audits its axioms. In those runs the stated
+coverage matched the Lean, but stateable general lemmas were left informal.
+After a coverage rule was added, a [regression](runs/formalize-live-regression.md)
+proved those lemmas. These are single Std-only runs; Mathlib cases are not yet run.
+
 ## Software connection cases
 
 [domain-code.json](cases/domain-code.json) adds 12 original software cases, using the

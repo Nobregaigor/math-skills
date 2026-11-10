@@ -1,0 +1,72 @@
+Use **one-based indices**. A witness is **`[2,4]`**, since \(a_2+a_4=9+20=29\).
+
+Let \(D[i,s]\) mean: some subset of indices \(\{1,\dots,i\}\) has sum exactly \(s\), for \(0\le s\le T\).
+
+\[
+D[0,s]=(s=0),\qquad
+D[i,s]=D[i-1,s]\lor
+\bigl(s\ge a_i\land D[i-1,s-a_i]\bigr).
+\]
+
+Fill rows in increasing \(i\). Values exceeding \(T\) can be skipped because all inputs are positive.
+
+For this instance, the reachable sums at most 29 are:
+
+| Items processed | Reachable sums |
+|---|---|
+| none | 0 |
+| 6 | 0, 6 |
+| 6, 9 | 0, 6, 9, 15 |
+| 6, 9, 12 | 0, 6, 9, 12, 15, 18, 21, 27 |
+| 6, 9, 12, 20 | 0, 6, 9, 12, 15, 18, 20, 21, 26, 27, 29 |
+
+**Reconstruction.** If \(D[n,T]\) is false, return `none`. Otherwise start at \((n,T)\):
+
+```text
+while i > 0:
+    if D[i-1,s]:
+        i := i-1
+    else:
+        record index i
+        s := s-a[i]
+        i := i-1
+reverse the recorded indices
+```
+
+This chooses “skip” whenever possible. Here it takes index 4, skips index 3, takes index 2, and skips index 1, returning `[2,4]`.
+
+**Correctness.** Induct on \(i\). At \(i=0\), only the empty subset exists and its sum is zero. Any subset of the first \(i\) indices either excludes \(i\), giving the first recurrence branch, or includes \(i\); removing that index leaves sum \(s-a_i\), giving the second branch. Conversely, either branch constructs such a subset. This proves both soundness and completeness.
+
+During reconstruction, maintain
+\[
+D[i,s]=\mathrm{true},\qquad
+T=s+\sum_{\text{recorded }j}a_j,
+\]
+with recorded indices distinct and greater than \(i\). A skip preserves this invariant; otherwise the recurrence guarantees a valid take. At \(i=0\), the base row forces \(s=0\), so the recorded indices form a valid witness.
+
+**Termination.** Filling visits finitely many cells. Reconstruction strictly decreases \(i\), so it takes at most \(n\) steps.
+
+**Complexity and binary encoding.** On a word RAM with words large enough for indices, sums, and table addresses, the full table uses \(O(n(T+1))\) time and Boolean storage; reconstruction takes \(O(n)\) time and outputs at most \(n\) indices. Reading the binary input additionally costs its length \(L\).
+
+This is **pseudopolynomial**, since binary \(T\) can be exponential in \(L\). Under bit-cost arithmetic, comparisons and subtraction on bounded sums cost \(O(\log(T+2))\), giving an arithmetic-work bound \(O(L+n(T+1)\log(T+2))\); memory-access costs depend on the chosen machine model. These bounds concern tabulation, not uncached recursive evaluation.
+
+**One-row storage.** Initialize `d[0] = true`, all other entries false, then use:
+
+```text
+for i = 1,...,n:
+    for s = T,T-1,...,a[i]:
+        d[s] := d[s] OR d[s-a[i]]
+```
+
+Descending order ensures the source still represents the previous row, so item \(i\) is used at most once. Ascending order permits reuse: one item of value 3 would incorrectly make sum 6 reachable.
+
+Descending order **does not automatically preserve reconstruction**. The Boolean row loses historical choices, and pointers into mutable witness cells can later refer to changed histories. Safe options include retaining the full table, storing immutable witness chains, or assigning a predecessor only when a sum first becomes reachable and never overwriting it. In the last scheme, the source was reached using earlier items, so predecessor item indices strictly decrease.
+
+The checked artifact is [SubsetSum.lean]($TMPDIR/math-formalize-live-0y4x2wau/SubsetSum.lean). Using Lean **4.35.0** with bundled `Std`, `lean SubsetSum.lean` succeeded. It checks:
+
+- General soundness and completeness of the witness-producing recurrence.
+- Termination by decreasing list length.
+- The returned witness `[4,2]`—the same subset in descending order—and its validity.
+- Rejection of sum 6 from the single indexed item of value 3.
+
+The formal recurrence carries witness proofs; it is not a verified mutable-array implementation. The tabulation complexity and one-row storage arguments above are informal proofs. The checked general theorems use only standard axioms `propext` and `Quot.sound`, with no proof holes or custom axioms.

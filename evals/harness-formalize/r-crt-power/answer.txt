@@ -1,0 +1,47 @@
+**All CRT solutions are \(x=50+56k\), \(k\in\mathbb Z\); and \(7^{23}\equiv10\pmod{31}\).**
+
+For the CRT system, Euclid’s algorithm gives
+\[
+14=8+6,\qquad8=6+2,\qquad6=3\cdot2.
+\]
+Thus \(\gcd(8,14)=2\), with Bézout certificate
+\[
+2=2\cdot8-14.
+\]
+Compatibility requires this gcd to divide the residue difference: \(2\mid(8-2)=6\), which holds.
+
+Write \(x=2+8t\). Then, using equivalences valid for every integer \(t\),
+\[
+x\equiv8\pmod{14}
+\iff 8t\equiv6\pmod{14}
+\iff4t\equiv3\pmod7
+\iff t\equiv6\pmod7,
+\]
+where \(2\) is the inverse of \(4\) modulo \(7\), since \(2\cdot4-7=1\). Therefore
+\[
+\boxed{x=50+56k\quad(k\in\mathbb Z).}
+\]
+This proves completeness: every solution must have this form. Conversely, \(50\equiv2\pmod8\), \(50\equiv8\pmod{14}\), and \(56\) is divisible by both moduli, so every displayed integer works. The solution is unique modulo \(\operatorname{lcm}(8,14)=56\).
+
+For binary modular exponentiation, \(23=(10111)_2\). Initialize with the leading bit, \(p=1,r=7\). For each remaining bit \(d\), update
+\[
+p\leftarrow2p+d,\qquad r\leftarrow r^2\,7^d\bmod31.
+\]
+
+| Processed prefix | \(p\) | Calculation modulo \(31\) | \(r\) |
+|---|---:|---|---:|
+| \(1\) | 1 | Initialize | 7 |
+| \(10\) | 2 | \(7^2=49\equiv18\) | 18 |
+| \(101\) | 5 | \(18^2\cdot7\equiv14\cdot7\equiv5\) | 5 |
+| \(1011\) | 11 | \(5^2\cdot7=175\equiv20\) | 20 |
+| \(10111\) | 23 | \(20^2\cdot7\equiv28\cdot7\equiv10\) | 10 |
+
+The **invariant** is \(r\equiv7^p\pmod{31}\), with \(0\le r<31\), where \(p\) is the processed binary prefix. Initialization satisfies it; each update preserves it because \((7^p)^2 7^d=7^{2p+d}\). After all bits, \(p=23\).
+
+For a positive exponent with \(L\) bits and \(w\) ones, this version uses exactly \(L-1\) modular squarings and \(w-1\) additional modular multiplications. Here that is **4 squarings + 3 multiplications**. Thus the arithmetic-operation cost is \(O(L)\). These operations are not constant-cost in the bit model: for a \(b\)-bit modulus, schoolbook multiplication and reduction give \(O(Lb^2)\) bit operations, assuming the base is already reduced.
+
+If the second residue becomes \(9\), compatibility fails:
+\[
+2\nmid(9-2)=7.
+\]
+Indeed, the first congruence forces \(x\) even and the second forces \(x\) odd. **The modified system has no integer solutions.**

@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "case": "alg-domain-negative-cycle-scope",
+  "arm": "formalize",
+  "project": "$TMPDIR/math-formalize-live-8x4_qkk0",
+  "command": [
+    "rtk",
+    "proxy",
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "--json",
+    "-C",
+    "$TMPDIR/math-formalize-live-8x4_qkk0",
+    "-o",
+    "$REPO/evals/harness-formalize/f-negative-cycle/answer.txt",
+    "$math-formalize\n\nA directed graph has exactly edges s->a:0, a->a:-1, s->t:7. Bellman-Ford reports a source-reachable negative cycle. Does this prove the s-to-t shortest-walk value is minus infinity? Give the exact target-specific outcome and a justified check.\n\nAnswer the question and machine-check the answer in Lean."
+  ],
+  "lean_files": 1,
+  "cli_version": "codex-cli 0.166.0"
+}

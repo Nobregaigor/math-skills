@@ -1,0 +1,11 @@
+No. The **s-to-t shortest-walk value is 7**. Entering `a` traps the walk there, so every walk from `s` to `t` consists solely of the edge `s → t`.
+
+The target-specific check is whether a source-reachable negative cycle **can also reach `t`**. Here the negative cycle is the loop at `a`, and `a` cannot reach `t`. Equivalently, reverse reachability from `t` gives `{s,t}`, excluding `a`.
+
+Machine-checked in [Target.lean](Target.lean) using Lean 4.35.0 and bundled `Std`:
+
+- Every `s`-to-`t` walk has weight exactly `7`, and one exists.
+- The source-reachable negative cycle exists but cannot reach `t`.
+- Walk weights to `t` are not unbounded below.
+
+`lean Target.lean` passed. No proof holes or custom axioms; dependencies use only standard `propext` and `Quot.sound`.

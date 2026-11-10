@@ -178,8 +178,10 @@ domains with their limits.
   cases have assessed answers. 19 also have Lean proofs checked with
   `--trust=0`: one covers its whole case, the rest cover part of theirs.
 - **Real agents:** live Codex CLI runs showed the workflows being found and
-  chosen from plain requests. Those runs predate the `math` router, which
-  hasn't had a live run yet.
+  chosen from plain requests. Later live runs of `math-formalize` on three
+  algorithm cases produced Lean that recompiles with `--trust=0`, and the
+  answers reported its coverage accurately. Two `math` router runs were
+  also made. These are single runs with one model.
 
 Every result is tied to its recorded evidence. The [evaluation notes](evals/README.md)
 spell out exactly what was checked and what wasn't.

@@ -27,3 +27,6 @@ guides. Paths are relative to the file containing the link.
 If the task would use Lean, Python, or a math library, run the
 [tool check](../math-solve/references/tools.md) first: tell the user what a
 missing tool costs and ask before installing anything.
+
+If no formal proof or executed check ran, say so in one line of the answer,
+so the user knows the result is an informal argument.

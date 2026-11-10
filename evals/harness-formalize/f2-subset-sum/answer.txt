@@ -1,0 +1,80 @@
+The indexed witness is **\(\{2,4\}\)**, using 1-based indices:
+\[
+a_2+a_4=9+20=29.
+\]
+
+**DP and reconstruction.** Let \(D[i,s]\) mean that some subset of indices in \(\{1,\ldots,i\}\) has sum \(s\), for \(0\le s\le T\).
+
+Initialize
+\[
+D[0,0]=\mathrm{true},\qquad D[0,s]=\mathrm{false}\quad(s>0).
+\]
+For \(i\ge1\),
+\[
+D[i,s]=D[i-1,s]\ \lor\
+\bigl(s\ge a_i\land D[i-1,s-a_i]\bigr).
+\]
+
+The reachable sums through target \(29\) are:
+
+| Items considered | Reachable sums |
+|---|---|
+| none | 0 |
+| 6 | 0, 6 |
+| 6, 9 | 0, 6, 9, 15 |
+| 6, 9, 12 | 0, 6, 9, 12, 15, 18, 21, 27 |
+| 6, 9, 12, 20 | 0, 6, 9, 12, 15, 18, 20, 21, 26, 27, 29 |
+
+Return failure if \(D[n,T]\) is false. Otherwise reconstruct:
+
+```text
+s := T
+w := []
+for i := n down to 1:
+    if D[i-1,s]:
+        skip i
+    else:
+        append i to w
+        s := s - a[i]
+return w
+```
+
+For this instance, take index 4, skip 3, take 2, skip 1. The reconstruction order is `[4,2]`.
+
+**Correctness and termination.** Induct on \(i\). The initialization represents exactly the empty subset. Every subset of the first \(i\) indices either excludes \(i\), giving the first recurrence branch, or includes it, leaving a subset of the first \(i-1\) indices with sum \(s-a_i\). Conversely, either branch constructs a valid subset. This proves both soundness and completeness.
+
+During reconstruction, \(D[i,s]\) remains true, and selected values plus \(s\) equal \(T\). If skipping is impossible, the recurrence guarantees the take branch. Each step decreases \(i\), so no index is reused; at row zero, feasibility forces \(s=0\). Filling has finitely many cells, and reconstruction takes at most \(n\) steps.
+
+**One-row storage.** Initialize `B[0] = true`, with other entries false, then:
+
+```text
+for i := 1 to n:
+    for s := T down to a[i]:
+        B[s] := B[s] or B[s-a[i]]
+```
+
+Descending order ensures both operands still describe the previous row: already updated positions are greater than `s`, whereas \(s-a_i<s\). Ascending order can reuse an item: with the single item \(6\), it incorrectly makes \(12\) reachable.
+
+Correct decision bits **do not automatically preserve witness reconstruction**. Mutable predecessor links can later change their meaning. For example, with `[6,3,3]`, overwriting predecessors on every successful update can leave
+\[
+9\xrightarrow{\,3\,}6\xrightarrow{\,3\,}3\xrightarrow{\,3\,}0,
+\]
+repeating index 3. Safe choices include the full table, immutable witness lists with shared tails, or predecessor records written only when a sum first becomes reachable.
+
+**Complexity.** On a word RAM supporting constant-time indexing and arithmetic on relevant indices and sums:
+
+- Full decision table: \(O(n(T+1))\) time and \(O(n(T+1))\) Boolean cells; reconstruction \(O(n)\).
+- One-row decision storage: the same time, \(O(T+1)\) Boolean cells.
+- Witness storage requires additional space; its cost depends on the representation.
+
+For binary input length
+\[
+L=\Theta\!\left(n+\log(T+1)+\sum_i\log(a_i+1)\right),
+\]
+these are **pseudo-polynomial** bounds: numeric \(T\) can be exponential in its encoding length. Input reading also costs \(\Omega(L)\) bit operations. The word-RAM bounds are not automatically bit-operation bounds.
+
+**Lean evidence.** [SubsetSum.lean]($TMPDIR/math-formalize-live-1_7j5989/SubsetSum.lean) passes `rtk proxy lean SubsetSum.lean` using Lean **4.35.0**, bundled `Std`, without Mathlib or proof holes.
+
+It checks general soundness/completeness, subsequence semantics, distinct-index preservation, array tabulation’s agreement with the recurrence, the descending-update invariant, structural termination, the concrete answer, and the counterexamples. The array implementation stores immutable witness lists. Axiom audits show only standard Lean axioms, with no `sorryAx`.
+
+The machine-model complexity bounds remain informal: no RAM/bit-cost semantics was formalized. The file checks table-dimension arithmetic, but does not verify a separate mutable implementation or full-table traceback routine.

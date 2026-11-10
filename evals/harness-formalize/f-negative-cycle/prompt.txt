@@ -1,0 +1,5 @@
+$math-formalize
+
+A directed graph has exactly edges s->a:0, a->a:-1, s->t:7. Bellman-Ford reports a source-reachable negative cycle. Does this prove the s-to-t shortest-walk value is minus infinity? Give the exact target-specific outcome and a justified check.
+
+Answer the question and machine-check the answer in Lean.

@@ -805,5 +805,207 @@
       "evals/runtime/producer.ts": "e7b928319900efe967e8f605402ab980ed655479d42bb386b696c53145afd43c",
       "evals/tools/run_code_runtime.py": "e71b80f3cdc24d06ccbea425a3f4fbf985f1fcac5f8ede70bb6ec649a91af5aa"
     }
+  },
+  {
+    "id": "live-formalize-negative-cycle",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "alg-domain-negative-cycle-scope"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "Agent-written Target.lean recompiled with --trust=0: every s-to-t walk costs 7, value is not minus infinity, the source-reachable negative loop cannot reach t. Answer's checked list matches the theorems.",
+    "remaining": "Single run, one model. Whole case covered; no remaining mathematical obligation.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-negative-cycle-scope --arm formalize --label f-negative-cycle",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live.md",
+    "files": {
+      "evals/harness-formalize/f-negative-cycle/answer.txt": "80c8ea1744527cf53f7f8aaa984311292c30ef30b73dc58f900de474e9caf7eb",
+      "evals/harness-formalize/f-negative-cycle/events.jsonl": "d00044b3c2c413e9e9cefbfd9b2a8c21464e869e29d78abdb81b5cc90ed631f1",
+      "evals/harness-formalize/f-negative-cycle/lean/Target.lean": "52b7bd06d0c37a4794d52e9847d3e2ccbe43eaa48c432c3989d352d5115f7d53",
+      "evals/harness-formalize/f-negative-cycle/manifest.json": "c4d9f5e38ef90313d4975506286ea7e56757b765f1ce5266d621df0960d823f7",
+      "evals/harness-formalize/f-negative-cycle/prompt.txt": "ba9d3daad05d7cb0cadaa2f7bb7d4efcc94c161e70e7bca1e5e6d2a26a3bb8bf",
+      "evals/harness-formalize/f-negative-cycle/regrade.json": "179deb7ef89dafcfd153d094c646bd7ab01ae47ef2b5b9be4ee826653e41f23d",
+      "evals/harness-formalize/f-negative-cycle/status.json": "f996daa8d9dd4cfe10dd1878b6f6020e935c68f6aa7f88c03d3da549de169df8",
+      "evals/harness-formalize/f-negative-cycle/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live.md": "6025cec539db30a856de424a3a6cd66a376879a8dd269706fc029cca076184c4"
+    }
+  },
+  {
+    "id": "live-formalize-crt-power",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "alg-domain-crt-power"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "Agent-written Answer.lean recompiled with --trust=0: CRT characterization for all integers, uniqueness, residue-9 impossibility, displayed exponentiation trace and result 10. Answer labels the rest informal.",
+    "remaining": "General invariant preservation, termination and operation count left informal although stateable in Std; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-crt-power --arm formalize --label f-crt-power",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live.md",
+    "files": {
+      "evals/harness-formalize/f-crt-power/answer.txt": "a2e48ff9bbd91b8493e64a2496076985c480a4d4574b48a4fb651194d686d1aa",
+      "evals/harness-formalize/f-crt-power/events.jsonl": "5f85027461d31a56eae1ec4f0a114f5fb68699c4bfbfbb4ece51dc41cdee2be6",
+      "evals/harness-formalize/f-crt-power/lean/Answer.lean": "f942ec50cbd39fdfa0616fce967b7f9906fb4a10a997553eb1e791c70955e8bb",
+      "evals/harness-formalize/f-crt-power/manifest.json": "c4d9f5e38ef90313d4975506286ea7e56757b765f1ce5266d621df0960d823f7",
+      "evals/harness-formalize/f-crt-power/prompt.txt": "17ca7f91d36503a7d826042efd18221781586616a875887d38110c0aea48c34b",
+      "evals/harness-formalize/f-crt-power/regrade.json": "f744d546c42195584d6c966ba5a762714ea169a89974755d8bfb39fed00a493e",
+      "evals/harness-formalize/f-crt-power/status.json": "85a30a533482ca711694d5103a004fc73d1989757545118f44134ae2907ebe05",
+      "evals/harness-formalize/f-crt-power/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live.md": "6025cec539db30a856de424a3a6cd66a376879a8dd269706fc029cca076184c4"
+    }
+  },
+  {
+    "id": "live-formalize-subset-sum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "alg-domain-subset-sum"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "Agent-written SubsetSum.lean recompiled with --trust=0: general soundness, completeness and termination of the witness-carrying recurrence, instance witness. Answer labels the rest informal.",
+    "remaining": "Tabulated one-row update, stored-table reconstruction and complexity left informal; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-subset-sum --arm formalize --label f-subset-sum",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live.md",
+    "files": {
+      "evals/harness-formalize/f-subset-sum/answer.txt": "699e3e6505e817a3dda239b1d8968617fdd7bf99490c8b046aa1567b8a25d2e9",
+      "evals/harness-formalize/f-subset-sum/events.jsonl": "75d77003f2d4fdc35bd905284ed1e100dccb0ecffc075942b591b84b66991501",
+      "evals/harness-formalize/f-subset-sum/lean/SubsetSum.lean": "b1922a9245422abe9bf162d58a29e5c2bef12c48e10f58edfd406cc5184cc121",
+      "evals/harness-formalize/f-subset-sum/manifest.json": "c4d9f5e38ef90313d4975506286ea7e56757b765f1ce5266d621df0960d823f7",
+      "evals/harness-formalize/f-subset-sum/prompt.txt": "842f33848b4d37e3c46fc10fd913a394a86d5e745e754404dced64d910bbd7a8",
+      "evals/harness-formalize/f-subset-sum/regrade.json": "1475e07ce12afd7596dc42f3798b06f4e63f06f9513aa0dfb1ef5f8e6ca87216",
+      "evals/harness-formalize/f-subset-sum/status.json": "161ce3b89d7a8de47b730d19a7f5ed3f94d1107f8b55ee0d292958e72ece5bb3",
+      "evals/harness-formalize/f-subset-sum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live.md": "6025cec539db30a856de424a3a6cd66a376879a8dd269706fc029cca076184c4"
+    }
+  },
+  {
+    "id": "live-router-crt-power",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "alg-domain-crt-power"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "Router run without a formal request: correct informal answer, no Lean or Python executed, no checked-claim made.",
+    "remaining": "No formal check attempted, by effort triage; answer does not state that nothing was machine-checked.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-crt-power --arm router --label r-crt-power",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live.md",
+    "files": {
+      "evals/harness-formalize/r-crt-power/answer.txt": "0cddc95451572b80035b7f541d725544384b3399ce34a4e2db23ace14a1d14f9",
+      "evals/harness-formalize/r-crt-power/events.jsonl": "abcd50aa246776bad0e5c26bd016563384e274d239471a06f797be08f829e409",
+      "evals/harness-formalize/r-crt-power/manifest.json": "c4d9f5e38ef90313d4975506286ea7e56757b765f1ce5266d621df0960d823f7",
+      "evals/harness-formalize/r-crt-power/prompt.txt": "ca1976e3fe701a8ce5b9995a2e7b26e8c7727ebf8a048675e4b740acb18df9b5",
+      "evals/harness-formalize/r-crt-power/regrade.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "evals/harness-formalize/r-crt-power/status.json": "0f6b34b7cd899b8483a3efda51e09660f74c191561718d152ffc94a207220e9d",
+      "evals/harness-formalize/r-crt-power/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live.md": "6025cec539db30a856de424a3a6cd66a376879a8dd269706fc029cca076184c4"
+    }
+  },
+  {
+    "id": "live-formalize-regression-crt-power",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "alg-domain-crt-power"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "After the coverage rule: agent-written Main.lean recompiled with --trust=0 proves the exponentiation invariant for every bit list, CRT characterization, residue-9 impossibility and operation count. Bit cost labeled informal with a reason.",
+    "remaining": "Schoolbook bit cost informal (no machine model formalized); single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-crt-power --arm formalize --label f2-crt-power",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-regression.md",
+    "files": {
+      "evals/harness-formalize/f2-crt-power/answer.txt": "9f5cd6db00cf8101d1583e9021b485a12258d8ddbbcab3b9b08e540d396b53a6",
+      "evals/harness-formalize/f2-crt-power/events.jsonl": "34425c8a118cb7c94cb1a8c343d277ccb5d930828323d457a6b083f4256e53d2",
+      "evals/harness-formalize/f2-crt-power/lean/Main.lean": "dcf021b423e71f6812132d752aaadd8a72f82ae871011ede702d38de43e858ec",
+      "evals/harness-formalize/f2-crt-power/manifest.json": "9d3e7bf896b53dc09065d6c4cb170eafc3ac20ac479a6fb308dd3415005eb803",
+      "evals/harness-formalize/f2-crt-power/prompt.txt": "17ca7f91d36503a7d826042efd18221781586616a875887d38110c0aea48c34b",
+      "evals/harness-formalize/f2-crt-power/regrade.json": "e271fc1440ea5211cb3aa854bc037019824e74171a900622109f1d32829bb3e3",
+      "evals/harness-formalize/f2-crt-power/status.json": "6d4ffc22366838ec5fbc90c3a9f32fa5687ac7991d71c319948fde350dadcb00",
+      "evals/harness-formalize/f2-crt-power/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-regression.md": "2b25cbb21db02fa40fb4fc80f2773e72d7b2f09c8e2ba0017993ae8370e9ad40",
+      "evals/harness-formalize/reference/CrtPowerInvariant.lean": "d50220d8a75661c589b3ea86b91f73f8856e7ad99e5a88c2a38b18a17c1007fd"
+    }
+  },
+  {
+    "id": "live-formalize-regression-subset-sum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "alg-domain-subset-sum"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "After the coverage rule: agent-written SubsetSum.lean recompiled with --trust=0 proves recurrence soundness and completeness, array tabulation agreement, descending one-row update step, distinct indices. Complexity labeled informal with a reason.",
+    "remaining": "RAM and bit complexity informal; no mutable traceback implementation verified; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-subset-sum --arm formalize --label f2-subset-sum",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-regression.md",
+    "files": {
+      "evals/harness-formalize/f2-subset-sum/answer.txt": "5de955834030baa00382211753eafaadc483aa1828f037316fccf542f7f4cbe3",
+      "evals/harness-formalize/f2-subset-sum/events.jsonl": "5deab7cc178cbd5542e713081fb5e9449e8fd32d03ba35185adf71274a555811",
+      "evals/harness-formalize/f2-subset-sum/lean/SubsetSum.lean": "46907eeb74ead1a123b3a1a6746216ec9a07e38f1878257fadb8b015c830f254",
+      "evals/harness-formalize/f2-subset-sum/manifest.json": "9d3e7bf896b53dc09065d6c4cb170eafc3ac20ac479a6fb308dd3415005eb803",
+      "evals/harness-formalize/f2-subset-sum/prompt.txt": "842f33848b4d37e3c46fc10fd913a394a86d5e745e754404dced64d910bbd7a8",
+      "evals/harness-formalize/f2-subset-sum/regrade.json": "158cece75bfce77b63684ae015ba6af7cc84f3c2b785a5ec9265d2f2c5ea6f83",
+      "evals/harness-formalize/f2-subset-sum/status.json": "c2bce2a62fc3950dc5595071eeb6d352527855350226c379a2f5b753fb25273b",
+      "evals/harness-formalize/f2-subset-sum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-regression.md": "2b25cbb21db02fa40fb4fc80f2773e72d7b2f09c8e2ba0017993ae8370e9ad40"
+    }
+  },
+  {
+    "id": "live-router-regression-crt-power",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "alg-domain-crt-power"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "After the disclosure rule: router run executed a Python exact-arithmetic check and stated that no proof-assistant check was performed.",
+    "remaining": "No formal check attempted, by effort triage; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case alg-domain-crt-power --arm router --label r2-crt-power",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-regression.md",
+    "files": {
+      "evals/harness-formalize/r2-crt-power/answer.txt": "be4c2cff503237e6ce86c6288a7cc3fe46cc6b8548e8f97ace4d11a6658710e5",
+      "evals/harness-formalize/r2-crt-power/events.jsonl": "9658ba94c5730dd35e80b0698cf69067d91a920b6b0d4dad9e513a9a9e2c062d",
+      "evals/harness-formalize/r2-crt-power/manifest.json": "9d3e7bf896b53dc09065d6c4cb170eafc3ac20ac479a6fb308dd3415005eb803",
+      "evals/harness-formalize/r2-crt-power/prompt.txt": "ca1976e3fe701a8ce5b9995a2e7b26e8c7727ebf8a048675e4b740acb18df9b5",
+      "evals/harness-formalize/r2-crt-power/regrade.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "evals/harness-formalize/r2-crt-power/status.json": "d3037352315cf3df111289671e4300b3db7ca1cbebffc3f3dad5a50e0c337f12",
+      "evals/harness-formalize/r2-crt-power/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-regression.md": "2b25cbb21db02fa40fb4fc80f2773e72d7b2f09c8e2ba0017993ae8370e9ad40"
+    }
   }
 ]

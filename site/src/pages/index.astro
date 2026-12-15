@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Mosaic from '../components/Mosaic.astro';
 import Mark from '../components/Mark.astro';
 import Install from '../components/Install.astro';
+import SiteNav from '../components/SiteNav.astro';
 import RouterGraph from '../components/RouterGraph.astro';
 import WorkflowDeck from '../components/WorkflowDeck.astro';
 import { REPO, workflows, marks, asks, numbers, MOSAIC, sessionLines } from '../data';
@@ -12,16 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   title="math-skills: careful mathematical reasoning for your coding agent"
   description="Open-source skills that help Claude Code, Codex, Cursor and Copilot prove, compute, design algorithms and check claims in Lean, marking what was proved.">
   <header class="hero">
-    <nav class="nav" aria-label="Primary">
-      <a class="brand" href={base}><Mosaic cols={2} rows={2} size={14} palette={['yellow', 'coral', 'mint', 'pink']} seed={11} group />math-skills</a>
-      <ul>
-        <li><a href="#session">See it answer</a></li>
-        <li><a href="#evidence">Evidence</a></li>
-        <li><a href="#workflows">Workflows</a></li>
-        <li><a href="#lean">Lean</a></li>
-        <li><a class="gh" href={REPO}><svg aria-hidden="true"><use href="#i-github" /></svg>GitHub</a></li>
-      </ul>
-    </nav>
+    <SiteNav />
     <div class="hero-grid">
       <div>
         <h1>Math your agent can <em>show its work</em> on.</h1>

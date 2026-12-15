@@ -1,6 +1,6 @@
 ---
 name: math-skills
-description: Careful mathematical reasoning for your coding agent.
+description: Math skills for coding agents: proofs, algorithms, and computation, with every claim marked proved, computed, machine-checked, or open.
 colors:
   violet-900: "#22105e"
   violet-700: "#3d1fb0"

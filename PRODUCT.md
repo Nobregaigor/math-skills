@@ -51,7 +51,9 @@ Every answer states what was actually established (proved, computed, machine-che
 
 ## Brand Commitments
 
-- Name: **math-skills**. Tagline in use: "Careful mathematical reasoning for your coding agent."
+- Name: **math-skills**.
+- Headline (site hero, README): "Math your agent can show its work on."
+- One-line description, used everywhere else (README subtitle, page meta, GitHub About, plugin manifests, citation): "Math skills for coding agents: proofs, algorithms, and computation, with every claim marked proved, computed, machine-checked, or open." The page and citation title is "math-skills: proofs, algorithms, and computation for coding agents". The earlier tagline "Careful mathematical reasoning for your coding agent." is retired.
 - Plugin icon: `.claude-plugin/icon.png`.
 - Voice: plain, direct, honest about limits; persuasive in service of installs, never by overstating results.
 - Style references the user named for later visual work (not yet expanded into a direction): Tines (intelligent workflow platform), Ethiack (autonomous ethical hacking), Zaro (AI transformation in a box).

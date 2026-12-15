@@ -9,7 +9,7 @@
     {
       "name": "math-skills",
       "source": "./",
-      "description": "Mathematical reasoning for coding agents: proofs, algorithms, computation, formalization, software verification, and plain-language explanation.",
+      "description": "Math skills for coding agents: proofs, algorithms, and computation, with every claim marked proved, computed, machine-checked, or open.",
       "category": "productivity"
     }
   ]

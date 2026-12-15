@@ -6,9 +6,9 @@
 
 **Math your agent can show its work on.**
 
-Careful mathematical reasoning for your coding agent. Ask in plain language;
-one router picks the workflow, and every answer says what was proved,
-computed, machine-checked, or left open. Nothing is quietly upgraded.
+Math skills for coding agents: proofs, algorithms, and computation, with
+every claim marked proved, computed, machine-checked, or open. Ask in plain
+language; one router picks the workflow. Nothing is quietly upgraded.
 
 Works with Claude Code, Codex, Copilot, Cursor, and dozens of other agents.
 Free and MIT licensed.
@@ -247,7 +247,7 @@ BibTeX, or copy this:
 ```bibtex
 @software{nobrega_math_skills_2026,
   author  = {Nobrega, Igor A. P.},
-  title   = {math-skills: careful mathematical reasoning for coding agents},
+  title   = {math-skills: proofs, algorithms, and computation for coding agents},
   year    = {2026},
   version = {1.0.0},
   url     = {https://github.com/Nobregaigor/math-skills},

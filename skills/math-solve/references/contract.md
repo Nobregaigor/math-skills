@@ -63,9 +63,27 @@ reason it stays open. Report the audit in the answer as a short list, the
 **Depends on** list, using four words: *proved* (an informal deductive
 argument), *checked* (Certified or Formally checked), *observed*, and *open*
 (Conjectured or Unresolved). A refuted step is not a dependency; it changes
-the claim. Call the
-result complete only when every obligation is listed and none is open;
-otherwise name the open ones.
+the claim.
+
+The audit is a work list, not a report. Each *open* line is your next task,
+and so is each *proved* line that is load-bearing, not basic, and expressible
+in Lean when Lean is installed. Close it by proof, check, or computation, then
+audit again, since closing one step can expose others. Repeat until no such
+line remains. A line may stay open only when it is blocked, with the reason
+named on the line:
+
+- it needs information or a decision that only the user has;
+- it needs a tool the user declined, or one that cannot be installed here
+  after asking;
+- it stayed unresolved after [route exploration](#route-exploration);
+- the user placed it outside the requested scope.
+
+A *proved* line that Lean could check, but cannot because a tool is blocked,
+stays *proved*, with the blocked check named on that line.
+
+Call the result complete only when no line is open. Assume the user cannot
+close a gap themselves: lead with the result and how far it can be trusted,
+and explain each blocked line in plain words, with what would unblock it.
 
 ## Verification scope
 

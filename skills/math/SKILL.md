@@ -38,5 +38,9 @@ so the user knows the result is an informal argument.
 End a Standard or Hard answer with a **Depends on** list from the
 [dependency audit](../math-solve/references/contract.md#dependency-audit): one line per step the conclusion
 needs, including steps the question did not mention and bridges the argument
-uses without stating, each marked proved, checked, observed, or open. Call
-the result complete only when no line is open.
+uses without stating, each marked proved, checked, observed, or open. The
+list is a work list: close each open line, and each non-basic proved line
+that Lean could check, then audit again. Leave a line open only when it is
+blocked (it needs the user's input or a declined tool, or failed route
+exploration), and say why in plain words. Call the result complete only when
+no line is open.

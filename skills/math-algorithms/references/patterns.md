@@ -34,6 +34,31 @@ Matroid structure is a strong reason a weighted greedy method works; verify
 the required independence and exchange axioms rather than inferring them
 from a resemblance to a known example.
 
+## Data structures by operation mix
+
+List the operations the algorithm performs and how often, then pick the
+structure whose guarantees cover that mix. The kind of guarantee matters as
+much as the bound.
+
+| Needed operations | Structure | Guarantee and its condition |
+| --- | --- | --- |
+| Index, append | Dynamic array | `O(1)` index; append `O(1)` amortized; insert or delete elsewhere `O(n)` |
+| Push and pop at both ends | Deque or ring buffer | `O(1)`, amortized when it grows |
+| Insert, delete, exact lookup | Hash table | `O(1)` expected under its hashing assumption; `O(n)` worst case; no ordering |
+| Ordered iteration, predecessor, range queries | Balanced search tree, skip list, or B-tree | `O(log n)` per operation; a skip list's bound is expected |
+| Repeated minimum extraction | Binary heap | Insert and extract-min `O(log n)`, build `O(n)`; no search, and decrease-key needs a handle |
+| Merge sets, test same set | Union-find with rank and path compression | `O(alpha(n))` amortized per operation; no splitting |
+| Range sum, static data | Prefix sums | `O(n)` build, `O(1)` query; an update costs `O(n)` |
+| Range query with point updates | Fenwick or segment tree | `O(log n)` each; the combining operation must be associative, and a Fenwick tree also needs inverses for range queries |
+| Lookup by string prefix | Trie | `O(key length)` per operation; memory grows with total key length |
+| Approximate membership | Bloom filter | No false negatives; a false-positive rate set by size and hash count; no deletion |
+
+A static sorted array with binary search often replaces a tree when updates
+are rare: same `O(log n)` lookup, less memory, better locality. Worst-case,
+expected, and amortized bounds are different promises: an amortized or
+expected structure can still stall one operation, which matters under a
+per-request latency limit or an adversary choosing the keys.
+
 ## Divide and conquer, algebraic transforms
 
 Prove the split covers the problem and that recombination is correct.

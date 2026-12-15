@@ -44,6 +44,10 @@ duplicates, disconnected components, ties, boundary budgets, singular inputs,
 and invalid encodings as relevant. Differential tests against an independent
 small oracle can expose an error; sharing the same recurrence is weaker
 evidence than an independently derived reference.
+[Implementation hazards](../references/implementation-hazards.md) lists the
+defects a correct proof does not exclude and a test recipe for them:
+exhaustive small inputs, a seeded differential test, oracle-free properties,
+adversarial inputs, and a scaling check.
 
 ## Use a checker when discovery is expensive
 

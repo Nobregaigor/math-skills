@@ -77,9 +77,12 @@ it does not by itself establish polynomial-time solvability.
 
 ## Report the established guarantee
 
-Give the formula, regime, cost model, and argument. Benchmarks can assess
+Give the formula, regime, cost model, and argument. Evaluate the formula at
+the largest stated input size, in operations and in bytes, so the bound reads
+as a number the user can compare with a budget. Benchmarks can assess
 constant factors and implementation behavior; they do not prove asymptotic
-bounds. Use [experiments](../../math-compute/methods/experiment.md) for them.
+bounds. A [scaling check](../references/implementation-hazards.md#test-what-the-proof-does-not-cover)
+at doubled sizes can expose an implementation that misses its claimed bound. Use [experiments](../../math-compute/methods/experiment.md) for them.
 Use [proof construction](../../math-prove/methods/construct.md) for a missing
 analytic or combinatorial lemma, then return to this method.
 For profiling, source-to-cost correspondence, or validating an implementation

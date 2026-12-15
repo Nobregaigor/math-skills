@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True  # keep __pycache__ out of the shipped skills bundle
 sys.path.insert(0, str(ROOT / "skills/math-formalize/assets"))
 from audit_lean import audit  # noqa: E402
 

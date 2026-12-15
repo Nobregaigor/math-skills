@@ -32,6 +32,7 @@ Choose the branch that addresses the current obstacle:
 | A suspected false claim or missing hypothesis | [counterexample search](methods/counterexample.md) |
 | An external theorem or unfamiliar mathematical interface | [literature search](methods/literature.md) |
 | An existing argument or result to assess | [review](methods/review.md) |
+| A claim too large for one argument, or a direct attempt that failed twice | [decomposition](methods/decompose.md) |
 | A finished result that a non-expert must understand | [math-explain](../math-explain/SKILL.md) |
 
 ## Navigate the hierarchy and graph

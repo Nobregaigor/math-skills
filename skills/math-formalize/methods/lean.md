@@ -45,7 +45,9 @@ inputs, construct witnesses, expose a useful equation, select an induction
 object, or prove a semantic helper. Match induction hypotheses to recursive
 states; generalize changing accumulators and indices when necessary.
 
-When a proof splits into helper lemmas, gate the split before proving them:
+When a proof splits into helper lemmas, gate the split before proving them.
+[Decomposition](../../math-solve/methods/decompose.md) says when and where to
+cut and has a compiled example of these gates:
 
 1. **Entailment:** state the lemmas with `sorry` bodies and prove the parent
    from them first; the parent proof should use each lemma.

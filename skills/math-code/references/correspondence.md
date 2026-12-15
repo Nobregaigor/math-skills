@@ -43,6 +43,48 @@ Record the file, command, `#print axioms` output, and the model-to-source
 mapping. A `sorry`, custom axiom, or unchecked file prevents a formally checked
 status. Model fidelity is the implementation-to-model connection above and keeps its own status.
 
+## Decompose with contracts
+
+A system property too large to verify at once splits the same way a theorem
+does; [decomposition](../../math-solve/methods/decompose.md) gives the gates.
+A contract is a lemma statement: what a part assumes and what it guarantees.
+
+| Mathematics | Software | Engineered system |
+| --- | --- | --- |
+| Lemma statement | Function contract: precondition and postcondition | Component specification |
+| Assembly proof | Caller verified against callee contracts only | System property from component guarantees |
+| Strengthened induction hypothesis | Loop or representation invariant | Conserved quantity or stability margin |
+| Chain of reductions | Refinement from specification to implementation | Requirements flow-down |
+| Bound split by the triangle inequality | Error budget per module | Tolerance budget per subsystem |
+
+Obligations specific to this setting:
+
+- **Assembly first.** Show the system property from the contracts alone,
+  before verifying any part. A caller that relies on behavior outside the
+  callee's contract has no proof, even when the current implementation
+  happens to behave that way.
+- **Every precondition is discharged.** At each call site, the caller's
+  state implies the callee's precondition. An unchecked precondition is the
+  software form of applying a lemma outside its hypotheses.
+- **Frame.** A contract says what a part may change. State that separately,
+  or guarantees about untouched state cannot be carried across the call.
+- **No circular assumptions.** If A guarantees `G_A` assuming `G_B`, and B
+  guarantees `G_B` assuming `G_A`, nothing is proved. Order the parts, or
+  induct on time: each guarantee at step `t+1` may assume the others only up
+  to step `t`.
+- **Budgets add up.** For a quantitative property, give each part a share
+  and check the combination rule, for example
+  `|total error| ≤ |model| + |discretization| + |rounding|`, and that the
+  shares sum within the requirement. Check the rule: errors that pass
+  through an amplifying stage multiply by its gain and do not simply add.
+- **Refute each contract.** Run the part on boundary inputs against its
+  stated guarantee before proving it, as in
+  [check the reasoning](#check-the-reasoning).
+
+A part verified against its contract stays verified when another part is
+replaced by one meeting the same contract. That reuse is the main return on
+writing contracts down.
+
 ## Select an approach
 
 | Approach | Use when | Remaining obligations |

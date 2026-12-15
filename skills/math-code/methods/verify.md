@@ -23,6 +23,10 @@ for transitions and interference, and [numerical behavior](../references/numeric
 for approximation or rounding. A resource bound also needs a
 [resource model](../references/resource-models.md).
 
+For a property that spans several functions, modules, or components,
+[decompose with contracts](../references/correspondence.md#decompose-with-contracts)
+and verify each part against its own contract.
+
 For an individual result, use [certificates](../../math-algorithms/references/certificates.md).
 Establish acceptance soundness and bind the exact input, answer, and certificate
 through parsing and checking. A successful case does not establish producer

@@ -21,16 +21,28 @@ class VerificationTests(unittest.TestCase):
         self.report.write_text("## proof-check\nExact subclaim and remaining scope.\n")
         self.proof = self.root / "evals/Proof.lean"
         self.proof.write_text("example : True := True.intro\n")
-        self.row = dict(id="proof-check", kind="lean", result="pass", scope="partial-case",
-                        case_ids=["case-test"], entries=["math-prove"], checked="One exact lemma",
-                        remaining="The general case", tool="Lean", command="lean Proof.lean", exit_code=0,
-                        report="evals/runs/check.md", files={})
+        self.row = dict(
+            id="proof-check",
+            kind="lean",
+            result="pass",
+            scope="partial-case",
+            case_ids=["case-test"],
+            entries=["math-prove"],
+            checked="One exact lemma",
+            remaining="The general case",
+            tool="Lean",
+            command="lean Proof.lean",
+            exit_code=0,
+            report="evals/runs/check.md",
+            files={},
+        )
         self.cases = [{"id": "case-test"}]
 
     def save(self, evidence=None):
         evidence = evidence or [self.report, self.proof]
-        self.row["files"] = {str(p.relative_to(self.root)): hashlib.sha256(p.read_bytes()).hexdigest()
-                             for p in evidence}
+        self.row["files"] = {
+            str(p.relative_to(self.root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in evidence
+        }
         ledger = self.root / "evals/results/verification-results.json"
         ledger.parent.mkdir(exist_ok=True)
         ledger.write_text(json.dumps([self.row]))
@@ -43,9 +55,11 @@ class VerificationTests(unittest.TestCase):
             verification_records(self.root, self.cases)
 
     def test_case_scope_and_failed_exit_cannot_masquerade_as_pass(self):
-        for field, value, error in (("case_ids", ["invented"], "scope/cases"),
-                                    ("scope", "entry-smoke", "scope/cases"),
-                                    ("exit_code", 1, "failed exit")):
+        for field, value, error in (
+            ("case_ids", ["invented"], "scope/cases"),
+            ("scope", "entry-smoke", "scope/cases"),
+            ("exit_code", 1, "failed exit"),
+        ):
             original = self.row[field]
             self.row[field] = value
             self.save()
@@ -56,8 +70,7 @@ class VerificationTests(unittest.TestCase):
     def test_harness_requires_native_completed_trace(self):
         trace = self.root / "evals/trace.jsonl"
         self.row.update(kind="harness", scope="entry-smoke")
-        for content, valid in (("", False), ('{"type":"turn.failed"}\n', False),
-                               ('{"type":"turn.completed"}\n', True)):
+        for content, valid in (("", False), ('{"type":"turn.failed"}\n', False), ('{"type":"turn.completed"}\n', True)):
             trace.write_text(content)
             self.save([self.report, trace])
             if valid:
@@ -75,8 +88,11 @@ class VerificationTests(unittest.TestCase):
     def test_runtime_checks_bind_sources_and_expected_rejections(self):
         log = self.root / "evals/runtime.json"
         self.row.update(kind="runtime", scope="fixture-integration", execution_log="evals/runtime.json")
-        data = {"result": "pass", "commands": [{"exit_code": 1, "expected_exit_code": 1}],
-                "source_sha256": {"evals/Proof.lean": hashlib.sha256(self.proof.read_bytes()).hexdigest()}}
+        data = {
+            "result": "pass",
+            "commands": [{"exit_code": 1, "expected_exit_code": 1}],
+            "source_sha256": {"evals/Proof.lean": hashlib.sha256(self.proof.read_bytes()).hexdigest()},
+        }
         log.write_text(json.dumps(data))
         self.save([self.report, self.proof, log])
         self.assertEqual(verification_records(self.root, self.cases)[0]["scope"], "fixture-integration")

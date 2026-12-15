@@ -14,9 +14,17 @@ import re
 from collections import Counter
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
-ENTRIES = {"math", "math-solve", "math-prove", "math-algorithms", "math-compute", "math-formalize", "math-code", "math-explain"}
+ENTRIES = {
+    "math",
+    "math-solve",
+    "math-prove",
+    "math-algorithms",
+    "math-compute",
+    "math-formalize",
+    "math-code",
+    "math-explain",
+}
 LINK = re.compile(r"\[[^\]]*\]\(([^\s)]+)\)")
 
 # These mappings describe retained workflow guidance, not full domain migration.
@@ -85,8 +93,11 @@ def verification_records(root: Path, cases: list[dict]) -> list[dict]:
         seen.add(identity)
         if row["kind"] not in {"lean", "harness", "runtime"} or row["result"] not in {"pass", "fail", "inconclusive"}:
             raise ValueError(f"invalid verification kind/result: {identity}")
-        scopes = {"lean": {"full-case", "partial-case"}, "harness": {"entry-smoke"},
-                  "runtime": {"fixture-integration"}}[row["kind"]]
+        scopes = {
+            "lean": {"full-case", "partial-case"},
+            "harness": {"entry-smoke"},
+            "runtime": {"fixture-integration"},
+        }[row["kind"]]
         if row["scope"] not in scopes or not set(row["case_ids"]) <= known_cases:
             raise ValueError(f"invalid verification scope/cases: {identity}")
         if not row["entries"] or not set(row["entries"]) <= ENTRIES:
@@ -114,8 +125,13 @@ def verification_records(root: Path, cases: list[dict]) -> list[dict]:
             if hashlib.sha256(artifact.read_bytes()).hexdigest() != digest:
                 raise ValueError(f"verification evidence digest mismatch: {name}")
         if row["kind"] == "harness" and row["result"] == "pass":
-            events = [json.loads(line) for name in row["files"] if name.endswith(".jsonl")
-                      for line in local_file(root, name).read_text(encoding="utf-8").splitlines() if line.strip()]
+            events = [
+                json.loads(line)
+                for name in row["files"]
+                if name.endswith(".jsonl")
+                for line in local_file(root, name).read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
             kinds = {event.get("type") for event in events}
             if "turn.completed" not in kinds or kinds & {"turn.failed", "error"}:
                 raise ValueError(f"harness verification has no successful turn: {identity}")
@@ -124,8 +140,11 @@ def verification_records(root: Path, cases: list[dict]) -> list[dict]:
             if log_name not in row["files"]:
                 raise ValueError(f"runtime execution log is not digest-bound: {identity}")
             log = read_json(local_file(root, log_name))
-            if row["result"] == "pass" and (log.get("result") != "pass" or not log.get("commands") or
-                    any(command["exit_code"] != command["expected_exit_code"] for command in log["commands"])):
+            if row["result"] == "pass" and (
+                log.get("result") != "pass"
+                or not log.get("commands")
+                or any(command["exit_code"] != command["expected_exit_code"] for command in log["commands"])
+            ):
                 raise ValueError(f"runtime verification lacks successful checks: {identity}")
             if not log.get("source_sha256"):
                 raise ValueError(f"runtime verification lacks source identity: {identity}")
@@ -135,7 +154,9 @@ def verification_records(root: Path, cases: list[dict]) -> list[dict]:
     return rows
 
 
-def validate_records(root: Path, domains: list[dict], cases: list[dict], results: list[dict], evidence: list[dict] | None = None) -> None:
+def validate_records(
+    root: Path, domains: list[dict], cases: list[dict], results: list[dict], evidence: list[dict] | None = None
+) -> None:
     sources = read_json(root / "docs/coverage/inputs/source-inventory.json")["skills"]
     known = {(r["snapshot"], Path(r["path"]).parent.name): Path(r["path"]).parent for r in sources}
     if evidence is None:
@@ -161,9 +182,11 @@ def validate_records(root: Path, domains: list[dict], cases: list[dict], results
         expected = (root / "skills" / row["entry"]).resolve()
         if method.parent != expected / "methods" or reference.parent != expected / "references":
             raise ValueError(f"invalid hierarchy: {row['id']}")
-        links = {(method.parent / value.split("#")[0]).resolve()
-                 for value in LINK.findall(method.read_text(encoding="utf-8"))
-                 if not value.startswith(("https:", "http:", "#"))}
+        links = {
+            (method.parent / value.split("#")[0]).resolve()
+            for value in LINK.findall(method.read_text(encoding="utf-8"))
+            if not value.startswith(("https:", "http:", "#"))
+        }
         if reference.resolve() not in links:
             raise ValueError(f"method does not directly select reference: {row['id']}")
         if not row["sources"] or not row["evaluations"]:
@@ -192,7 +215,7 @@ def validate_records(root: Path, domains: list[dict], cases: list[dict], results
             raise ValueError(f"result artifact digest mismatch: {result['case_id']}")
         text = artifact.read_text(encoding="utf-8")
         section = re.search(r"^## " + re.escape(result["case_id"]) + r"\s*$", text, re.M)
-        if section is None or not text[section.end():].split("\n## ", 1)[0].strip():
+        if section is None or not text[section.end() :].split("\n## ", 1)[0].strip():
             raise ValueError(f"result artifact has no case response: {result['case_id']}")
         if not result["verification"].strip():
             raise ValueError(f"missing verification mode: {result['case_id']}")
@@ -206,7 +229,9 @@ def source_coverage(root: Path, domains: list[dict]) -> list[dict]:
     for original in read_json(root / "docs/coverage/inputs/source-inventory.json")["skills"]:
         collection, path = original["snapshot"], original["path"]
         skill = Path(path).parent.name
-        matches = [d for d in domains if any(s["collection"] == collection and s["skill"] == skill for s in d["sources"])]
+        matches = [
+            d for d in domains if any(s["collection"] == collection and s["skill"] == skill for s in d["sources"])
+        ]
         targets = sorted({d["reference"] for d in matches})
         if matches:
             disposition, note = "scoped-domain", "Specific methods retained; see each domain row for limits."
@@ -215,11 +240,23 @@ def source_coverage(root: Path, domains: list[dict]) -> list[dict]:
         else:
             targets = [p for p, names in WORKFLOWS.items() if skill in names.split()]
             disposition = "workflow" if targets else "gap"
-            note = "Shared workflow retained; not a dedicated domain implementation." if targets else "No specific migrated method is claimed."
+            note = (
+                "Shared workflow retained; not a dedicated domain implementation."
+                if targets
+                else "No specific migrated method is claimed."
+            )
         for target in targets:
             local_file(root, target)
-        output.append({"collection": collection, "source": path, "source_sha256": original["sha256"],
-                       "disposition": disposition, "guides": targets, "note": note})
+        output.append(
+            {
+                "collection": collection,
+                "source": path,
+                "source_sha256": original["sha256"],
+                "disposition": disposition,
+                "guides": targets,
+                "note": note,
+            }
+        )
     return output
 
 
@@ -231,37 +268,90 @@ def outputs(root: Path, domains: list[dict], cases: list[dict], results: list[di
     source_rows = source_coverage(root, domains)
     result_map = {r["case_id"]: r for r in results}
     verifications = verification_records(root, cases)
+
     def verification_cell(kind: str, case_ids: list[str], entry: str) -> str:
-        selected = [v for v in verifications if v["kind"] == kind and
-                    (bool(set(v["case_ids"]) & set(case_ids)) if kind == "lean" else entry in v["entries"])]
-        return "; ".join(f"[{v['id']}](../../{v['report']}#{v['id']}): {v['result']}, {v['scope']} — {v['checked']}"
-                         for v in selected) or "Not checked"
-    lines = ["# Domain coverage matrix", "", "Generated by `python3 scripts/build_coverage.py` from the authored `inputs/domain-*.json` records.", "",
-             "A scoped guide is implemented guidance, not validation of an entire field. A prepared prompt is not a completed evaluation.", "",
-             f"{len(ENTRIES)} installed entries (only math is implicitly discoverable in Codex); {len(domains)} expanded domain leaves; {len(cases)} evaluation cases prepared; {len(results)} cases have recorded results.", "",
-             f"Supplemental evidence: {sum(v['kind'] == 'lean' for v in verifications)} scoped Lean records; {sum(v['kind'] == 'harness' for v in verifications)} live entry runs; {sum(v['kind'] == 'runtime' for v in verifications)} runtime integration records. Unchecked and partial obligations remain explicit.", "",
-             "Lean subclaims retain their exact scope; a passing partial check does not formally close the original case. Live entry smoke tests establish the observed entry behavior, not every domain below it.", "",
-             "| Domain | Direct method → leaf | Implemented scope | Evaluation evidence | Lean evidence | Live entry evidence | Remaining scope |", "| --- | --- | --- | --- | --- | --- | --- |"]
+        selected = [
+            v
+            for v in verifications
+            if v["kind"] == kind
+            and (bool(set(v["case_ids"]) & set(case_ids)) if kind == "lean" else entry in v["entries"])
+        ]
+        return (
+            "; ".join(
+                f"[{v['id']}](../../{v['report']}#{v['id']}): {v['result']}, {v['scope']} — {v['checked']}"
+                for v in selected
+            )
+            or "Not checked"
+        )
+
+    lines = [
+        "# Domain coverage matrix",
+        "",
+        "Generated by `python3 scripts/build_coverage.py` from the authored `inputs/domain-*.json` records.",
+        "",
+        "A scoped guide is implemented guidance, not validation of an entire field. A prepared prompt is not a completed evaluation.",
+        "",
+        f"{len(ENTRIES)} installed entries (only math is implicitly discoverable in Codex); {len(domains)} expanded domain leaves; {len(cases)} evaluation cases prepared; {len(results)} cases have recorded results.",
+        "",
+        f"Supplemental evidence: {sum(v['kind'] == 'lean' for v in verifications)} scoped Lean records; {sum(v['kind'] == 'harness' for v in verifications)} live entry runs; {sum(v['kind'] == 'runtime' for v in verifications)} runtime integration records. Unchecked and partial obligations remain explicit.",
+        "",
+        "Lean subclaims retain their exact scope; a passing partial check does not formally close the original case. Live entry smoke tests establish the observed entry behavior, not every domain below it.",
+        "",
+        "| Domain | Direct method → leaf | Implemented scope | Evaluation evidence | Lean evidence | Live entry evidence | Remaining scope |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
     for d in sorted(domains, key=lambda x: (x["entry"], x["title"])):
-        evidence = "; ".join(f"{case_id}: {result_map[case_id]['result']} ({result_map[case_id]['verification']})"
-                             if case_id in result_map else f"{case_id}: not run" for case_id in d["evaluations"])
-        route = f"[{Path(d['method']).stem}](../../{d['method']}) → [{Path(d['reference']).stem}](../../{d['reference']})"
-        lines.append("| " + " | ".join(map(cell, (d["title"], route, d["scope"], evidence,
-                     verification_cell("lean", d["evaluations"], d["entry"]),
-                     verification_cell("harness", d["evaluations"], d["entry"]), d["limits"]))) + " |")
+        evidence = "; ".join(
+            f"{case_id}: {result_map[case_id]['result']} ({result_map[case_id]['verification']})"
+            if case_id in result_map
+            else f"{case_id}: not run"
+            for case_id in d["evaluations"]
+        )
+        route = (
+            f"[{Path(d['method']).stem}](../../{d['method']}) → [{Path(d['reference']).stem}](../../{d['reference']})"
+        )
+        lines.append(
+            "| "
+            + " | ".join(
+                map(
+                    cell,
+                    (
+                        d["title"],
+                        route,
+                        d["scope"],
+                        evidence,
+                        verification_cell("lean", d["evaluations"], d["entry"]),
+                        verification_cell("harness", d["evaluations"], d["entry"]),
+                        d["limits"],
+                    ),
+                )
+            )
+            + " |"
+        )
     groups = [
-        ("Software connection evaluations",
-         [case for case in cases if case["entry"] == "math-code" and not case["id"].startswith("graph-")],
-         "These original cases assess software reasoning; they do not claim migration of additional source domains."),
-        ("Cross-skill navigation evaluations",
-         [case for case in cases if case["id"].startswith("graph-")],
-         "These cases start inside methods across all six entries and assess conditional handoffs and returned evidence."),
+        (
+            "Software connection evaluations",
+            [case for case in cases if case["entry"] == "math-code" and not case["id"].startswith("graph-")],
+            "These original cases assess software reasoning; they do not claim migration of additional source domains.",
+        ),
+        (
+            "Cross-skill navigation evaluations",
+            [case for case in cases if case["id"].startswith("graph-")],
+            "These cases start inside methods across all six entries and assess conditional handoffs and returned evidence.",
+        ),
     ]
     for title, selected_cases, description in groups:
         if not selected_cases:
             continue
-        lines += ["", f"## {title}", "", description, "",
-                  "| Case | Selected resources | Evaluation evidence |", "| --- | --- | --- |"]
+        lines += [
+            "",
+            f"## {title}",
+            "",
+            description,
+            "",
+            "| Case | Selected resources | Evaluation evidence |",
+            "| --- | --- | --- |",
+        ]
         for case in selected_cases:
             result = result_map.get(case["id"])
             status = f"{result['result']} ({result['verification']})" if result else "not run"
@@ -269,29 +359,93 @@ def outputs(root: Path, domains: list[dict], cases: list[dict], results: list[di
             evidence = f"[{status}](../../{result['artifact']}#{case['id']})" if result else status
             lines.append("| " + " | ".join(map(cell, (case["id"], resources, evidence))) + " |")
     counts = Counter(r["disposition"] for r in source_rows)
-    lines += ["", "## Source accounting", "", f"All {len(source_rows)} source entry points are accounted for: " + ", ".join(f"{n} {label}" for label, n in sorted(counts.items())) + ".", "",
-              "See [source mapping](source-coverage.md) for every source entry, and the authored JSON records for exact supporting-resource locators.", "",
-              "`scoped-domain` means a named method was developed within explicit limits. `workflow` means shared process guidance. `not-ported` is a deliberate scope exclusion. `gap` is an uncovered source capability.", "",
-              "Evaluation results are acceptance checks with their stated verification mode; they are not a baseline comparison or a general performance estimate.", "",
-              "## Entry verification", "", "| Entry | Live harness evidence |", "| --- | --- |"]
+    lines += [
+        "",
+        "## Source accounting",
+        "",
+        f"All {len(source_rows)} source entry points are accounted for: "
+        + ", ".join(f"{n} {label}" for label, n in sorted(counts.items()))
+        + ".",
+        "",
+        "See [source mapping](source-coverage.md) for every source entry, and the authored JSON records for exact supporting-resource locators.",
+        "",
+        "`scoped-domain` means a named method was developed within explicit limits. `workflow` means shared process guidance. `not-ported` is a deliberate scope exclusion. `gap` is an uncovered source capability.",
+        "",
+        "Evaluation results are acceptance checks with their stated verification mode; they are not a baseline comparison or a general performance estimate.",
+        "",
+        "## Entry verification",
+        "",
+        "| Entry | Live harness evidence |",
+        "| --- | --- |",
+    ]
     lines += [f"| {entry} | {verification_cell('harness', [], entry)} |" for entry in sorted(ENTRIES)]
     runtime_rows = [v for v in verifications if v["kind"] == "runtime"]
     if runtime_rows:
-        lines += ["", "## Runtime integration and measurement", "",
-                  "These are concrete fixture checks and local workload measurements, not general source translation or skill-effectiveness benchmarks.", "",
-                  "| Record | Result and scope | Checked | Remaining |", "| --- | --- | --- | --- |"]
+        lines += [
+            "",
+            "## Runtime integration and measurement",
+            "",
+            "These are concrete fixture checks and local workload measurements, not general source translation or skill-effectiveness benchmarks.",
+            "",
+            "| Record | Result and scope | Checked | Remaining |",
+            "| --- | --- | --- | --- |",
+        ]
         for row in runtime_rows:
-            lines.append("| " + " | ".join(map(cell, (
-                f"[{row['id']}](../../{row['report']}#{row['id']})", f"{row['result']}, {row['scope']}",
-                row["checked"], row["remaining"]))) + " |")
-    lines += ["", "See [verification results](../../evals/results/verification-results.json) for digest-bound proof sources, command logs, exact scope and remaining obligations.", ""] if verifications else [""]
-    source_lines = ["# Source-entry coverage", "", "Generated from the inspected snapshot inventory and scoped domain records. Snapshot hashes identify local inputs, not upstream commits.", "",
-                    "| Collection | Source entry | Disposition | Local guides / scope note |", "| --- | --- | --- | --- |"]
+            lines.append(
+                "| "
+                + " | ".join(
+                    map(
+                        cell,
+                        (
+                            f"[{row['id']}](../../{row['report']}#{row['id']})",
+                            f"{row['result']}, {row['scope']}",
+                            row["checked"],
+                            row["remaining"],
+                        ),
+                    )
+                )
+                + " |"
+            )
+    lines += (
+        [
+            "",
+            "See [verification results](../../evals/results/verification-results.json) for digest-bound proof sources, command logs, exact scope and remaining obligations.",
+            "",
+        ]
+        if verifications
+        else [""]
+    )
+    source_lines = [
+        "# Source-entry coverage",
+        "",
+        "Generated from the inspected snapshot inventory and scoped domain records. Snapshot hashes identify local inputs, not upstream commits.",
+        "",
+        "| Collection | Source entry | Disposition | Local guides / scope note |",
+        "| --- | --- | --- | --- |",
+    ]
     for row in source_rows:
         guides = ", ".join(f"[{Path(p).stem}](../../{p})" for p in row["guides"])
-        source_lines.append("| " + " | ".join(map(cell, (row["collection"], row["source"], row["disposition"], (guides + "; " if guides else "") + row["note"]))) + " |")
+        source_lines.append(
+            "| "
+            + " | ".join(
+                map(
+                    cell,
+                    (
+                        row["collection"],
+                        row["source"],
+                        row["disposition"],
+                        (guides + "; " if guides else "") + row["note"],
+                    ),
+                )
+            )
+            + " |"
+        )
     encoded = "[\n" + ",\n".join("  " + json.dumps(row, ensure_ascii=False) for row in source_rows) + "\n]\n"
-    return {root / "docs/coverage/domain-coverage.md": "\n".join(lines), root / "docs/coverage/source-coverage.md": "\n".join(source_lines) + "\n", root / "docs/coverage/source-coverage.json": encoded}
+    return {
+        root / "docs/coverage/domain-coverage.md": "\n".join(lines),
+        root / "docs/coverage/source-coverage.md": "\n".join(source_lines) + "\n",
+        root / "docs/coverage/source-coverage.json": encoded,
+    }
 
 
 def source_evidence(root: Path, domains: list[dict], source_root: Path) -> str:
@@ -303,14 +457,22 @@ def source_evidence(root: Path, domains: list[dict], source_root: Path) -> str:
     rows = []
     for collection, resource in resources:
         path = local_file(source_root, f"{collection}/{resource}")
-        rows.append({"collection": collection, "resource": resource, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+        rows.append(
+            {"collection": collection, "resource": resource, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        )
     return "[\n" + ",\n".join("  " + json.dumps(row) for row in rows) + "\n]\n"
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Validate and reject stale generated matrices without writing")
-    parser.add_argument("--sources-root", type=Path, help="Parent of the three supplied snapshots; optionally record/check resource digests")
+    parser.add_argument(
+        "--check", action="store_true", help="Validate and reject stale generated matrices without writing"
+    )
+    parser.add_argument(
+        "--sources-root",
+        type=Path,
+        help="Parent of the three supplied snapshots; optionally record/check resource digests",
+    )
     args = parser.parse_args()
     try:
         domains, cases, results = records(ROOT)

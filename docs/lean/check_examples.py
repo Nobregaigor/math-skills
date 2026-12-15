@@ -4,11 +4,11 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 
 def extract(text):
@@ -86,15 +86,23 @@ def main():
                 raise RuntimeError(f"{chapter.name}:\n{result.stdout}{result.stderr}")
             if "warning:" in result.stdout or "warning:" in result.stderr:
                 raise RuntimeError(f"{chapter.name}: unexpected warning:\n{result.stdout}{result.stderr}")
-            records.append({"chapter": chapter.name, "lines": lines, "lean_blocks": len(blocks),
-                            "markdown_sha256": hashlib.sha256(text.encode()).hexdigest(),
-                            "lean_source_sha256": hashlib.sha256(source.encode()).hexdigest(),
-                            "status": "passed"})
+            records.append(
+                {
+                    "chapter": chapter.name,
+                    "lines": lines,
+                    "lean_blocks": len(blocks),
+                    "markdown_sha256": hashlib.sha256(text.encode()).hexdigest(),
+                    "lean_source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+                    "status": "passed",
+                }
+            )
             print(f"PASS {chapter.name}: {lines} lines, {len(blocks)} Lean blocks", flush=True)
-    report = {"lean_version": version.stdout.strip(),
-              "lean_sha256": hashlib.sha256(Path(lean).read_bytes()).hexdigest(),
-              "contract": "ordered Lean fences per chapter, import Std, namespace ChapterNN",
-              "chapters": records}
+    report = {
+        "lean_version": version.stdout.strip(),
+        "lean_sha256": hashlib.sha256(Path(lean).read_bytes()).hexdigest(),
+        "contract": "ordered Lean fences per chapter, import Std, namespace ChapterNN",
+        "chapters": records,
+    }
     if args.report:
         args.report.write_text(json.dumps(report, indent=2) + "\n")
     print(f"PASS {len(records)} chapters, {sum(r['lean_blocks'] for r in records)} Lean blocks")

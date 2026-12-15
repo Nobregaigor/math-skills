@@ -21,7 +21,8 @@ def make_bundle(root: Path) -> None:
         skill = root / name
         skill.mkdir(parents=True)
         (skill / "SKILL.md").write_text(
-            "---\n" + f"name: {name}\ndescription: {json.dumps('Solve a precise test problem.')}\n---\n\n"
+            "---\n"
+            + f"name: {name}\ndescription: {json.dumps('Solve a precise test problem.')}\n---\n\n"
             + "[Shared reference](../math-core/references/contract.md)\n",
             encoding="utf-8",
         )
@@ -135,7 +136,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_bad_frontmatter_and_line_caps(self) -> None:
         skill = self.source / "math-proof/SKILL.md"
-        skill.write_text('---\nname: different\ndescription: unquoted\n---\n' + "line\n" * 501, encoding="utf-8")
+        skill.write_text("---\nname: different\ndescription: unquoted\n---\n" + "line\n" * 501, encoding="utf-8")
         errors = "\n".join(validate(self.source))
         self.assertIn("name must match", errors)
         self.assertIn("JSON-quoted", errors)

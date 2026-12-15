@@ -11,8 +11,7 @@ from run_code_runtime import candidate_from_json, indexed, scan
 class CodeRuntimeTests(unittest.TestCase):
     def test_candidate_protocol_rejects_noninteger_and_malformed_data(self):
         self.assertEqual(candidate_from_json('{"candidate":3}'), 3)
-        for text in ('null', '[]', '{}', '{"candidate":true}', '{"candidate":3.0}',
-                     '{"candidate":"3"}', '{broken'):
+        for text in ("null", "[]", "{}", '{"candidate":true}', '{"candidate":3.0}', '{"candidate":"3"}', "{broken"):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 candidate_from_json(text)
 

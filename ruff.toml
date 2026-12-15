@@ -1,0 +1,11 @@
+target-version = "py310"
+line-length = 120
+# ponytail: evals/ is recorded evidence; results pin its sources by sha256, so reformatting would orphan them.
+extend-exclude = ["evals"]
+
+[lint]
+extend-select = ["I", "W"]
+
+[lint.per-file-ignores]
+# Tests put scripts/ on sys.path before importing from it.
+"tests/*" = ["E402"]

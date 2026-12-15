@@ -8,7 +8,7 @@ choosing a theorem. A differential expression alone does not specify an operator
 
 | Target | Productive argument | Decisive obligation |
 | --- | --- | --- |
-| Invert `I-T` | norm-convergent Neumann series | bounded `T` on a Banach space and `||T||<1` |
+| Invert `I-T` | norm-convergent Neumann series | bounded `T` on a Banach space and `‖T‖<1` |
 | Solve a coercive weak equation | Riesz representation plus coercivity | complete Hilbert carrier and a bounded coercive form |
 | Obtain an attained minimum | weak direct method | weak compactness, closed constraints, weak lower semicontinuity |
 | Identify a spectrum | resolvent or spectral theorem | actual domain, bounded inverse, and normality where required |

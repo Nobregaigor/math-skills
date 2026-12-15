@@ -93,6 +93,13 @@ dependency identity, commands and explicit targets, diagnostics, assumptions,
 and remaining obligations. Check the actual deliverable rather than relying on
 an editor state or a default build that might omit it.
 
+A clean compile is evidence about the statement as written, nothing more.
+Before marking any line checked, run the checks in
+[a passing compile is not the claim](references/statement-and-trust.md#a-passing-compile-is-not-the-claim)
+and report their outcomes: the premise witness, the refuted neighbor, the
+plain-language reading of each checked statement, the independent
+confirmation, and the scan result.
+
 Keep three claims separate: the proof checker accepted the formal statement;
 the statement faithfully represents the problem; the theorem covers the stated
 implementation or certificate interface. Proof holes, unauthorized assumptions,

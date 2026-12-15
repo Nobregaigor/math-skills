@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T16:45:32+00:00",
+  "title": "Design System: math-skills",
+  "extensions": {
+    "colorMeta": {
+      "violet-900": {
+        "role": "primary",
+        "displayName": "Night Violet",
+        "canonical": "#22105e",
+        "oklch": "oklch(26.2% 0.127 284)",
+        "tonalRamp": [
+          "oklch(15% 0.062 284)",
+          "oklch(26% 0.085 284)",
+          "oklch(37% 0.108 284)",
+          "oklch(48% 0.127 284)",
+          "oklch(59% 0.127 284)",
+          "oklch(70% 0.127 284)",
+          "oklch(82% 0.111 284)",
+          "oklch(95% 0.083 284)"
+        ]
+      },
+      "violet-700": {
+        "role": "primary",
+        "displayName": "Field Violet",
+        "canonical": "#3d1fb0",
+        "oklch": "oklch(39.5% 0.208 281)",
+        "tonalRamp": [
+          "oklch(15% 0.082 281)",
+          "oklch(26% 0.120 281)",
+          "oklch(37% 0.158 281)",
+          "oklch(48% 0.196 281)",
+          "oklch(59% 0.208 281)",
+          "oklch(70% 0.203 281)",
+          "oklch(82% 0.162 281)",
+          "oklch(95% 0.117 281)"
+        ]
+      },
+      "violet-500": {
+        "role": "primary",
+        "displayName": "Signal Violet",
+        "canonical": "#6a4cf0",
+        "oklch": "oklch(54.9% 0.232 284)",
+        "tonalRamp": [
+          "oklch(15% 0.088 284)",
+          "oklch(26% 0.131 284)",
+          "oklch(37% 0.173 284)",
+          "oklch(48% 0.216 284)",
+          "oklch(59% 0.232 284)",
+          "oklch(70% 0.223 284)",
+          "oklch(82% 0.177 284)",
+          "oklch(95% 0.127 284)"
+        ]
+      },
+      "violet-300": {
+        "role": "primary",
+        "displayName": "Lilac Wire",
+        "canonical": "#b3a3ff",
+        "oklch": "oklch(76.5% 0.130 291)",
+        "tonalRamp": [
+          "oklch(15% 0.063 291)",
+          "oklch(26% 0.086 291)",
+          "oklch(37% 0.110 291)",
+          "oklch(48% 0.130 291)",
+          "oklch(59% 0.130 291)",
+          "oklch(70% 0.130 291)",
+          "oklch(82% 0.113 291)",
+          "oklch(95% 0.084 291)"
+        ]
+      },
+      "violet-100": {
+        "role": "primary",
+        "displayName": "Lilac Select",
+        "canonical": "#ece7ff",
+        "oklch": "oklch(93.9% 0.033 295)",
+        "tonalRamp": [
+          "oklch(15% 0.033 295)",
+          "oklch(26% 0.033 295)",
+          "oklch(37% 0.033 295)",
+          "oklch(48% 0.033 295)",
+          "oklch(59% 0.033 295)",
+          "oklch(70% 0.033 295)",
+          "oklch(82% 0.033 295)",
+          "oklch(95% 0.033 295)"
+        ]
+      },
+      "violet-50": {
+        "role": "primary",
+        "displayName": "Lilac Wash",
+        "canonical": "#f7f5ff",
+        "oklch": "oklch(97.5% 0.013 295)",
+        "tonalRamp": [
+          "oklch(15% 0.013 295)",
+          "oklch(26% 0.013 295)",
+          "oklch(37% 0.013 295)",
+          "oklch(48% 0.013 295)",
+          "oklch(59% 0.013 295)",
+          "oklch(70% 0.013 295)",
+          "oklch(82% 0.013 295)",
+          "oklch(95% 0.013 295)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a1033",
+        "oklch": "oklch(20.9% 0.066 293)",
+        "tonalRamp": [
+          "oklch(15% 0.047 293)",
+          "oklch(26% 0.059 293)",
+          "oklch(37% 0.066 293)",
+          "oklch(48% 0.066 293)",
+          "oklch(59% 0.066 293)",
+          "oklch(70% 0.066 293)",
+          "oklch(82% 0.066 293)",
+          "oklch(95% 0.058 293)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4a4166",
+        "oklch": "oklch(40.1% 0.062 295)",
+        "tonalRamp": [
+          "oklch(15% 0.046 295)",
+          "oklch(26% 0.057 295)",
+          "oklch(37% 0.062 295)",
+          "oklch(48% 0.062 295)",
+          "oklch(59% 0.062 295)",
+          "oklch(70% 0.062 295)",
+          "oklch(82% 0.062 295)",
+          "oklch(95% 0.056 295)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#fdfcff",
+        "oklch": "oklch(99.3% 0.004 301)",
+        "tonalRamp": [
+          "oklch(15% 0.004 301)",
+          "oklch(26% 0.004 301)",
+          "oklch(37% 0.004 301)",
+          "oklch(48% 0.004 301)",
+          "oklch(59% 0.004 301)",
+          "oklch(70% 0.004 301)",
+          "oklch(82% 0.004 301)",
+          "oklch(95% 0.004 301)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d9d2f2",
+        "oklch": "oklch(87.9% 0.044 296)",
+        "tonalRamp": [
+          "oklch(15% 0.041 296)",
+          "oklch(26% 0.044 296)",
+          "oklch(37% 0.044 296)",
+          "oklch(48% 0.044 296)",
+          "oklch(59% 0.044 296)",
+          "oklch(70% 0.044 296)",
+          "oklch(82% 0.044 296)",
+          "oklch(95% 0.044 296)"
+        ]
+      },
+      "on-violet": {
+        "role": "neutral",
+        "displayName": "On-Violet Text",
+        "canonical": "#e4ddff",
+        "oklch": "oklch(91.4% 0.047 295)",
+        "tonalRamp": [
+          "oklch(15% 0.042 295)",
+          "oklch(26% 0.047 295)",
+          "oklch(37% 0.047 295)",
+          "oklch(48% 0.047 295)",
+          "oklch(59% 0.047 295)",
+          "oklch(70% 0.047 295)",
+          "oklch(82% 0.047 295)",
+          "oklch(95% 0.047 295)"
+        ]
+      },
+      "term-rule": {
+        "role": "neutral",
+        "displayName": "Terminal Rule",
+        "canonical": "#3a2a86",
+        "oklch": "oklch(36.4% 0.146 284)",
+        "tonalRamp": [
+          "oklch(15% 0.067 284)",
+          "oklch(26% 0.093 284)",
+          "oklch(37% 0.120 284)",
+          "oklch(48% 0.146 284)",
+          "oklch(59% 0.146 284)",
+          "oklch(70% 0.146 284)",
+          "oklch(82% 0.122 284)",
+          "oklch(95% 0.091 284)"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Action Yellow",
+        "canonical": "#ffc93c",
+        "oklch": "oklch(86.1% 0.159 86)",
+        "tonalRamp": [
+          "oklch(15% 0.070 86)",
+          "oklch(26% 0.099 86)",
+          "oklch(37% 0.128 86)",
+          "oklch(48% 0.157 86)",
+          "oklch(59% 0.159 86)",
+          "oklch(70% 0.159 86)",
+          "oklch(82% 0.131 86)",
+          "oklch(95% 0.096 86)"
+        ]
+      },
+      "coral": {
+        "role": "tertiary",
+        "displayName": "Truchet Coral",
+        "canonical": "#ff6b4a",
+        "oklch": "oklch(70.7% 0.187 34)",
+        "tonalRamp": [
+          "oklch(15% 0.077 34)",
+          "oklch(26% 0.111 34)",
+          "oklch(37% 0.146 34)",
+          "oklch(48% 0.180 34)",
+          "oklch(59% 0.187 34)",
+          "oklch(70% 0.186 34)",
+          "oklch(82% 0.149 34)",
+          "oklch(95% 0.108 34)"
+        ]
+      },
+      "mint": {
+        "role": "tertiary",
+        "displayName": "Truchet Mint",
+        "canonical": "#28c4a0",
+        "oklch": "oklch(73.5% 0.134 172)",
+        "tonalRamp": [
+          "oklch(15% 0.064 172)",
+          "oklch(26% 0.088 172)",
+          "oklch(37% 0.113 172)",
+          "oklch(48% 0.134 172)",
+          "oklch(59% 0.134 172)",
+          "oklch(70% 0.134 172)",
+          "oklch(82% 0.115 172)",
+          "oklch(95% 0.086 172)"
+        ]
+      },
+      "pink": {
+        "role": "tertiary",
+        "displayName": "Truchet Pink",
+        "canonical": "#ff8fc8",
+        "oklch": "oklch(78.6% 0.149 349)",
+        "tonalRamp": [
+          "oklch(15% 0.067 349)",
+          "oklch(26% 0.095 349)",
+          "oklch(37% 0.122 349)",
+          "oklch(48% 0.149 349)",
+          "oklch(59% 0.149 349)",
+          "oklch(70% 0.149 349)",
+          "oklch(82% 0.125 349)",
+          "oklch(95% 0.092 349)"
+        ]
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "Truchet Sky",
+        "canonical": "#8fd3ff",
+        "oklch": "oklch(83.7% 0.092 238)",
+        "tonalRamp": [
+          "oklch(15% 0.053 238)",
+          "oklch(26% 0.070 238)",
+          "oklch(37% 0.087 238)",
+          "oklch(48% 0.092 238)",
+          "oklch(59% 0.092 238)",
+          "oklch(70% 0.092 238)",
+          "oklch(82% 0.088 238)",
+          "oklch(95% 0.068 238)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Stat-tile counts only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Tag names, evidence-state names, graph node labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy on paper and violet."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Hero lede on violet."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, tabs, mark labels; sentence case."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Real commands, code, skill identifiers, terminal output, sort counter."
+      },
+      "math": {
+        "displayName": "Math",
+        "purpose": "Pointer-trail symbols and the ∎ mark only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 14px 30px rgba(0,0,0,.25)",
+        "purpose": "White install card on the violet field."
+      },
+      {
+        "name": "panel-lift",
+        "value": "0 18px 40px rgba(34,16,94,.28)",
+        "purpose": "Session terminal on paper."
+      },
+      {
+        "name": "control-lift",
+        "value": "0 6px 16px rgba(0,0,0,.25)",
+        "purpose": "Buttons floating on the playfield mosaic."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "All tile turns, tag tilt and button lift."
+      },
+      {
+        "name": "tile-turn",
+        "value": "transform .55s",
+        "purpose": "One quarter turn of a Truchet tile."
+      },
+      {
+        "name": "group-stagger",
+        "value": "35ms per tile",
+        "purpose": "Grouped mosaics turning with their owner."
+      },
+      {
+        "name": "route-pulse",
+        "value": "700ms, quartic ease-out",
+        "purpose": "White pulse travelling the selected router wire."
+      },
+      {
+        "name": "symbol-trail",
+        "value": "1100ms rise and fade; every 44px; max 18 alive",
+        "purpose": "Ground-layer pointer trail; mouse and fine pointer only, only over page ground, never while a button is held."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none; animation: none",
+        "purpose": "All motion removed under prefers-reduced-motion; trail and stagger disabled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "960px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "narrow",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Yellow pill for the one action or route in view; ink text.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Install math-skills</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 'Schibsted Grotesk',sans-serif;padding:13px 20px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,transform .2s cubic-bezier(.16,1,.3,1);}.ds-btn-primary{background:var(--yellow,#ffc93c);color:var(--ink,#1a1033);}.ds-btn-primary:hover{background:#ffd866;transform:translateY(-1px);}.ds-btn-primary:focus-visible{outline:3px solid var(--violet-500,#6a4cf0);outline-offset:3px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined pill for secondary links on the violet field.",
+      "html": "<div style=\"background:#3d1fb0;padding:24px;color:#fff\"><a class=\"ds-btn ds-btn-ghost\" href=\"#\">Star on GitHub</a></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 'Schibsted Grotesk',sans-serif;padding:13px 20px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,transform .2s cubic-bezier(.16,1,.3,1);}.ds-btn-ghost{border-color:currentColor;background:transparent;color:inherit;}.ds-btn-ghost:hover{background:rgba(255,255,255,.1);}.ds-btn-ghost:focus-visible{outline:3px solid var(--yellow,#ffc93c);outline-offset:3px;}"
+    },
+    {
+      "name": "Install Card",
+      "kind": "custom",
+      "refersTo": "install-card",
+      "description": "White card on violet: agent tabs, mono command with a $ prompt, and a copy button led by a one-tile mosaic.",
+      "html": "<div style=\"background:#3d1fb0;padding:28px\"><div class=\"ds-install\"><div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Claude Code</button><button role=\"tab\" aria-selected=\"false\">Codex</button><button role=\"tab\" aria-selected=\"false\">Cursor &amp; others</button></div><div class=\"ds-cmd\"><pre><span class=\"ds-p\">$ </span>claude plugin marketplace add Nobregaigor/math-skills</pre><button class=\"ds-copy\">Copy</button></div></div></div>",
+      "css": ".ds-install{background:#fff;color:var(--ink,#1a1033);border-radius:14px;padding:6px 6px 0;max-width:560px;box-shadow:0 14px 30px rgba(0,0,0,.25);}.ds-tabs{display:flex;gap:2px;padding:4px;flex-wrap:wrap;}.ds-tabs button{font:600 14px/1 'Schibsted Grotesk',sans-serif;border:0;background:transparent;color:var(--ink-2,#4a4166);padding:10px 14px;border-radius:9px;cursor:pointer;}.ds-tabs button:hover{background:var(--violet-50,#f7f5ff);color:var(--ink,#1a1033);}.ds-tabs button[aria-selected=true]{background:var(--violet-100,#ece7ff);color:var(--violet-700,#3d1fb0);}.ds-tabs button:focus-visible,.ds-copy:focus-visible{outline:3px solid var(--violet-500,#6a4cf0);outline-offset:3px;}.ds-cmd{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 20px;border-top:1px solid var(--rule,#d9d2f2);}.ds-cmd pre{flex:1;margin:0;font:400 14px/1.7 'JetBrains Mono Variable',monospace;white-space:pre-wrap;word-break:break-word;}.ds-p{color:var(--violet-500,#6a4cf0);user-select:none;}.ds-copy{font:600 13px/1 'Schibsted Grotesk',sans-serif;background:var(--violet-50,#f7f5ff);color:var(--violet-700,#3d1fb0);padding:9px 12px;border-radius:8px;border:0;cursor:pointer;}.ds-copy:hover{background:var(--violet-100,#ece7ff);}"
+    },
+    {
+      "name": "Ask Pill",
+      "kind": "chip",
+      "refersTo": "ask-pill-on-paper-selected",
+      "description": "Example-request chip with aria-pressed; violet-700 when selected on paper (yellow when selected on violet).",
+      "html": "<div style=\"display:flex;gap:8px;flex-wrap:wrap\"><button class=\"ds-ask\" aria-pressed=\"false\">Prove an inequality</button><button class=\"ds-ask\" aria-pressed=\"true\">Check an algorithm</button></div>",
+      "css": ".ds-ask{font:500 14px/1.3 'Schibsted Grotesk',sans-serif;padding:9px 14px;border-radius:999px;border:1.5px solid var(--rule,#d9d2f2);color:var(--ink,#1a1033);background:transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s;}.ds-ask:hover{border-color:var(--ink,#1a1033);background:var(--violet-50,#f7f5ff);}.ds-ask[aria-pressed=true]{background:var(--violet-700,#3d1fb0);border-color:var(--violet-700,#3d1fb0);color:#fff;}.ds-ask:focus-visible{outline:3px solid var(--violet-500,#6a4cf0);outline-offset:3px;}"
+    },
+    {
+      "name": "Certificate Tag",
+      "kind": "card",
+      "refersTo": "certificate-tag",
+      "description": "Ink-outlined white tag with one long corner, a punch hole and a mosaic badge; the router tag is the one yellow tag.",
+      "html": "<div class=\"ds-tag\"><span class=\"ds-badge\"><svg class=\"ds-tile\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"12\" height=\"12\" fill=\"var(--yellow, #ffc93c)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--coral, #ff6b4a)\"/><g transform=\"translate(12 0)\"><rect width=\"12\" height=\"12\" fill=\"var(--mint, #28c4a0)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--pink, #ff8fc8)\" transform=\"rotate(90 6 6)\"/></g><g transform=\"translate(0 12)\"><rect width=\"12\" height=\"12\" fill=\"var(--pink, #ff8fc8)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--yellow, #ffc93c)\" transform=\"rotate(180 6 6)\"/></g><g transform=\"translate(12 12)\"><rect width=\"12\" height=\"12\" fill=\"var(--coral, #ff6b4a)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--mint, #28c4a0)\"/></g></svg></span><h3>Prove</h3><p>Write a rigorous proof, existence argument, or sharp bound.</p><code>math-prove</code></div>",
+      "css": ".ds-tag{position:relative;background:#fff;border:1.5px solid var(--ink,#1a1033);border-radius:10px 10px 10px 34px;padding:34px 20px 20px;min-height:200px;max-width:260px;display:flex;flex-direction:column;gap:10px;transition:transform .25s cubic-bezier(.16,1,.3,1);}.ds-tag::before{content:'';position:absolute;top:14px;left:18px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink,#1a1033);background:var(--paper,#fdfcff);}.ds-tag:hover{transform:rotate(-1.2deg) translateY(-3px);}.ds-badge{position:absolute;top:12px;right:14px;width:26px;height:26px;border:1.5px solid var(--ink,#1a1033);border-radius:5px;overflow:hidden;}.ds-badge svg{width:100%;height:100%;display:block;}.ds-tag h3{margin:0;font:700 21px/1.1 'Bricolage Grotesque Variable',sans-serif;letter-spacing:-.01em;}.ds-tag p{margin:0;flex:1;font:400 15px/1.55 'Schibsted Grotesk',sans-serif;color:var(--ink-2,#4a4166);}.ds-tag code{font:400 13px 'JetBrains Mono Variable',monospace;color:var(--violet-700,#3d1fb0);}"
+    },
+    {
+      "name": "Evidence Marks",
+      "kind": "custom",
+      "description": "The four states drawn by ring stroke: solid proved, double machine-checked, dashed computed, broken open. Color never carries the state alone.",
+      "html": "<svg width=\"0\" height=\"0\" style=\"position:absolute\"><symbol id=\"ds-m-proved\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M7.5 12.3l3 3 6-6.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></symbol><symbol id=\"ds-m-checked\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><circle cx=\"12\" cy=\"12\" r=\"7.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M8.6 12.2l2.4 2.4 4.6-4.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></symbol><symbol id=\"ds-m-computed\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"3.2 2.6\"/><path d=\"M7.8 10.6c1.4-1.3 2.8-1.3 4.2 0s2.8 1.3 4.2 0M7.8 14.2c1.4-1.3 2.8-1.3 4.2 0s2.8 1.3 4.2 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></symbol><symbol id=\"ds-m-open\" viewBox=\"0 0 24 24\"><path d=\"M12 2.5a9.5 9.5 0 1 1-8.2 4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"currentColor\"/></symbol></svg><div style=\"display:flex;gap:20px;flex-wrap:wrap\"><span class=\"ds-mark\"><svg width=\"22\" height=\"22\" aria-hidden=\"true\"><use href=\"#ds-m-proved\"/></svg>Proved</span><span class=\"ds-mark\"><svg width=\"22\" height=\"22\" aria-hidden=\"true\"><use href=\"#ds-m-checked\"/></svg>Machine-checked</span><span class=\"ds-mark\"><svg width=\"22\" height=\"22\" aria-hidden=\"true\"><use href=\"#ds-m-computed\"/></svg>Computed</span><span class=\"ds-mark\"><svg width=\"22\" height=\"22\" aria-hidden=\"true\"><use href=\"#ds-m-open\"/></svg>Open</span></div>",
+      "css": ".ds-mark{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 'Schibsted Grotesk',sans-serif;color:var(--ink,#1a1033);}.ds-mark svg{flex:none;}"
+    },
+    {
+      "name": "Stat Tile",
+      "kind": "custom",
+      "refersTo": "stat-caption",
+      "description": "Ink-outlined square button filled by a two-color mosaic with a white caption card; numerals come only from README and evals.",
+      "html": "<button class=\"ds-stat\" type=\"button\"><svg class=\"ds-tile\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"12\" height=\"12\" fill=\"var(--yellow, #ffc93c)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--coral, #ff6b4a)\"/><g transform=\"translate(12 0)\"><rect width=\"12\" height=\"12\" fill=\"var(--mint, #28c4a0)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--pink, #ff8fc8)\" transform=\"rotate(90 6 6)\"/></g><g transform=\"translate(0 12)\"><rect width=\"12\" height=\"12\" fill=\"var(--pink, #ff8fc8)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--yellow, #ffc93c)\" transform=\"rotate(180 6 6)\"/></g><g transform=\"translate(12 12)\"><rect width=\"12\" height=\"12\" fill=\"var(--coral, #ff6b4a)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--mint, #28c4a0)\"/></g></svg><span class=\"ds-cap\"><b>63</b><span>reference notes, loaded on demand</span></span></button>",
+      "css": ".ds-stat{position:relative;width:240px;aspect-ratio:1;padding:0;border:1.5px solid var(--ink,#1a1033);border-radius:18px;overflow:hidden;background:none;cursor:pointer;text-align:left;color:var(--ink,#1a1033);}.ds-stat>svg{position:absolute;inset:0;width:100%;height:100%;}.ds-cap{position:absolute;left:18px;right:18px;bottom:16px;background:#fff;border:1.5px solid var(--ink,#1a1033);border-radius:12px;padding:12px 14px;}.ds-cap b{display:block;font:800 48px/.9 'Bricolage Grotesque Variable',sans-serif;letter-spacing:-.04em;}.ds-cap span{font:400 14.5px/1.4 'Schibsted Grotesk',sans-serif;color:var(--ink-2,#4a4166);}.ds-stat:focus-visible{outline:3px solid var(--violet-500,#6a4cf0);outline-offset:4px;}"
+    },
+    {
+      "name": "Truchet Tile",
+      "kind": "custom",
+      "description": "The one ornament: squares cut by two quarter-circles, palette colors only, no symbols; quarter turns on a 0.55s ease.",
+      "html": "<span class=\"ds-mosaic\"><svg class=\"ds-tile\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"12\" height=\"12\" fill=\"var(--yellow, #ffc93c)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--coral, #ff6b4a)\"/><g transform=\"translate(12 0)\"><rect width=\"12\" height=\"12\" fill=\"var(--mint, #28c4a0)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--pink, #ff8fc8)\" transform=\"rotate(90 6 6)\"/></g><g transform=\"translate(0 12)\"><rect width=\"12\" height=\"12\" fill=\"var(--pink, #ff8fc8)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--yellow, #ffc93c)\" transform=\"rotate(180 6 6)\"/></g><g transform=\"translate(12 12)\"><rect width=\"12\" height=\"12\" fill=\"var(--coral, #ff6b4a)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--mint, #28c4a0)\"/></g></svg></span>",
+      "css": ".ds-mosaic{display:inline-block;width:56px;height:56px;border-radius:7px;overflow:hidden;}.ds-mosaic svg{width:100%;height:100%;display:block;}.ds-mosaic path{transition:transform .55s cubic-bezier(.16,1,.3,1);transform-box:fill-box;transform-origin:center;}.ds-mosaic:hover path{transform:rotate(90deg);}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Brand mosaic plus wordmark in display 800, on-violet links that turn white and underline on hover.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-logo\"><svg class=\"ds-tile\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"12\" height=\"12\" fill=\"var(--yellow, #ffc93c)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--coral, #ff6b4a)\"/><g transform=\"translate(12 0)\"><rect width=\"12\" height=\"12\" fill=\"var(--mint, #28c4a0)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--pink, #ff8fc8)\" transform=\"rotate(90 6 6)\"/></g><g transform=\"translate(0 12)\"><rect width=\"12\" height=\"12\" fill=\"var(--pink, #ff8fc8)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--yellow, #ffc93c)\" transform=\"rotate(180 6 6)\"/></g><g transform=\"translate(12 12)\"><rect width=\"12\" height=\"12\" fill=\"var(--coral, #ff6b4a)\"/><path d=\"M0 0h6a6 6 0 0 1-6 6zM12 12h-6a6 6 0 0 1 6-6z\" fill=\"var(--mint, #28c4a0)\"/></g></svg></span>math-skills</a><ul><li><a href=\"#\">Evidence</a></li><li><a href=\"#\">Workflows</a></li><li><a href=\"#\">Lean</a></li></ul></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;background:var(--violet-700,#3d1fb0);color:#fff;}.ds-brand{display:flex;gap:10px;align-items:center;font:800 20px/1 'Bricolage Grotesque Variable',sans-serif;letter-spacing:-.02em;color:#fff;text-decoration:none;}.ds-logo{width:28px;height:28px;border-radius:7px;overflow:hidden;display:block;}.ds-logo svg{width:100%;height:100%;display:block;}.ds-nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font:500 15px 'Schibsted Grotesk',sans-serif;}.ds-nav ul a{color:var(--on-violet,#e4ddff);text-decoration:none;text-underline-offset:.2em;}.ds-nav ul a:hover{color:#fff;text-decoration:underline;}.ds-nav a:focus-visible{outline:3px solid var(--yellow,#ffc93c);outline-offset:3px;border-radius:6px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Certified Mosaic",
+    "overview": "A committed violet field carries the opening and the close; a cool violet-tinted paper with a faint graph-paper ground carries the reading in between. Everything ornamental is one Truchet tile, a square split by two quarter-circles in two palette colors, which turns a quarter at a time. Information sits on ink-outlined white certificate tags with a punch hole. The page's own subject, evidence, is drawn in its signature device: four evidence marks whose ring stroke (solid, double, dashed, broken) carries the state.\n\nThe mood is bright, exact and playful. Big, heavy, tightly set display type with optical sizing does the shouting. Body copy is plain and calm. Mono shows up only where something can be typed or was computed. A math layer of real symbols set in Noto Sans Math (∑ ∫ ∀ ∃ ⊢ λ ∎) lives in the lowest layer: a graph-paper ground, a pointer trail that appears only over bare page ground, and ∎ marks closing an argument. It is the world's native material, kept apart from the mosaic and from anything a visitor reads or uses. The system rejects two looks by name: the dark terminal with neon accents of developer-tool pages, and the cream academic paper.\n\nDensity is generous. Sections breathe at 96px, and grids are four across, collapsing to two and then one. Motion is tile-level: quarter turns on a long ease-out, staggered tile by tile, and all of it is removed under reduced motion.",
+    "keyCharacteristics": [
+      "A violet-700 field for the hero and finale, and paper with graph-paper ground between them.",
+      "The Truchet mosaic as the single ornament system, pure tiles with no symbols in it.",
+      "Math symbols on the ground layer only: graph paper, a background pointer trail and ∎ marks.",
+      "Evidence marks that tell their states apart by stroke, never by hue alone.",
+      "Ink-outlined white certificate tags with a punch hole and one long corner.",
+      "Yellow for action, route, focus and selection.",
+      "Bricolage Grotesque (opsz) at 800 for display, Schibsted Grotesk for body, and JetBrains Mono only for real commands, code and data."
+    ],
+    "rules": [
+      {
+        "name": "The Yellow Is a Verb Rule",
+        "body": "Outside mosaic tiles and the Formalize port, yellow appears only on things you can do or follow: action, route, focus, selection. If a yellow element cannot be pressed and does not mark a path, it should not be yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Fields Rule",
+        "body": "The page has two grounds, violet-700 and paper. Night violet appears only as framed panels (terminal, proof) inside paper, never as a section ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typed-or-Computed Rule",
+        "body": "Mono is only for text a person could type or a machine produced: commands, code, skill identifiers, terminal output, counts from a running algorithm. Headings, labels and chrome stay in the grotesques.",
+        "section": "typography"
+      },
+      {
+        "name": "The Symbols-Only Rule",
+        "body": "The math font sets symbols and nothing else, and only in two places: the pointer trail and the ∎ mark. It is never used for words.",
+        "section": "typography"
+      },
+      {
+        "name": "The Outline Before Shadow Rule",
+        "body": "A surface on paper is separated by a 1.5px ink outline first. A shadow is added only when a surface floats over a busy field (violet or mosaic).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pure Tile Rule",
+        "body": "The mosaic carries no symbols. No math glyph is ever drawn inside a Truchet tile or spawned from one.",
+        "section": "components"
+      },
+      {
+        "name": "The Ground Layer Rule",
+        "body": "Math symbols belong to the lowest layer. They may appear on page ground, never on a point of attention: no text, control, card, tile, graph or panel ever spawns or hosts a trail glyph.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** draw any new evidence state as a ring whose stroke pattern differs from the existing four. Never distinguish states by color alone.",
+      "**Do** make every new ornament a Truchet mosaic with a palette from the tokens and a fixed seed, so it renders without JS.",
+      "**Do** keep yellow for action, route, focus and selection.",
+      "**Do** set real commands, code and data in JetBrains Mono, and everything else in the two grotesques.",
+      "**Do** use Noto Sans Math only for the pointer trail and ∎ marks. Keep them aria-hidden and on the ground layer.",
+      "**Do** outline surfaces on paper with 1.5px ink before reaching for a shadow.",
+      "**Do** label any simulated agent output visibly as illustrative, and take every count from README or evals.",
+      "**Do** remove all transitions and animations under `prefers-reduced-motion` and keep the end state readable."
+    ],
+    "donts": [
+      "**Don't** turn the page into a dark terminal with neon accents. Dark violet belongs only in framed panels inside paper.",
+      "**Don't** warm the paper toward cream or parchment. It stays violet-tinted.",
+      "**Don't** introduce a second decorative system beside the mosaic: no gradient color washes or fills, blobs, illustrations or photo backdrops. The graph-paper ground (1px line gradients) is the math layer's ground, not ornament.",
+      "**Don't** use dashed strokes to mean anything but \"computed\" inside an evidence mark. Dashed router wires are a resting-path device, not a state.",
+      "**Don't** use math glyphs or Unicode characters as UI icons. Icons are inline SVG symbols.",
+      "**Don't** put symbols inside mosaic tiles, or let the symbol trail spawn over text, controls, cards, tiles, the graph or the terminal.",
+      "**Don't** add hard offset shadows, uppercase eyebrow labels above headings, or a system display face.",
+      "**Don't** set labels, headings or chrome in mono."
+    ]
+  }
+}

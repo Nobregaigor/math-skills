@@ -1,0 +1,69 @@
+---
+// Workflow certificate tags. Each tag is a button; pressing it flips the tag over and opens its back
+// as a native <dialog> in the same tag shape. Backs are rendered at build time; one dialog swaps panels.
+import Mosaic from './Mosaic.astro';
+import { REPO, workflows, details } from '../data';
+const all = [
+  { id: 'math', name: 'math', skill: 'math', port: 'yellow', blurb: 'Just ask. It picks the right workflow for you.', router: true },
+  ...workflows.map((w) => ({ ...w, router: false })),
+];
+const byId = Object.fromEntries(all.map((w) => [w.id, w]));
+const seedOf = (i: number) => 13 + i * 7;
+---
+<ul class="tags">
+  {all.map((w, i) => (
+    <li>
+      <button type="button" class:list={['tag', { router: w.router }]} data-group-owner data-open={w.id} aria-haspopup="dialog">
+        <Mosaic class="badge" cols={2} rows={2} size={12} palette={w.router ? ['violet-700', 'paper'] : [w.port, 'ink']} seed={w.router ? 5 : seedOf(i)} group />
+        <h3>{w.name}</h3>
+        <span class="blurb">{w.blurb}</span>
+        <span class="tag-foot"><code>{w.router ? '/math' : w.skill}</code><span class="more">Open<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+    </li>
+  ))}
+</ul>
+
+<dialog class="wf-dialog" aria-labelledby="wf-title" data-deck>
+  <div class="wf-card">
+    <button class="wf-close" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    {all.map((w, i) => {
+      const d = details[w.id];
+      return (
+        <article class="wf-panel" data-panel={w.id} hidden>
+          <header class="wf-head" style={`--port:var(--${w.port})`}>
+            <Mosaic class="wf-badge" cols={4} rows={4} size={16} palette={w.router ? ['violet-700', 'yellow', 'paper'] : [w.port, 'ink', 'paper']} seed={w.router ? 5 : seedOf(i)} />
+            <div>
+              <h2 id={w.id === 'math' ? 'wf-title' : undefined} data-title>{w.router ? 'The math router' : w.name}</h2>
+              <code>{w.router ? '/math' : w.skill}</code>
+            </div>
+          </header>
+          <p class="wf-lead">{w.blurb}</p>
+
+          <h3>Methods it can pick</h3>
+          <ul class="wf-methods">{d.methods.map((m) => <li>{m}</li>)}</ul>
+
+          <h3>What comes back</h3>
+          <p class="wf-returns">{d.returns}<span class="qed" aria-hidden="true">∎</span></p>
+          {d.rule && <p class="wf-rule"><svg width="18" height="18" aria-hidden="true"><use href="#m-proved" /></svg>{d.rule}</p>}
+
+          <h3>Try asking</h3>
+          <p class="wf-ask"><span aria-hidden="true">&gt; </span>{d.ask}</p>
+
+          {d.hands.length > 0 && <>
+            <h3>{w.router ? 'Routes to' : 'Hands off to'}</h3>
+            <ul class="wf-hands">
+              {d.hands.map((h) => (
+                <li><button type="button" data-go={h}><i style={`background:var(--${byId[h].port})`}></i>{byId[h].name}</button></li>
+              ))}
+            </ul>
+          </>}
+          {d.hands.length === 0 && <p class="wf-note">Runs after any workflow, whenever a result needs to reach someone without a math background.</p>}
+
+          <a class="btn btn-ink wf-src" href={`${REPO}/blob/main/skills/${w.skill}/SKILL.md`}>Read {w.skill}/SKILL.md</a>
+        </article>
+      );
+    })}
+  </div>
+</dialog>

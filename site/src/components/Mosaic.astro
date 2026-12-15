@@ -1,0 +1,28 @@
+---
+// Truchet mosaic: the page's one decorative system. Rendered at build time, so it shows without JS.
+// data-group: tiles turn together when the owning element is hovered or pressed; otherwise each tile turns under the pointer.
+interface Props { cols: number; rows: number; size?: number; palette: string[]; seed: number; group?: boolean; id?: string; class?: string; slice?: boolean }
+const { cols, rows, size = 60, palette, seed, group = false, id, class: cls = '', slice = false } = Astro.props;
+let s = seed;
+const rnd = () => (s = (s * 16807 + 11) % 2147483647) / 2147483647;
+const half = size / 2;
+const d = `M0 0h${half}a${half} ${half} 0 0 1-${half} ${half}zM${size} ${size}h-${half}a${half} ${half} 0 0 1 ${half}-${half}z`;
+const tiles = [];
+for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+  const a = palette[Math.floor(rnd() * palette.length)];
+  let b = palette[Math.floor(rnd() * palette.length)];
+  if (a === b) b = palette[(palette.indexOf(a) + 1) % palette.length];
+  tiles.push({ x: x * size, y: y * size, a, b, r: Math.floor(rnd() * 4) * 90 });
+}
+---
+<svg class:list={['mosaic', cls]} id={id} viewBox={`0 0 ${cols * size} ${rows * size}`}
+  preserveAspectRatio={slice ? 'xMidYMid slice' : undefined}
+  data-group={group ? '' : undefined} data-palette={palette.join(',')} data-cols={cols} data-rows={rows} data-size={size}
+  aria-hidden="true" focusable="false">
+  {tiles.map((t) => (
+    <g transform={`translate(${t.x} ${t.y})`}>
+      <rect width={size} height={size} style={`fill:var(--${t.a})`} />
+      <path d={d} data-r={t.r} style={`fill:var(--${t.b});transform:rotate(${t.r}deg)`} />
+    </g>
+  ))}
+</svg>

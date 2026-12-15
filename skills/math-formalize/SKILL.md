@@ -26,8 +26,10 @@ informal proof as such when formal checking is outside the requested scope.
 
 When machine checking of an answer is requested, it covers the answer's
 supporting claims, not only its final values. List each claim the answer
-makes: results, general lemmas, invariants, termination, update rules, and
-cost bounds. Attempt a formal statement and proof of each claim the available
+makes or depends on, from the
+[dependency audit](../math-solve/references/contract.md#dependency-audit):
+results, general lemmas, unstated bridges, invariants, termination, update
+rules, and cost bounds. Attempt a formal statement and proof of each claim the available
 libraries can express. A claim stays informal only for a named reason:
 
 - it cannot be stated faithfully, such as metatheory or external software;
@@ -37,7 +39,9 @@ libraries can express. A claim stays informal only for a named reason:
 
 Call a claim checked only when a checked theorem states it. A claim that
 follows from checked theorems without being stated, such as sharpness from a
-bound and an equality condition, is reported as following from them.
+bound and an equality condition, is reported as following from them. When
+the checked proof takes a different route from the written argument, say so,
+and state each written step it bypasses as informal.
 
 Report the claims that stayed informal with their reasons.
 
@@ -76,6 +80,13 @@ algorithm's invariant, termination, or coverage, use
 the argument supports the exact formal target.
 
 ## Return checked evidence
+
+End a Standard or Hard answer with a **Depends on** list from the
+[dependency audit](../math-solve/references/contract.md#dependency-audit): one line per step the conclusion
+needs, including steps the question did not mention and bridges the argument
+uses without stating, each marked proved, checked, observed, or open. Call
+the result complete only when no line is open.
+Mark a line checked only when a checked theorem states it.
 
 Report the exact checked declarations or certificate predicate, prover and
 dependency identity, commands and explicit targets, diagnostics, assumptions,

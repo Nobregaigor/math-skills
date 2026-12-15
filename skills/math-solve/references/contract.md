@@ -40,6 +40,33 @@ Record mixed assurance honestly. A formal checker theorem plus an unchecked
 parser does not verify the whole input pipeline. A proved finite theorem
 does not automatically cover an infinite or continuous model.
 
+## Dependency audit
+
+Before calling a Standard or Hard result complete, audit what its conclusion
+depends on, not only what the question asked. Walk back from each conclusion
+and list every step it uses:
+
+- stated lemmas, computed values, and cited results;
+- unstated bridges, such as an identity that moves between two forms of the
+  same quantity, or a reduction from all cases to finitely many checked ones;
+- side conditions and edge cases: empty, zero, boundary, degenerate, or
+  exceptional inputs;
+- completeness: that a list of cases, solutions, or eigenvalues is exhaustive;
+- the match between the model and the problem, including conventions.
+
+Test each step: if it were false, would the conclusion fail? If so, it is an
+obligation, whether or not the user mentioned it. A step the conclusion does
+not depend on, such as an extra example or a generalization, is optional.
+
+Give each obligation a status from the table above, with its evidence or the
+reason it stays open. Report the audit in the answer as a short list, the
+**Depends on** list, using four words: *proved* (an informal deductive
+argument), *checked* (Certified or Formally checked), *observed*, and *open*
+(Conjectured or Unresolved). A refuted step is not a dependency; it changes
+the claim. Call the
+result complete only when every obligation is listed and none is open;
+otherwise name the open ones.
+
 ## Verification scope
 
 Separate the mathematical model, its representation, the implementation,
@@ -91,7 +118,7 @@ without them and state which verification remains unperformed. Do not describe
 unexecuted code as checked. Keep exploratory holes separate from completed
 proof artifacts. Preserve the original statement and accepted source files.
 
-For a sustained investigation, a useful ledger row is:
+For a sustained investigation, keep the [dependency audit](#dependency-audit) as a ledger, one row per obligation:
 
 `claim | assumptions | prerequisites | evidence/status | artifact | open step`
 

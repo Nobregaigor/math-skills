@@ -1,0 +1,40 @@
+Let \(A=\{1,2,3\}\) and \(B=\{4,5,6,7\}\). The weighted degrees are \(8/5\) on \(A\) and \(6/5\) on \(B\), so
+\[
+L=\frac25
+\begin{pmatrix}
+4I_3&-J_{3\times4}\\
+-J_{4\times3}&3I_4
+\end{pmatrix}.
+\]
+
+Its complete spectrum is:
+
+| Eigenvalue | Multiplicity | Eigenspace |
+|---|---:|---|
+| \(0\) | \(1\) | \(\operatorname{span}\{(1,1,1,1,1,1,1)\}\) |
+| \(6/5\) | \(3\) | Vectors supported on \(B\), summing to zero |
+| \(8/5\) | \(2\) | Vectors supported on \(A\), summing to zero |
+| \(14/5\) | \(1\) | \(\operatorname{span}\{(4,4,4,-3,-3,-3,-3)\}\) |
+
+For completeness, an eigenbasis consists of the constant vector, \(e_1-e_2,e_1-e_3\), \(e_4-e_5,e_4-e_6,e_4-e_7\), and the last displayed vector. Lean verifies an explicit inverse to this change of coordinates and its diagonalization of \(L\). Thus all seven dimensions are accounted for, with the stated multiplicities.
+
+The **best constant is \(\boxed{c=6/5}\)**. Write
+\[
+Q(x)=\sum_{i<j}w_{ij}(x_i-x_j)^2.
+\]
+If \(\sum_i x_i=0\), direct expansion gives
+\[
+Q(x)-\frac65\sum_i x_i^2
+=\frac25\sum_{i\in A}x_i^2
++\frac45\left(\sum_{i\in A}x_i\right)^2
+\ge0.
+\]
+Equality holds exactly for
+\[
+x=(0,0,0,p,q,r,-p-q-r),\qquad p,q,r\in\mathbb R.
+\]
+In particular, \(x=(0,0,0,1,-1,0,0)\) has \(Q(x)=12/5\) and \(\sum_i x_i^2=2\), forcing \(c\le6/5\).
+
+The machine-checked proof is in [Bipartite.lean]($TMPDIR/math-formalize-live-snfzyd3q/Bipartite.lean). It checks the Laplacian and energy formulas, eigenbasis, completeness, multiplicities, bound, equality characterization, and optimality.
+
+Verified with Lean **4.35.0** and Mathlib **v4.35.0** using `rtk proxy lean Bipartite.lean` (exit 0; only unused-simplifier warnings). The audited declarations use only standard Lean axioms, with no proof holes or added assumptions.

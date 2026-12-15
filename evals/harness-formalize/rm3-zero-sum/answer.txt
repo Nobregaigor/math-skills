@@ -1,0 +1,50 @@
+The value is **\(0\)**. Each player has exactly one optimal mixed strategy:
+\[
+\boxed{p^*=q^*=\left(\frac12,\frac13,\frac16\right).}
+\]
+Thus the mixed Nash equilibrium is unique.
+
+Let \(u(p,q)=p^{T}Aq\), with the row player maximizing and the column player minimizing.
+
+**Value and optimality.** Direct calculation gives
+\[
+Aq^*=0,\qquad (p^*)^{T}A=0.
+\]
+Consequently, against every pure deviation \(e_i,e_j\),
+\[
+u(e_i,q^*)=0=u(p^*,q^*)=u(p^*,e_j).
+\]
+Every mixed deviation is a convex combination of pure deviations, so these equalities also hold against every mixed strategy. Hence \(p^*\) guarantees at least \(0\), \(q^*\) guarantees at most \(0\), and the value is \(0\).
+
+**All optimal row strategies.** Write \(p=(a,b,c)\), where \(a,b,c\ge0\) and \(a+b+c=1\). Since the value is \(0\), optimality requires the payoff against each pure column to be nonnegative:
+\[
+b-2c\ge0,\qquad -a+3c\ge0,\qquad 2a-3b\ge0.
+\]
+Conversely, these inequalities guarantee nonnegative payoff against every mixed column strategy, so they suffice for optimality.
+
+They imply
+\[
+3c\ge a\ge\frac32b\ge3c.
+\]
+Thus every inequality is equality: \(a=3c\), \(b=2c\). Normalization gives \(6c=1\), hence \(p=p^*\). This argument includes boundary strategies.
+
+**All optimal column strategies.** Write \(q=(d,e,f)\), with nonnegative coordinates summing to \(1\). Optimality is equivalent to requiring every pure row’s payoff to be nonpositive:
+\[
+-e+2f\le0,\qquad d-3f\le0,\qquad -2d+3e\le0.
+\]
+These imply
+\[
+3f\ge d\ge\frac32e\ge3f.
+\]
+Therefore \(d=3f\), \(e=2f\), and normalization gives \(q=q^*\).
+
+Finally, consider any Nash equilibrium \((p,q)\), with payoff \(t\). Deviating to \(p^*\) gives the row player \(0\), so \(t\ge0\). Deviating to \(q^*\) gives the column player row payoff \(0\), so \(t\le0\). Therefore \(t=0\), and its pure-deviation inequalities are precisely those above. They force \(p=p^*\) and \(q=q^*\), proving uniqueness.
+
+The coordinate classifications, candidate payoff identities, mixed bounds, and uniqueness from all six pure-deviation inequalities were checked with Lean 4.35.0 and Mathlib in [Game.lean](Game.lean), using `lean Game.lean`, with no proof holes.
+
+**Depends on**
+
+- **Proved:** Pure-deviation inequalities extend to mixed deviations by linearity.
+- **Checked:** The candidate is a probability vector and guarantees payoff \(0\).
+- **Checked:** The optimality inequalities force the stated coordinates, including boundary cases.
+- **Proved:** Every Nash equilibrium has payoff \(0\); **checked:** its six inequalities force the unique pair.

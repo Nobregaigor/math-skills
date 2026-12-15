@@ -1,0 +1,27 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "case": "three-action-zero-sum",
+  "arm": "router",
+  "environment": "mathlib",
+  "project": "$TMPDIR/math-formalize-live-17evx0re",
+  "command": [
+    "rtk",
+    "proxy",
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "--json",
+    "-C",
+    "$TMPDIR/math-formalize-live-17evx0re",
+    "-o",
+    "$REPO/evals/harness-formalize/rm2-zero-sum/answer.txt",
+    "$math\n\nIn a two-player zero-sum game the row payoff matrix is A=[[0,-1,2],[1,0,-3],[-2,3,0]]. Compute the value and all optimal mixed strategies of each player, and prove the complete claim using inequalities against every pure deviation. Determine whether the resulting mixed Nash equilibrium is unique; do not assume that full-support indifference alone proves uniqueness."
+  ],
+  "lean_files": 1,
+  "cli_version": "codex-cli 0.166.0"
+}

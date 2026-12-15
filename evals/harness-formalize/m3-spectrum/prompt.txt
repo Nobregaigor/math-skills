@@ -1,0 +1,5 @@
+$math-formalize
+
+Take the complete bipartite graph with parts of sizes three and four and give every edge weight 2/5. For the unnormalized real Laplacian L=D-A, compute its complete spectrum with multiplicities. Prove the best constant c for which sum_{i<j} w_ij(x_i-x_j)^2>=c sum_i x_i^2 for every vector with sum_i x_i=0, and provide equality vectors. Justify completeness of the spectral decomposition.
+
+Answer the question and machine-check the answer in Lean.

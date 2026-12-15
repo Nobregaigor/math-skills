@@ -1,0 +1,56 @@
+The complete spectrum is
+\[
+\boxed{0^{(1)},\quad (6/5)^{(3)},\quad (8/5)^{(2)},\quad (14/5)^{(1)}}.
+\]
+The best constant is \(\boxed{c=6/5}\).
+
+Write \(x=(a,b)\in\mathbb R^3\oplus\mathbb R^4\). Then
+\[
+L(a,b)=\frac25\left(4a-\Bigl(\sum b_j\Bigr)\mathbf1_3,\;
+3b-\Bigl(\sum a_i\Bigr)\mathbf1_4\right).
+\]
+Consequently:
+
+| Eigenvalue | Eigenspace | Dimension |
+|---|---|---:|
+| \(0\) | \(\operatorname{span}\{(\mathbf1_3,\mathbf1_4)\}\) | 1 |
+| \(6/5\) | \(\{(0,b):\sum b_j=0\}\) | 3 |
+| \(8/5\) | \(\{(a,0):\sum a_i=0\}\) | 2 |
+| \(14/5\) | \(\operatorname{span}\{g\}\), \(g=(4,4,4,-3,-3,-3,-3)\) | 1 |
+
+These spaces are mutually orthogonal and their dimensions sum to seven, proving completeness, including the stated multiplicities.
+
+For a zero-sum vector, write its unique orthogonal decomposition as
+\[
+x=u+v+tg,
+\]
+where \(u\) and \(v\) belong to the \(8/5\) and \(6/5\) eigenspaces. Since
+\[
+E(x):=\sum_{i<j}w_{ij}(x_i-x_j)^2=x^\mathsf TLx,
+\]
+we obtain
+\[
+E(x)-\frac65\|x\|^2
+=\frac25\|u\|^2+\frac85t^2\|g\|^2\ge0.
+\]
+Equality holds **exactly** for
+\[
+\boxed{x=(0,0,0,b_1,b_2,b_3,b_4),\qquad b_1+b_2+b_3+b_4=0.}
+\]
+For example, \((0,0,0,1,-1,0,0)\) has energy \(12/5\) and squared norm \(2\), so any larger constant fails.
+
+The [Lean proof](<$TMPDIR/math-formalize-live-iix9mlj2/Bipartite.lean>) and [separate audit](<$TMPDIR/math-formalize-live-iix9mlj2/Audit.lean>) both passed using Lean 4.35.0 and Mathlib v4.35.0:
+```sh
+rtk proxy lean -o Bipartite.olean Bipartite.lean
+rtk proxy env LEAN_PATH=".:$LEAN_PATH" lean Audit.lean
+```
+Lean checks explicit eigenbasis coordinates and their inverse. No proof holes or added axioms occur; dependencies are only `propext`, `Classical.choice`, and `Quot.sound`.
+
+**Depends on**
+
+- **Checked:** weighted \(D-A\) formula and energy identity (`lap_D_sub_A`, `dirichlet_identity`).
+- **Checked:** complete eigenbasis, diagonalization, multiplicity counts, and exclusion of other eigenvalues.
+- **Checked:** orthogonality and norm/energy coordinate identities.
+- **Checked:** optimality (`best_constant`) and every equality vector (`equality_vectors`).
+
+No open obligations remain.

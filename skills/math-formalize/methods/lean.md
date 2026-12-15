@@ -58,6 +58,46 @@ When a proof splits into helper lemmas, gate the split before proving them:
    A lemma that restates the target in other words moves the difficulty
    without reducing it.
 
+## Iterate cheaply
+
+Compiles are the unit of cost: each one loads the imports and re-elaborates
+the whole file, and each failed one adds its output to the context. Spend
+them deliberately.
+
+1. **Statements first.** Write every definition and every theorem statement
+   with a `sorry` body and compile once. This surfaces wrong names, missing
+   `noncomputable`, type mismatches, and statements that do not say what was
+   intended before any proof effort is spent on them. Compare the statements
+   with the claim list now, not after the proofs exist.
+2. **Search before guessing.** For a lemma you believe exists, put
+   `example : <statement> := by exact?` or `#check @Candidate.name` in the file
+   and read the reply in the same compile. A guessed name costs a compile when
+   it is wrong.
+3. **Start from the claim's shape.** Take the closest script in
+   [proof patterns](../references/proof-patterns.md) and adapt it.
+4. **Fill proofs in dependency order, several per compile.** Leave the
+   remaining bodies as `sorry` so the file keeps compiling and each error
+   belongs to a proof just written.
+5. **Fix all reported errors before recompiling,** using the
+   [recurring-error table](../references/discovery-and-repair.md#repair-the-errors-that-recur).
+6. **Freeze finished work.** When a block of definitions and lemmas compiles
+   and later proofs are slow, move it to its own file, compile it once, and
+   import it from the working file. In a Lake project make it a module and
+   `lake build` it. Standalone:
+   `lean -o Proved.olean Proved.lean`, then
+   `LEAN_PATH=".:$LEAN_PATH" lean Work.lean` with `import Proved`.
+7. **Stop on repetition.** After two failed repairs of the same goal by the
+   same approach, change the approach: a different tactic family, a helper
+   lemma, a different statement of the same fact, or the informal proof's own
+   steps as `have` lines. After a third distinct approach fails, record the
+   claim as attempted and blocked, with the goal Lean printed, and move on.
+   The remaining claims are still owed.
+
+If a file needs only a few tactics, importing those modules instead of all of
+Mathlib shortens every compile; do this only when the needed imports are
+already known. Time one compile with the shell's `time` before optimizing
+anything.
+
 A residual `sorry` described as an established result is an unverified
 literature dependency; check it through
 [literature search](../../math-solve/methods/literature.md) or keep it open.
@@ -71,6 +111,7 @@ For a specific deeper obligation, select one focused reference directly:
 
 | Obligation | Reference |
 | --- | --- |
+| A proof script for a known claim shape (finite sum, identity, inequality, sharp bound) | [Proof patterns](../references/proof-patterns.md) |
 | Norms, function spaces, quotients, measure or matrix carriers | [Domain representations](../references/domain-representations.md) |
 | Source-facing dependency graph, exact type, hidden assumptions, trust guard | [Dependencies and audit](../references/proof-dependencies-and-audit.md) |
 | Profiled elaboration cost, diagnostic minimization, version regression | [Elaboration and regressions](../references/elaboration-and-regressions.md) |

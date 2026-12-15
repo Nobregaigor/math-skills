@@ -152,15 +152,54 @@ identity and require evidence at the same standard on return.
 
 ## Effort triage
 
-Before choosing a method, classify the task once. The tier sets both how
-widely to explore and how much assurance to buy; revise it when evidence
-shows the task is harder or easier than it looked.
+Before choosing a method, classify the task once, by
+[counted signals](#count-the-signals) and not by impression. The tier sets
+both how widely to explore and how much assurance to buy.
 
 | Tier | Signal | Exploration | Assurance |
 | --- | --- | --- | --- |
-| Routine | Textbook fact or calculation, one evident method, little rides on it | None | A short informal check; no formal artifact |
-| Standard | Known problem class with a real choice of method or representation | Brief [candidate spread](#candidate-spread) | The entry's usual evidence; claims the answer depends on are checked in Lean when it is available |
-| Hard | Open-ended design, optimization, research-level claim, or an obvious approach that looks weak or merely adequate | Full candidate spread, including reformulations | The entry's usual evidence; decisive claims are checked in Lean when it is available, with refutation on the rejected model or approach when that separates them |
+| Routine | No signal. Textbook fact or calculation, one evident method, little rides on it | None | A short informal check; no formal artifact |
+| Standard | One or two signals. Known problem class with a real choice of method or representation | Brief [candidate spread](#candidate-spread) | The entry's usual evidence; claims the answer depends on are checked in Lean when it is available |
+| Hard | Three or more signals. Open-ended design, optimization, research-level claim, or an obvious approach that looks weak or merely adequate | Full candidate spread, including reformulations | The entry's usual evidence; decisive claims are checked in Lean when it is available, with refutation on the rejected model or approach when that separates them |
+
+### Count the signals
+
+Write a one-paragraph outline of the intended argument before any work. Then
+answer each question yes or no from the task as stated and that outline. The
+prose in the table describes typical members of a tier; the count decides.
+
+| # | Signal | Yes when |
+| --- | --- | --- |
+| 1 | Extremal or exhaustive conclusion | The task asks for a sharp bound, an optimum, uniqueness, completeness, or every solution |
+| 2 | Alternating quantifiers over an infinite domain | The claim has the form "for every … there is …" or the reverse, over an infinite or continuous set, including limits and ε–δ statements |
+| 3 | Several conclusions | The task asks for three or more separate claims |
+| 4 | Mixed domains | The outline uses objects or techniques from two or more areas, or changes representation |
+| 5 | No named method | You cannot name one theorem or standard technique that closes the claim and say why its hypotheses hold here |
+| 6 | Long chain | The outline has more than three intermediate claims, each depending on an earlier one |
+| 7 | Open form | The task asks to design, choose, or optimize something, not to establish a given statement |
+
+No signal is Routine, one or two is Standard, three or more is Hard. When an
+answer is unclear, count it as yes.
+
+Two fixed rules sit beside the count. A step that the Routine definition
+below covers (arithmetic, a direct substitution, a textbook identity or
+definition) stays Routine whatever its count. In software optimization, the
+measured gap in [optimize](../../math-code/methods/optimize.md) sets the tier.
+
+Evidence during the work raises the tier by one each time one of these first
+occurs. Nothing lowers it except the user.
+
+- Two attempts have failed at different steps.
+- A small case or a check contradicted the expected answer.
+- Three compiles have failed on the same theorem, or one proof has passed
+  40 lines.
+- The outline was revised and signal 5 or 6 changed to yes.
+
+On a Standard or Hard task, state the tier with the signals counted, for
+example `Tier: Hard (signals 1, 2, 5)`. Two agents given the same task should
+report the same numbers, and a reader can dispute a specific one. The
+thresholds are a convention chosen for consistency; they are not a measure of
+mathematical difficulty.
 
 On a Standard or Hard task, check each load-bearing claim in Lean through
 [math-formalize](../../math-formalize/SKILL.md) when Lean is installed, and

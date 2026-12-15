@@ -64,7 +64,9 @@ adding the desired conclusion as a premise.
 ## Close the obligations
 
 Name helper lemmas where they capture reusable mathematical meaning, not
-merely a single manipulation. Distinguish all-required prerequisites from
+merely a single manipulation. When the argument is too large to hold as one
+chain, split it with [decomposition](../../math-solve/methods/decompose.md)
+and check that the lemma statements entail the target before proving them. Distinguish all-required prerequisites from
 alternative routes. Discharge obligations at the places they are consumed.
 
 For a numerical or combinatorial discovery, explain how it becomes a general

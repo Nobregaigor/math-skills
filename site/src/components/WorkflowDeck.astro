@@ -2,7 +2,8 @@
 // Workflow certificate tags. Each tag is a button; pressing it flips the tag over and opens its back
 // as a native <dialog> in the same tag shape. Backs are rendered at build time; one dialog swaps panels.
 import Mosaic from './Mosaic.astro';
-import { REPO, workflows, details } from '../data';
+import { workflows, details } from '../data';
+import { skillUrl } from '../lib/routes.mjs';
 const all = [
   { id: 'math', name: 'math', skill: 'math', port: 'yellow', blurb: 'Just ask. It picks the right workflow for you.', router: true },
   ...workflows.map((w) => ({ ...w, router: false })),
@@ -61,7 +62,7 @@ const seedOf = (i: number) => 13 + i * 7;
           </>}
           {d.hands.length === 0 && <p class="wf-note">Runs after any workflow, whenever a result needs to reach someone without a math background.</p>}
 
-          <a class="btn btn-ink wf-src" href={`${REPO}/blob/main/skills/${w.skill}/SKILL.md`}>Read {w.skill}/SKILL.md</a>
+          <a class="btn btn-ink wf-src" href={skillUrl(`${w.skill}/SKILL`)}>Read the {w.skill} skill</a>
         </article>
       );
     })}

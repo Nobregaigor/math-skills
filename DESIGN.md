@@ -276,6 +276,26 @@ White, a 1.5px ink outline and the long-corner silhouette, with a 200px minimum 
 
 Every tag is a button. Pressing one flips it over: the tag turns 90deg on the Y axis, hides, and its back opens as a native `<dialog>`. The dialog grows out of the tag's own on-screen box and finishes the turn, which takes 460ms with an exponential ease-out. Closing plays the same move in reverse and hands focus back to the tag. Under reduced motion the dialog opens and closes with no flip.
 
+### Docs Pages (Learn, Skills)
+`/learn/` renders `docs/lean/*.md` and `/skills/` renders `skills/**/*.md`, straight from the repository through Astro content collections. Nothing is copied: edit the markdown and rebuild.
+
+Each page uses the same parts:
+- **Header:** the shared nav on a short violet band, a one-row mosaic seam, then graph paper.
+- **Sidebar:** links are plain text, faded to 42% until the pointer or focus enters. The current page stays full strength with the tag treatment: white, ink outline, 8px radius. A 1.5px ink rule on its right splits it from the reading sheet. On phones it folds into a "Library" or "Chapters" disclosure.
+- **Reading sheet:** the prose sits on a paper sheet (1px rule border, 18px radius) laid over the graph paper, about 40rem wide at 16px with 1.65 line height, so long text reads on a clean ground. Each h2 after the first opens with a hairline rule.
+- **On this page:** a quiet rail of short ticks, one per h2; the tick for the section being read is longer and violet. Hovering or focusing a tick shows only that section's title in a small ink chip to its left, and clicking jumps there. No panel opens over the text. Hidden on phones.
+
+Inside the prose:
+- **Code** sits in violet-900 panels with a small language label and a Copy button that appears on hover, with the `certificate-night` Shiki theme, built from site tokens: pink keywords, sky types, yellow function names, mint strings, violet-grey comments.
+- **Inline code** sits on a violet-50 chip.
+- **Math** renders with KaTeX.
+- **Tables and blockquotes** carry the 1.5px ink outline.
+- **A skill page** opens with its frontmatter description in a yellow tag box.
+- **Learn chapters** end with previous and next tags.
+- **Every page** names its source file and links to it on GitHub.
+
+**Links:** relative links between markdown files are rewritten at build time to the page that renders the target. Links to any other repository file go to GitHub.
+
 ### Tag Back (workflow dialog)
 The back keeps the tag's shape at dialog scale: white, a 1.5px ink outline, a 56px long corner and a violet punch hole. The parts, top to bottom:
 - **Header:** a 4×4 mosaic badge in the workflow's port color, the name in display type, and the skill name in mono.

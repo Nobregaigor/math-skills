@@ -93,14 +93,3 @@ For formal carrier transport, use
 [domain representations](../../math-formalize/references/domain-representations.md).
 For categorical quotients or universal constructions, use
 [categories and homology](categories-homological.md).
-
-## Source trail and limits
-
-Original synthesis using supplied `math-skills-main`:
-`research-set-theory/references/domain-playbook.md`,
-`research-set-theory/references/acceptance-cases.md`, and
-`research-mathematical-logic/references/domain-playbook.md`.
-The explicit Cantor–Bernstein derivation and quotient procedure develop the
-source's cardinal-map and foundation checks. Forcing, inner-model theory, and
-large-cardinal consistency need separate subject-specific arguments; this leaf
-does not supply those constructions.

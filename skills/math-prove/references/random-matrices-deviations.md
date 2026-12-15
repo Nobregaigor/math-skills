@@ -119,14 +119,3 @@ the result is an expectation, failure bound, or asymptotic rate.
 This reference does not prove a general semicircle or sample-covariance law,
 edge universality, or arbitrary sketch accuracy. Those remain theorem-specific
 applications with their exact moment and dependence obligations.
-
-## Source files read
-
-In `math-skills-main`, each of `research-random-matrix-theory`,
-`research-randomized-numerical-linear-algebra`, and `research-large-deviations`:
-`references/domain-playbook.md`, `references/method-selection.md`, and
-`references/acceptance-cases.md`.
-
-In `LeanAutoformalizationSkills-main`:
-`skills/lean-learnings/references/advanced_analysis_patterns.md` (spatial
-maxima, finite-family independence, and concentration proof architecture).

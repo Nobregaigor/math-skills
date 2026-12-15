@@ -117,12 +117,3 @@ The complexes `Z --3--> Z` and `Z --0--> Z` have identical modules but
 different homology. This checks whether maps were discarded. A nonsplit exact
 sequence can be acyclic without being contractible; a stronger homotopy claim
 needs explicit splitting or appropriate additional hypotheses.
-
-## Source locators read
-
-Original synthesis from `math-skills-main`; the files read in each directory
-were `references/domain-playbook.md`, `references/method-selection.md`,
-and `references/acceptance-cases.md`:
-
-- `research-category-theory/`
-- `research-homological-algebra/`

@@ -115,16 +115,3 @@ randomness source, timing behavior, key storage, or full network protocol.
 For a transmission construction, compose guarantees in the order the operations
 actually occur, and show what a receiver knows at each step. Correct decoding
 and message secrecy require their own arguments even when they share a bit string.
-
-## Source locators read
-
-Original synthesis from `math-skills-main`:
-
-- `research-information-theory/references/domain-playbook.md`
-- `research-information-theory/references/method-selection.md`
-- `research-information-theory/references/acceptance-cases.md`
-- `research-coding-theory/references/domain-playbook.md`
-- `research-coding-theory/references/method-selection.md`
-- `research-coding-theory/references/acceptance-cases.md`
-- `research-mathematical-cryptography/references/playbook.md`
-- `research-mathematical-cryptography/references/command-line.md`

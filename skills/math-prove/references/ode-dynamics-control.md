@@ -135,11 +135,3 @@ For a stability certificate, verify matrix definiteness or the differential
 inequality, invariant domain, and continuation. For control, separately verify
 admissibility, cost, lower bound, and whether necessary conditions are sufficient.
 This guide does not establish arbitrary nonlinear global control or chaos.
-
-## Source files read
-
-In `math-skills-main`, each of `research-ordinary-differential-equations`,
-`research-dynamical-systems`, `research-control-theory`, `research-optimal-control`,
-and `analyze-bifurcations`: `references/domain-playbook.md`,
-`references/method-selection.md`, and `references/acceptance-cases.md`.
-Also `research-stochastic-control/references/playbook.md`.

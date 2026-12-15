@@ -116,17 +116,3 @@ interface. Record a proposed spectral theorem's exact assumptions separately.
 For stronger abstract results, inspect primary statements such as
 [Mathlib's Lax–Milgram development](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LaxMilgram.html)
 in the actual project revision before using a declaration name.
-
-## Source files read
-
-In `math-skills-main`, each of `research-functional-analysis`,
-`research-operator-theory`, `research-integral-equations`,
-`research-nonlinear-analysis`, and `research-mathematical-physics`:
-`references/domain-playbook.md`, `references/method-selection.md`, and
-`references/acceptance-cases.md`.
-
-In `LeanAutoformalizationSkills-main`:
-`skills/lean-learnings/references/advanced_analysis_patterns.md` (closed subspaces,
-coercive carriers, and operator-norm estimates). General spectral classification,
-nonlinear global continuation, and arbitrary ill-posed inversion remain outside
-the worked constructions here.

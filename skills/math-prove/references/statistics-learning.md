@@ -131,11 +131,3 @@ The finite-class proof here does not give a bound for an infinite adaptive
 class, nor a dependence-aware central limit theorem. The identification
 formula is conditional on substantive assumptions and is not an empirical
 test that those assumptions hold.
-
-## Source files read
-
-In `math-skills-main`, each of `research-mathematical-statistics`,
-`research-bayesian-statistics`, `research-causal-inference`, and
-`research-time-series-analysis`: `references/domain-playbook.md`,
-`references/method-selection.md`, and `references/acceptance-cases.md`.
-Also `research-statistical-learning-theory/references/playbook.md`.

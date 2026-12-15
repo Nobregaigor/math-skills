@@ -108,15 +108,3 @@ intertwining equations. Their finite algebraic equalities can be checked exactly
 over the declared field. A floating eigenspace or finite Cayley-graph drawing
 suggests a construction but does not certify invariant decomposition or growth.
 For algorithmic manipulation, use [algebra computation](algebra-computation.md).
-
-## Source locators read
-
-Original synthesis from these `math-skills-main` source directories; in each,
-the files read were `references/domain-playbook.md`,
-`references/method-selection.md`, and `references/acceptance-cases.md`:
-
-- `research-abstract-algebra/`
-- `research-representation-theory/`
-- `research-noncommutative-algebra/`
-- `research-lie-theory/`
-- `research-geometric-group-theory/`

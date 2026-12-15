@@ -88,12 +88,17 @@ Lake project, adapt these commands to the actual file and module:
 
 ```bash
 lake env lean --version
-lake env lean path/to/Target.lean
+lake lean path/to/Target.lean
 lake build Project.Target
 ```
 
-`lake env lean` does not rebuild imported modules; build changed imports (or
-the target) first. For a standalone bundled-library file, invoke the selected Lean compiler
+`lake lean` builds the file's imports and then checks it. `lake env lean`
+checks it without rebuilding imported modules, so build changed imports (or
+the target) first when using that form. Under elan, any of these downloads the
+project's pinned toolchain if it is not installed; see the
+[tool check](../../math-solve/references/tools.md). A `sorry` is a warning,
+not an error: the command exits 0 and the build succeeds, so read the
+diagnostics, not only the exit status. For a standalone bundled-library file, invoke the selected Lean compiler
 directly. Use project instructions when they provide guarded commands. Read
 exit status and diagnostics; later editor output does not repair earlier errors.
 Resolve errors, proof holes, and invalid declarations. Explain material warnings

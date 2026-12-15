@@ -44,7 +44,7 @@ cannot establish compatibility of the whole system.
 ## Number fields and the correct order
 
 Specify the field, its defining polynomial, and the order in which arithmetic
-is performed. For squarefree integer `d`, the quadratic ring of integers is
+is performed. For squarefree integer `d != 1`, the quadratic ring of integers is
 `Z[(1+sqrt(d))/2]` when `d=1 (mod 4)` and `Z[sqrt(d)]` otherwise.
 A suborder has its own index and discriminant.
 
@@ -103,13 +103,3 @@ Use [algebra computation](algebra-computation.md) for exact polynomial identitie
 and [analytic arithmetic](analytic-number-theory.md) for asymptotic estimates.
 Neither a floating embedding nor a finite sample certifies a global class-group,
 Galois-group, or integer-solvability claim.
-
-## Source locators read
-
-Original synthesis from `math-skills-main`; each directory supplied
-`references/domain-playbook.md`, `references/method-selection.md`,
-and `references/acceptance-cases.md`:
-
-- `research-number-theory/`
-- `research-algebraic-number-theory/`
-- `research-galois-theory/`

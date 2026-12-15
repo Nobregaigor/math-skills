@@ -110,11 +110,3 @@ constants, while the remainder argument supplies the analytic assurance.
 For contour computations, list all excluded singularities and branch cuts.
 For limit exchanges involving an integral, use the measurable and integrable
 conditions of [measure integration](measure-integration.md).
-
-## Source files read
-
-In `math-skills-main`, each of `research-real-analysis`,
-`research-complex-analysis`, and `analyze-math-asymptotics`:
-`references/domain-playbook.md`, `references/method-selection.md`, and
-`references/acceptance-cases.md`. These sources guide method choice; the worked
-contour and remainder arguments above retain their own explicit hypotheses.

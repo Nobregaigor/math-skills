@@ -45,22 +45,27 @@ Try direct application, controlled rewriting, and a small `calc` chain before
 expanding a large search. Automation availability depends on Lean/Mathlib and
 imports; check the environment instead of installing a tactic package implicitly.
 
-| Goal shape | Possible tool, when available |
-| --- | --- |
-| Definitional equality | `rfl`, `change`, `dsimp` |
-| Known equations and local normalization | `rw`, `simp`, a narrowed `simp only` |
-| Natural/integer linear arithmetic | `omega` |
-| Commutative polynomial identities | `ring` |
-| Field identities with denominator obligations | `field_simp`, then algebra |
-| Ordered-field linear consequences | `linarith`, optionally with selected facts |
-| Numeric closed propositions | `decide`, `norm_num` |
-| Function or structured equality | Extensionality and pointwise reasoning |
+| Goal shape | Possible tool, when available | Needs Mathlib |
+| --- | --- | --- |
+| Definitional equality | `rfl`, `change`, `dsimp` | No |
+| Known equations and local normalization | `rw`, `simp`, a narrowed `simp only` | No |
+| Natural/integer linear arithmetic | `omega` | No |
+| Mixed equational, propositional, and linear goals | `grind` | No |
+| Commutative polynomial identities | `ring` | Yes |
+| Field identities with denominator obligations | `field_simp`, then algebra | Yes |
+| Ordered-field linear consequences | `linarith`, optionally with selected facts | Yes |
+| Numeric closed propositions | `decide`; `norm_num` | `norm_num` only |
+| Function or structured equality | Extensionality and pointwise reasoning | No |
+
+Without Mathlib the tactics marked Yes fail as unknown tactics; that is a
+missing library, not a false goal.
 
 Inspect all generated goals. Clearing denominators introduces nonzero
 conditions; a numerical decision proves the closed proposition presented to it,
 not a stronger universally quantified statement.
 
-`native_decide` and other compiler-backed evaluation add a compiler-trust axiom
+`native_decide` and other compiler-backed evaluation (`decide +native`,
+`bv_decide`) add a compiler-trust axiom
 to `#print axioms`; kernel `decide` itself adds none. Check the selected version's
 report when that matters to the assurance claim.
 

@@ -111,18 +111,3 @@ and the norm computation; distributed norms need global reductions. A pure
 Neumann problem requires compatibility and a gauge rather than an unexplained
 pinned value. Mesh refinement supplies empirical evidence unless a matching
 error theorem closes the bound.
-
-## Source locators
-
-Supplied `math-skills-main` conceptual inputs:
-
-- `compute-with-scipy/references/library-playbook.md`, ODE status, stiffness,
-  events, and local/global error; `scripts/numerical.py`, polynomial-IVP branch.
-- `solve-differential-algebraic-equations/references/playbook.md`, initialization
-  and index-one limits; `scripts/linear_dae.py`, `compute`, elimination and
-  separate algebraic/time diagnostics.
-- `solve-pde-with-fenicsx/references/library-playbook.md`, weak-form and
-  discretization scope; `scripts/example.py`, manufactured-solution checks.
-
-The scalar, DAE, and cubic FEM examples above are independent derivations.
-No numerical runtime or general PDE accuracy certificate is asserted.

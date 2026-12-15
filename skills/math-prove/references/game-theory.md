@@ -116,11 +116,3 @@ indifference equations and then omitting unused actions is insufficient.
 For large finite zero-sum models use the
 [certificate guide](../../math-algorithms/references/certificates.md), preserving
 the sign conventions and payoff interpretation.
-
-## Source locators read
-
-Original synthesis from `math-skills-main`:
-
-- `research-game-theory/references/domain-playbook.md`
-- `research-game-theory/references/method-selection.md`
-- `research-game-theory/references/acceptance-cases.md`

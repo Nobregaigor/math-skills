@@ -92,14 +92,3 @@ For assumptions and replay, use
 [dependency auditing](proof-dependencies-and-audit.md). For a remaining
 mathematical obligation, return to proof construction rather than increasing
 resource allowances to conceal a changed statement.
-
-## Source trail
-
-Original synthesis using `LeanAutoformalizationSkills-main`:
-`skills/lean-elaboration/SKILL.md`,
-`skills/lean-learnings/references/Lean4_EuclideanSpace_Elaboration_Guide.md`;
-and `skills-main`: `skills/lean-mwe/SKILL.md`,
-`skills/lean-bisect/SKILL.md`, `skills/mathlib-build/SKILL.md`.
-The sources disagree on some universal instance-cache placement rules; this
-guide retains local measured experiments rather than endorsing either rule
-as a portable guarantee.

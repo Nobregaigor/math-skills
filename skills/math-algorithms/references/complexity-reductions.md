@@ -143,17 +143,3 @@ Report the construction, proof directions, encoding and cost bounds, applicable
 source theorem, and remaining assumptions. If only a transformation is proved,
 state exactly that. Use [algorithm analysis](../methods/analyze.md) for the
 surrounding resource report.
-
-## Source locators
-
-Supplied `math-skills-main` conceptual inputs:
-
-- `research-mathematical-complexity/references/domain-playbook.md`, “Select
-  the method,” verifier size, reduction direction, and encoded cost.
-- `research-mathematical-complexity/references/acceptance-cases.md`, reversed
-  hardness reduction; `references/method-selection.md`, reduction obligations.
-- `research-approximation-algorithms/references/method-selection.md`, feasibility
-  after reduction or relaxation.
-
-The explicit clause-occurrence construction and its proofs here are sufficient
-for the stated equivalence; no external hardness fact is silently assumed.

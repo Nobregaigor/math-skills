@@ -18,7 +18,10 @@ Circular dependence requires a genuine closing argument, not mutual citation.
 ## Review the argument at its own assurance level
 
 - **Deduction:** justify theorem hypotheses, directions of implication,
-  case exhaustiveness, limiting operations, and exceptional cases. Use
+  case exhaustiveness, limiting operations, and exceptional cases. Locate
+  where each hypothesis of the target is used; a proof that never uses one
+  either has a gap or proves a stronger statement, which a known
+  counterexample would refute. Use
   [proof construction](../../math-prove/methods/construct.md) for domain checks.
 - **Algorithm:** check representation, invariants, termination, success and
   failure coverage, and the actual cost model. Use

@@ -115,19 +115,3 @@ Return estimated/selected quantities, the observation-equivalence class or
 nullspace, model assumptions, uncertainty type, and actual validation evidence.
 Use [modeling](../methods/model.md) when changing the observation process and
 [linear computation](numerical-linear-optimization.md) for solver details.
-
-## Source locators
-
-Supplied `math-skills-main` conceptual inputs:
-
-- `solve-inverse-problems/references/domain-playbook.md`, nullspace,
-  Tikhonov uniqueness and bias; `references/acceptance-cases.md`.
-- `compute-with-numpy/scripts/analyze.py`, `compute`, augmented regularization
-  solve and stationarity diagnostics.
-- `analyze-data-with-statsmodels/references/library-playbook.md`, OLS oracle,
-  sampling/causal distinction; `scripts/fit_ols.py`, `compute`, leverage checks.
-- `infer-with-pymc/references/library-playbook.md`, conjugate check and smoke
-  limitations; `scripts/example.py`, sampler diagnostics and recorded backend.
-
-The numeric examples above are derived independently; no fitting or sampling
-run is claimed.

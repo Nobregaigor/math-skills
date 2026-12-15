@@ -106,22 +106,3 @@ version-specific statuses. Recompute objectives, residuals, bound violations,
 and integrality from original inputs. Record actual commands and diagnostics.
 Use [certificates](../../math-algorithms/references/certificates.md) to package
 the exact input and accepted evidence.
-
-## Source locators
-
-Supplied `math-skills-main` conceptual inputs:
-
-- `compute-with-numpy/references/library-playbook.md`, residual/conditioning and
-  shape traps; `scripts/analyze.py`, `compute`, least-squares diagnostics.
-- `compute-with-scipy/scripts/numerical.py`, `compute`, LP/transport branches.
-- `optimize-with-cvxpy/references/library-playbook.md`, solver status and original
-  feasibility; `scripts/example.py`, independent geometric oracle.
-- `optimize-with-scip/references/playbook.md`, incumbent/bounds/termination;
-  `scripts/solve_milp.py`, `compute`, feasibility and integrality diagnostics.
-- `research-optimization-theory/references/domain-playbook.md`, KKT sufficiency,
-  existence, and nonconvex failure; `references/acceptance-cases.md`.
-- `research-numerical-analysis/references/domain-playbook.md`, conditioning,
-  forward/backward error, stopping and directed-rounding scope;
-  `references/method-selection.md` and `references/acceptance-cases.md`.
-
-These worked rational certificates do not report a run of any solver.

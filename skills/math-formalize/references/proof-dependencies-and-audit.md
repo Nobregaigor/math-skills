@@ -70,6 +70,12 @@ all declarations through the kernel. Custom metaprogramming or disabled checking
 can change what a successful ordinary build establishes. Use the project's
 supported replay or independent checker when that assurance is required;
 verify its command semantics rather than assuming an exact module selector.
+Lean's reference manual names `lean4checker` for kernel replay and
+`comparator` for proofs from an untrusted author; neither ships with Lean.
+
+Elaborating a Lean file runs the meta-code it and its imports contain, with
+the user's permissions. Read Lean code and dependencies from an untrusted
+source before compiling them, or compile them in a sandbox.
 
 Lexical scans can miss constructs hidden by syntax or imported code and can
 flag comments or unused declarations. Treat scans as triage. Include newly
@@ -87,14 +93,3 @@ A stale success marker cannot override a failed subprocess.
 These mutations assess the guard's scope, not the truth of every future theorem.
 Keep intentionally invalid files outside ordinary proof targets. Follow project
 authorization when any test would execute custom elaboration or change trust settings.
-
-## Source trail
-
-Original synthesis using `LeanAutoformalizationSkills-main`:
-`skills/lean-statement-audit/SKILL.md`,
-`skills/build-proof-dependency-graph/SKILL.md`,
-`skills/lean-orchestrator/references/landing-guards.md`;
-and `math-skills-main`: `audit-lean4-proofs/SKILL.md`,
-`formalize-math-proofs/SKILL.md`.
-Project-specific frozen-file approval, provider quarantine, and publication
-procedures were intentionally not generalized into mandatory steps here.

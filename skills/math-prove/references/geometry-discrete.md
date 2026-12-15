@@ -107,12 +107,3 @@ For an optimized algorithm, compare its output with these semantic certificates
 instead of relying only on the internal sweep or stack trace.
 Use [algebra computation](algebra-computation.md) for exact nullspaces and
 [algorithm design](../../math-algorithms/methods/design.md) for resource guarantees.
-
-## Source locators read
-
-Original synthesis from `math-skills-main`; each directory supplied
-`references/domain-playbook.md`, `references/method-selection.md`,
-and `references/acceptance-cases.md`:
-
-- `research-discrete-geometry/`
-- `research-computational-geometry/`

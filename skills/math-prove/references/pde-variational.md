@@ -124,15 +124,3 @@ approximations in a declared norm against the proved stability estimate.
 Corner-incompatible initial and boundary conditions can preclude the requested
 classical solution while leaving a weaker problem meaningful. Keep that change
 of solution notion explicit.
-
-## Source files read
-
-In `math-skills-main`, each of `research-partial-differential-equations`,
-`research-calculus-of-variations`, `research-sobolev-spaces`,
-`research-finite-element-methods`, `research-numerical-pde`, and
-`research-potential-theory`: `references/domain-playbook.md`,
-`references/method-selection.md`, and `references/acceptance-cases.md`.
-
-In `LeanAutoformalizationSkills-main`:
-`skills/lean-learnings/references/advanced_analysis_patterns.md` (weighted
-Neumann gauges, coercivity, and transporting constrained Hilbert solutions).

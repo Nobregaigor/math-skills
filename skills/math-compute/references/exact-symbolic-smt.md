@@ -104,18 +104,3 @@ describe a solver query as proof-assistant checked unless that check occurred.
 Return original formula, domains, exact transformed result, complete versus
 partial coverage, certificate or model, tool identity and actual execution
 status. More precision does not repair an invalid symbolic branch.
-
-## Source locators
-
-Supplied `math-skills-main` conceptual inputs:
-
-- `compute-with-sympy/SKILL.md`, domain-preserving transformation and solver
-  selection; `references/library-playbook.md`, removable singularity.
-- `compute-with-sympy/scripts/calculate.py`, `compute` expression parser and
-  denominator tracking, especially lines 24–155 of the supplied snapshot.
-- `research-computational-algebra/references/domain-playbook.md`, ideal
-  membership, elimination, specialization; `references/acceptance-cases.md`.
-- `solve-with-z3/references/playbook.md`, query interpretation and acceptance
-  cases; `scripts/solve_smt.py`, `compute`, status/model/core handling.
-
-The examples above are derived exact arguments, not claims that these tools ran.

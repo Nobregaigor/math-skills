@@ -89,13 +89,3 @@ Use [statement auditing](proof-dependencies-and-audit.md) when a representation
 change touches a source-facing constant, and
 [performance diagnosis](elaboration-and-regressions.md) when the reason for the
 change is elaboration cost. A speed improvement supplies no semantic evidence.
-
-## Source trail
-
-Original synthesis using supplied `LeanAutoformalizationSkills-main`:
-`skills/lean-learnings/references/advanced_analysis_patterns.md`,
-`skills/lean-learnings/references/Lean4_EuclideanSpace_Elaboration_Guide.md`, and
-`skills/lean-project-architecture/references/project-architecture.md`.
-The finite norm calculation is derived here. The function-space routes are
-proof designs, not claims that particular Mathlib declarations were compiled
-for every described construction.

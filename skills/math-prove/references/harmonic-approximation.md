@@ -114,14 +114,3 @@ numerical spectrum tests a discretization; it does not establish completeness.
 The worked argument covers uniform Fejer approximation and finite orthogonal
 projection. It does not establish arbitrary Fourier pointwise convergence,
 wavelet basis existence, or a universal nonlinear compression rate.
-
-## Source files read
-
-In `math-skills-main`, each of `research-harmonic-analysis`,
-`research-approximation-theory`, and `research-wavelet-analysis`:
-`references/domain-playbook.md`, `references/method-selection.md`, and
-`references/acceptance-cases.md`.
-
-In `LeanAutoformalizationSkills-main`:
-`skills/lean-learnings/references/advanced_analysis_patterns.md` (finite
-telescoping identities before norm estimates and separate limit closure).

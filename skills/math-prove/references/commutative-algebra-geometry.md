@@ -114,14 +114,3 @@ the original generators, field, and exceptional loci. A numerical root list
 does not certify an ideal equality, radical, or scheme isomorphism.
 For elimination and reconstruction use [algebra computation](algebra-computation.md);
 for exactness use [categories and homological algebra](categories-homological.md).
-
-## Source locators read
-
-Original synthesis from `math-skills-main`:
-
-- `research-commutative-algebra/references/domain-playbook.md`
-- `research-commutative-algebra/references/method-selection.md`
-- `research-commutative-algebra/references/acceptance-cases.md`
-- `research-algebraic-geometry/references/domain-playbook.md`
-- `research-algebraic-geometry/references/method-selection.md`
-- `research-algebraic-geometry/references/acceptance-cases.md`

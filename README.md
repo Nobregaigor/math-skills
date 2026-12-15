@@ -202,8 +202,12 @@ python3 scripts/build_coverage.py --check
 python3 -m unittest discover -s tests
 ```
 
-These need only the Python standard library. To check the Lean example too,
+These need only the Python standard library. CI also runs `ruff check .`,
+`ruff format --check .` (ruff 0.15.1), [markdownlint](https://github.com/DavidAnson/markdownlint-cli2),
+and the site build. To check the Lean example too,
 run `lean skills/math-formalize/assets/Certificate.lean` with Lean 4.35.0.
+
+Report security issues privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

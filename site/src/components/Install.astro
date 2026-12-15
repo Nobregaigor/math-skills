@@ -1,0 +1,20 @@
+---
+import Mosaic from './Mosaic.astro';
+import { installs } from '../data';
+---
+<div class="install" id="install" data-install>
+  <div role="tablist" aria-label="Choose your agent">
+    {installs.map((it, i) => (
+      <button role="tab" id={`tab-${i}`} aria-controls={`cmd-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{it.agent}</button>
+    ))}
+  </div>
+  {installs.map((it, i) => (
+    <div class="cmd" role="tabpanel" id={`cmd-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
+      <pre>{it.cmd.split('\n').map((l) => <><span class="p" aria-hidden="true">$ </span>{l}{'\n'}</>)}</pre>
+      <button class="btn btn-copy" type="button" data-copy={it.cmd}>
+        <Mosaic class="copy-tile" cols={1} rows={1} size={14} palette={['violet-500', 'violet-100']} seed={2 + i} group />
+        <span>Copy</span>
+      </button>
+    </div>
+  ))}
+</div>

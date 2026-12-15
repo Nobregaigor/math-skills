@@ -1,0 +1,9 @@
+---
+// Evidence mark. The ring's stroke pattern carries the state (solid, double, dashed, broken); color never does alone.
+import type { MarkState } from '../data';
+interface Props { state: MarkState; size?: number; label?: string }
+const { state, size = 22, label } = Astro.props;
+---
+{label
+  ? <span class="mark"><svg width={size} height={size} aria-hidden="true"><use href={`#m-${state}`} /></svg>{label}</span>
+  : <svg width={size} height={size} aria-hidden="true"><use href={`#m-${state}`} /></svg>}

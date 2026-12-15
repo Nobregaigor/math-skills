@@ -3,3 +3,7 @@ __pycache__/
 
 # Bulky A/B run outputs (reports and harness stay tracked)
 evals/ab-runs/
+
+# Impeccable scratch: throwaway variations and review captures
+.impeccable/variations/
+.impeccable/review/

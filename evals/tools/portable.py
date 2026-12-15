@@ -23,10 +23,15 @@ def _prefixes():
 PREFIXES = _prefixes()
 
 
+# Some tools name directories after a path with every separator and dot turned into "-",
+# e.g. /Users/name/.cache/x -> -Users-name--cache-x. Drop the whole component.
+SLUGGED = re.compile(r"-(?:Users|home)-[A-Za-z0-9_]+[\w.-]*")
+
+
 def portable(text: str) -> str:
     for pattern, replacement in PREFIXES:
         text = pattern.sub(replacement, text)
-    return text
+    return SLUGGED.sub("$SLUG", text)
 
 
 def portable_file(path: Path) -> None:
@@ -47,4 +52,5 @@ if __name__ == "__main__":
     assert home not in out
     escaped = portable(json.dumps(f"ok\n{home}/.elan/x"))
     assert home not in escaped and "\\n~/.elan/x" in escaped, escaped
+    assert portable("/x/-Users-someone--cache-dir/y") == "/x/$SLUG/y"
     print("ok")

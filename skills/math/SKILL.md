@@ -34,3 +34,9 @@ evident on inspection, does not.
 
 If no formal proof or executed check ran, say so in one line of the answer,
 so the user knows the result is an informal argument.
+
+End a Standard or Hard answer with a **Depends on** list from the
+[dependency audit](../math-solve/references/contract.md#dependency-audit): one line per step the conclusion
+needs, including steps the question did not mention and bridges the argument
+uses without stating, each marked proved, checked, observed, or open. Call
+the result complete only when no line is open.

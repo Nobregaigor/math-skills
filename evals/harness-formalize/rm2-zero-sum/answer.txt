@@ -1,0 +1,49 @@
+The value is **\(v=0\)**. Each player has exactly one optimal mixed strategy:
+\[
+\boxed{x^*=y^*=\left(\frac12,\frac13,\frac16\right)}.
+\]
+Consequently, the mixed Nash equilibrium is unique.
+
+Write \(u(x,y)=x^\top Ay\), with the row player maximizing.
+
+For \(s=(1/2,1/3,1/6)\), direct calculation gives
+\[
+As=0,\qquad s^\top A=0.
+\]
+Thus every pure row deviation against \(s\) earns \(0\), and every pure column deviation against \(s\) gives the row player \(0\). By linearity,
+\[
+u(x,s)=0=u(s,y)
+\]
+for every mixed \(x,y\). Hence \(s\) guarantees \(0\) for both players, proving the value and optimality.
+
+To prove **all** optimal strategies have been found, including possible boundary strategies, let \(x=(a,b,c)\) be any optimal row strategy. Its payoffs against the three pure columns must satisfy
+\[
+d_1=b-2c\ge0,\qquad
+d_2=-a+3c\ge0,\qquad
+d_3=2a-3b\ge0.
+\]
+But identically,
+\[
+3d_1+2d_2+d_3=0.
+\]
+Since every coefficient is positive, all three \(d_j\) must vanish. Therefore \(b=2c\), \(a=3c\), and normalization gives \(6c=1\). Thus \(x=s\).
+
+Likewise, if \(y=(a,b,c)\) is any optimal column strategy, the payoffs of every pure row deviation satisfy
+\[
+r_1=-b+2c\le0,\qquad
+r_2=a-3c\le0,\qquad
+r_3=-2a+3b\le0.
+\]
+Again,
+\[
+3r_1+2r_2+r_3=0,
+\]
+so every \(r_i=0\). This forces \(b=2c\), \(a=3c\), hence \(y=s\).
+
+Finally, consider any Nash equilibrium \((x,y)\) with payoff \(w\). Deviating to \(s\) gives
+\[
+0=u(s,y)\le w\le u(x,s)=0,
+\]
+so \(w=0\). The pure-deviation inequalities then give precisely the inequalities above, forcing \(x=y=s\). This proves uniqueness without presuming full support.
+
+The saddle identities, both inequality classifications, and equilibrium uniqueness were checked in Lean 4.35.0 with Mathlib, without proof holes: [Game.lean]( $TMPDIR/math-formalize-live-17evx0re/Game.lean).

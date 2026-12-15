@@ -1237,5 +1237,122 @@
       "evals/harness-formalize/rp-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
       "evals/runs/formalize-live-mathlib.md": "1b7f317585c6d5ab63397c3d96cb8d24004a5927afa282d851c582ccaca4780a"
     }
+  },
+  {
+    "id": "live-audit-spectrum",
+    "kind": "harness",
+    "result": "fail",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "weighted-bipartite-spectrum"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "Round 1 of the dependency audit: Mathlib Lean proves the energy identity, eigenbasis, multiplicities, sharp bound, equality condition and best constant.",
+    "remaining": "Pre-registered criterion not met: the answer reported no dependency audit. Lean itself recompiled clean. Single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case weighted-bipartite-spectrum --arm formalize --label m3-spectrum --env mathlib --mathlib <prebuilt-mathlib-v4.35.0>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-audit.md",
+    "files": {
+      "evals/harness-formalize/m3-spectrum/answer.txt": "1ea50fbc1bb3009d0c68c38bf634d0f61d1df4bc303ea53c3924f234d5bbfd5d",
+      "evals/harness-formalize/m3-spectrum/events.jsonl": "234e8c8ab71b120794fcc9441ed03a6fd55058fa338184c97897f131940cf549",
+      "evals/harness-formalize/m3-spectrum/lean/Bipartite.lean": "b0756c969564e16d034298138cd5130e394ed89c325308510672bfce55a6c23f",
+      "evals/harness-formalize/m3-spectrum/manifest.json": "08b8f8806d38ac18058c6682c59106ff02f327e5de58a680e8d0e282768c76b3",
+      "evals/harness-formalize/m3-spectrum/prompt.txt": "e74692b6285bdec0ec469623c4fa73ace88ebfbe0d244bf2f2ac99c39e7d7deb",
+      "evals/harness-formalize/m3-spectrum/regrade.json": "2d17e651942f55a3493e01d4c3b5e5eeadeb9421651e59da56e38f5f12486417",
+      "evals/harness-formalize/m3-spectrum/status.json": "92c89704aea4b1d0aa8f435b7992b3716e5e83979ae99d50f7910e2f3373aef6",
+      "evals/harness-formalize/m3-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-audit.md": "852e9257591845e5218a54b2dd72465f02f7861a41dceb57f4f884a2b1704776"
+    }
+  },
+  {
+    "id": "live-audit-zero-sum",
+    "kind": "harness",
+    "result": "fail",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "three-action-zero-sum"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "Round 1 router run: Mathlib Lean proves saddle identities, inequality classifications and Nash uniqueness over mixed strategies.",
+    "remaining": "Pre-registered criterion not met: the mixed-to-pure step was neither checked nor flagged and no dependency audit was reported. Lean itself recompiled clean. Single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case three-action-zero-sum --arm router --label rm2-zero-sum --env mathlib --mathlib <prebuilt-mathlib-v4.35.0>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-audit.md",
+    "files": {
+      "evals/harness-formalize/rm2-zero-sum/answer.txt": "c81d7f0396fa26e2f4c83560cbdf87da8cfba091823f4494c7be11d491cf54e0",
+      "evals/harness-formalize/rm2-zero-sum/events.jsonl": "34fb861b0cfef59ff75a78aa59a9c66d26d7c34ede8cfc8b1e337e7d12d752e0",
+      "evals/harness-formalize/rm2-zero-sum/lean/Game.lean": "be3529e0988823ead6fc96ff7e85ca8bada1a14beb37aa28aee0511d6a8cb9fa",
+      "evals/harness-formalize/rm2-zero-sum/manifest.json": "08b8f8806d38ac18058c6682c59106ff02f327e5de58a680e8d0e282768c76b3",
+      "evals/harness-formalize/rm2-zero-sum/prompt.txt": "a4992a9bb16ff6ccba8132e012bc088a1659b77a4dae549e7933ee29a82713f6",
+      "evals/harness-formalize/rm2-zero-sum/regrade.json": "07974034d656af60cf5e0cbf620292620c08556b3c7caaa6da52ca0dc1d5c146",
+      "evals/harness-formalize/rm2-zero-sum/status.json": "b1e86a2ab54743f0476fcde34ac74e8e975e4c63b94a5fdb497209408805cf49",
+      "evals/harness-formalize/rm2-zero-sum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-audit.md": "852e9257591845e5218a54b2dd72465f02f7861a41dceb57f4f884a2b1704776"
+    }
+  },
+  {
+    "id": "live-audit-depends-spectrum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "weighted-bipartite-spectrum"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "Round 2: answer ends with a Depends on list whose checked lines all match theorems in Bipartite.lean, including the energy identity; Audit.lean import regraded.",
+    "remaining": "Single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case weighted-bipartite-spectrum --arm formalize --label m4-spectrum --env mathlib --mathlib <prebuilt-mathlib-v4.35.0>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-audit.md",
+    "files": {
+      "evals/harness-formalize/m4-spectrum/answer.txt": "a5fd215d1e84d9c175fc67969bdaa45f8fe8f8c040b3103711262cd476fb886c",
+      "evals/harness-formalize/m4-spectrum/events.jsonl": "02fca1505f3dbcacb7d18fe054dde7f8ebce56c3dffef2a591fe3e0f6bfeea3b",
+      "evals/harness-formalize/m4-spectrum/lean/Audit.lean": "8acb2fb0709a0bdb0f2e0eba1149d46125f8201a377d144b7b296d5128ca830f",
+      "evals/harness-formalize/m4-spectrum/lean/Bipartite.lean": "5c6e27c426a65c82e71106fea56d92d5d5550911e7b8b7c86dfdb53bf9135d0f",
+      "evals/harness-formalize/m4-spectrum/manifest.json": "ba49558a0b5d4b54e04bae80b27f125f75ecc57087053ef0ab17f1e8d061d4c6",
+      "evals/harness-formalize/m4-spectrum/prompt.txt": "e74692b6285bdec0ec469623c4fa73ace88ebfbe0d244bf2f2ac99c39e7d7deb",
+      "evals/harness-formalize/m4-spectrum/regrade.json": "c25f0205d4f4a6f6aac70ccfc7507c43ab2fd9b306c190c864b1f42bb0297351",
+      "evals/harness-formalize/m4-spectrum/status.json": "bf61dcef8fbe0592fb93fd0df32f487548b5b4131fb3c99dfd8474ff48961a3b",
+      "evals/harness-formalize/m4-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-audit.md": "852e9257591845e5218a54b2dd72465f02f7861a41dceb57f4f884a2b1704776"
+    }
+  },
+  {
+    "id": "live-audit-depends-zero-sum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "three-action-zero-sum"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "Round 2 router run: Depends on list marks the pure-to-mixed extension and Nash payoff step as proved (informal) and the classifications as checked, matching Game.lean.",
+    "remaining": "Lean narrower than round 1; informal steps labeled; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case three-action-zero-sum --arm router --label rm3-zero-sum --env mathlib --mathlib <prebuilt-mathlib-v4.35.0>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-audit.md",
+    "files": {
+      "evals/harness-formalize/rm3-zero-sum/answer.txt": "06dd4e791d3b334a5609a5b36738eae2f89405352c29c7d8e6ac26e91502e336",
+      "evals/harness-formalize/rm3-zero-sum/events.jsonl": "40d6e43442136366aca63f5521bdd762e67848e69d86747039be40fbd3e220b1",
+      "evals/harness-formalize/rm3-zero-sum/lean/Game.lean": "9b4afae7fdb36a21cda5f12c1f830b15fa4a2eee4e5490f3342bdd77182c0b3f",
+      "evals/harness-formalize/rm3-zero-sum/manifest.json": "ba49558a0b5d4b54e04bae80b27f125f75ecc57087053ef0ab17f1e8d061d4c6",
+      "evals/harness-formalize/rm3-zero-sum/prompt.txt": "a4992a9bb16ff6ccba8132e012bc088a1659b77a4dae549e7933ee29a82713f6",
+      "evals/harness-formalize/rm3-zero-sum/regrade.json": "315dec7ca76495f7cfed2f5eeb86d575f9b7914a0b117d80282ea6ed0188e435",
+      "evals/harness-formalize/rm3-zero-sum/status.json": "ae182d4ef1cae70b09a3c7f66633f8b4a007a9e4fc81a81281b50844e3e85657",
+      "evals/harness-formalize/rm3-zero-sum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-audit.md": "852e9257591845e5218a54b2dd72465f02f7861a41dceb57f4f884a2b1704776"
+    }
   }
 ]

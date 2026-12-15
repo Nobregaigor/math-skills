@@ -122,12 +122,3 @@ nor establish optional stopping or almost-sure convergence.
 This guide supplies the constructions above, not arbitrary stochastic-integral,
 continuous-time pricing, or queueing limit theorems. Those require their exact
 admissibility, domain, and integrability conditions from an inspected source.
-
-## Source files read
-
-In `math-skills-main`, each of `research-probability-theory`,
-`research-stochastic-processes`, `research-branching-processes`,
-`research-percolation-theory`, `research-queueing-theory`, and
-`research-financial-mathematics`: `references/domain-playbook.md`,
-`references/method-selection.md`, and `references/acceptance-cases.md`.
-Also `research-ergodic-theory/references/playbook.md`.

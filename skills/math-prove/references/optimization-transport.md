@@ -131,10 +131,3 @@ between unattained extrema does not construct optimizers.
 The worked certificate covers finite transport and convex sufficient
 conditions. It supplies no universal nonconvex global optimizer, arbitrary
 transport-map regularity, or convergence theorem for an unspecified solver.
-
-## Source files read
-
-In `math-skills-main`, each of `research-optimization-theory`,
-`research-convex-analysis`, `research-numerical-optimization`, and
-`research-optimal-transport`: `references/domain-playbook.md`,
-`references/method-selection.md`, and `references/acceptance-cases.md`.

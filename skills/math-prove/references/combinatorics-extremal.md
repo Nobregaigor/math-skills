@@ -109,13 +109,3 @@ For an extremal theorem over all sizes, a finite table leaves the universal
 bound and a size-parameterized construction to prove.
 Use [graph and spectral reasoning](graph-spectral.md) when the key obstruction
 is connectivity or an operator rather than counting alone.
-
-## Source locators read
-
-Original synthesis from `math-skills-main`; each directory supplied
-`references/domain-playbook.md`, `references/method-selection.md`,
-and `references/acceptance-cases.md`:
-
-- `research-combinatorics/`
-- `research-combinatorial-designs/`
-- `research-matroid-theory/`

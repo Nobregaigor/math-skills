@@ -95,17 +95,3 @@ answers or “not found”; it cannot convert exhaustion into impossibility.
 Report the feasible output, comparison theorem, randomness and error event,
 cost model, and actual stopping outcome. Use
 [certificate verification](certificates.md) when a candidate can be checked.
-
-## Source locators
-
-Conceptual inputs from supplied `math-skills-main`:
-
-- `research-approximation-algorithms/references/domain-playbook.md`, feasibility,
-  relaxation, objective signs, and conditional-expectation computability.
-- `research-approximation-algorithms/references/acceptance-cases.md`, empirical
-  averages versus a performance theorem; `references/method-selection.md`.
-- `research-randomized-numerical-linear-algebra/references/domain-playbook.md`,
-  distribution-dependent guarantees and independent residual checks.
-
-The weighted triangle and explicit conditional choices above are derivations,
-not reports of random trials or executed solver output.

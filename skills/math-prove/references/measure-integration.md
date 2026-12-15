@@ -117,14 +117,3 @@ fields, prove one integrability witness and project it to entries.
 This reference gives exchange and pairing procedures, not a construction of
 Lebesgue measure, a general distribution product, or a rectifiability theorem.
 Carry the exact missing regularity or measurability obligation onward.
-
-## Source files read
-
-In `math-skills-main`, each of `research-measure-theory`,
-`research-distribution-theory`, and `research-geometric-measure-theory`:
-`references/domain-playbook.md`, `references/method-selection.md`, and
-`references/acceptance-cases.md`.
-
-In `LeanAutoformalizationSkills-main`:
-`skills/lean-learnings/references/advanced_analysis_patterns.md` (matrix
-integration, measurable observables, and extended-norm finiteness patterns).

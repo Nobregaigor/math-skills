@@ -14,7 +14,8 @@ Check these points where they affect the claim:
 - **Carrier:** natural, integer, rational, real, finite, quotient, function, or
   structured space. Natural subtraction truncates (`3 - 5 = 0` in `ℕ`), `ℕ`
   division floors, `ℤ` division is Euclidean (`-7 / 2 = -4`, `7 / (-2) = -3`),
-  and `x / 0 = 0` in `ℕ`, `ℤ`, and Mathlib's fields. A cast placed after such an
+  `x / 0 = 0` in `ℕ`, `ℤ`, and Mathlib's fields, `x % 0 = x` in `ℕ`, and
+  `Int.toNat` sends negative integers to `0`. A cast placed after such an
   operation changes the value: `((a - b : ℕ) : ℝ) = (a : ℝ) - b` needs `b ≤ a`.
   Fixed-width arithmetic and mathematical integers have different semantics.
 - **Quantifiers:** `∀ x, ∃ y` permits dependence on `x`; `∃ y, ∀ x` requires a
@@ -62,12 +63,17 @@ logical principles (`propext`, `Classical.choice`, `Quot.sound`) and
 project-added assumptions have different roles; report them accurately instead
 of treating every axiom as an unfinished proof. `native_decide` adds a
 compiler-trust axiom whose name is version-dependent (Lean 4.35 reports a
-generated `<decl>._native.native_decide.ax_…`); it trusts compiled evaluation,
-not the kernel, and differs from an axiom asserting missing mathematics.
+generated `<decl>._native.native_decide.ax_…`; before 4.35 the marker was
+`Lean.trustCompiler`); it trusts compiled evaluation, not the kernel, and
+differs from an axiom asserting missing mathematics. `decide +native` and
+`bv_decide` add the same kind of axiom.
 Kernel `decide` itself adds none (its instances may still use standard axioms).
 
 An unauthorized `sorryAx`, a custom axiom asserting the missing mathematics, or
-a disabled kernel check prevents an unconditional checked-proof claim. Lexical
+a disabled kernel check prevents an unconditional checked-proof claim. A
+`sorry` is only a warning, so a build that exits 0 can still contain one.
+`set_option debug.skipKernelTC true` skips the kernel check and does not show
+in `#print axioms`; search for it explicitly. Lexical
 scans help find suspicious constructs but are not semantic audits. A successful
 build and empty axiom list do not independently establish statement fidelity or
 kernel replay under arbitrary metaprogramming.

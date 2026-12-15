@@ -120,11 +120,3 @@ constant is not an enclosure. For computational verification, record the input
 range and use [arithmetic](arithmetic-algebraic.md) for exact finite identities.
 Use the analysis guide selected by the proof method when a limiting operation
 requires measure, uniform convergence, or a complex-analytic theorem.
-
-## Source locators read
-
-Original synthesis from `math-skills-main`:
-
-- `research-analytic-number-theory/references/domain-playbook.md`
-- `research-analytic-number-theory/references/method-selection.md`
-- `research-analytic-number-theory/references/acceptance-cases.md`

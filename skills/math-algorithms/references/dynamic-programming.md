@@ -110,18 +110,3 @@ bound from the word “dynamic programming.”
 Return the state meaning, recurrence proof, evaluation order, reconstruction,
 and encoding-aware cost. Use [complexity](complexity-reductions.md) for cost
 classification and [verification](../methods/verify.md) for implementation work.
-
-## Source locators
-
-Supplied `math-skills-main` conceptual inputs:
-
-- `research-mathematical-complexity/references/domain-playbook.md`, “Worked
-  check,” target-indexed tables and binary encoding.
-- `research-combinatorics/references/domain-playbook.md`, “Method branches and
-  applicability,” complete/disjoint recurrence decomposition and initial values.
-- `research-combinatorics/references/method-selection.md`, recurrence and
-  enumeration obligations; `references/acceptance-cases.md`, symmetry changes
-  the counted object.
-
-These source inputs motivate the obligations; the interval recurrence and
-worked instances above are original derivations, not executed benchmark claims.

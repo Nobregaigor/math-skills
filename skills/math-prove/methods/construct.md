@@ -75,6 +75,11 @@ Read the finished argument at the original quantifier order and generality.
 Check exceptional cases, nonempty domains, strict versus weak inequalities,
 and any constant that accidentally acquired extra dependencies.
 
+Check that the argument uses every hypothesis, and name the step where each
+one enters. An unused hypothesis means either the proof has a gap or the
+theorem holds without it; decide which, testing the stronger statement on a
+known counterexample to the claim without that hypothesis.
+
 Return a complete proof when obtained. If an architecture fails, record where
 it broke and try another from the list above, following the contract's route
 exploration rule. Only then isolate the strongest proved lemma, the routes

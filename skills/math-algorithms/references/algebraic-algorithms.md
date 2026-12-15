@@ -101,17 +101,3 @@ For elimination or ideal membership, use
 [exact symbolic computation](../../math-compute/references/exact-symbolic-smt.md).
 Return exact witnesses, normalized domains, completeness conditions, and the
 operation/bit model rather than only a numerical answer.
-
-## Source locators
-
-Supplied `math-skills-main` conceptual inputs:
-
-- `research-number-theory/references/domain-playbook.md`, linear congruences,
-  generalized CRT, modular invertibility, and local obstructions.
-- `research-number-theory/scripts/integer_tools.py`, `bezout` and `compute`
-  CRT branch; `references/acceptance-cases.md`, noninvertible division.
-- `research-computational-algebra/references/domain-playbook.md`, exact
-  identities, coefficient domains, and exceptional specializations.
-
-The recurrences and worked numbers here are independent. Proofs of these
-mathematical algorithms do not verify an external parser or native runtime.

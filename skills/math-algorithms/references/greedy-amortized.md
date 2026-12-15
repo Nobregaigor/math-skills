@@ -105,18 +105,3 @@ Give the invariant or exchange map, the exact objective class, all oracle and
 ordering assumptions, and an actual operation cost. A greedy implementation
 passing small examples does not establish exchange. A potential pays for work
 only when its changes and nonnegative terminal contribution are proved.
-
-## Source locators
-
-Conceptual inputs from supplied `math-skills-main`:
-
-- `research-matroid-theory/references/domain-playbook.md`, “Choose a branch”
-  and the hereditary-family counterexample; `references/acceptance-cases.md`.
-- `research-matroid-theory/scripts/check_matroid.py`, `compute`, explicit
-  heredity and augmentation checks. Its exhaustive family input is not an
-  efficient independence oracle for every represented matroid.
-- `research-mathematical-complexity/references/method-selection.md`, resource
-  preservation and algorithm-versus-observation distinction.
-
-The prefix-weight derivation, four-column example, and potential calculation
-above supply their own arguments; no source helper execution is asserted.

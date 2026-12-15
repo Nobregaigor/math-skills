@@ -113,10 +113,3 @@ A symbolic calculation of coefficients does not verify those hypotheses.
 This reference does not classify manifolds, prove arbitrary comparison theorems,
 or establish symplectic normal forms globally. Retain the precise theorem
 application as an obligation when the local computations leave it open.
-
-## Source files read
-
-In `math-skills-main`, each of `research-differential-topology`,
-`research-differential-geometry`, `research-riemannian-geometry`, and
-`research-symplectic-geometry`: `references/domain-playbook.md`,
-`references/method-selection.md`, and `references/acceptance-cases.md`.

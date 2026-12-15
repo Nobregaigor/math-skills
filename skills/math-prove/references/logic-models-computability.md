@@ -88,13 +88,3 @@ For formal declarations, use
 [dependency and audit guidance](../../math-formalize/references/proof-dependencies-and-audit.md).
 For resource-bounded reductions, use
 [complexity reductions](../../math-algorithms/references/complexity-reductions.md).
-
-## Source trail
-
-Original synthesis using the supplied `math-skills-main` files:
-`research-mathematical-logic/references/domain-playbook.md`,
-`research-mathematical-logic/references/method-selection.md`, and
-`research-set-theory/references/domain-playbook.md`.
-The tree construction and simulation derivation above supply explicit arguments
-beyond those source overviews. Their scope is the stated finite-color countable
-construction and the declared machine simulation.

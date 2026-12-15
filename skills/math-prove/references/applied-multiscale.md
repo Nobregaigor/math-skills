@@ -131,11 +131,3 @@ Verify substitutions, units, endpoint conditions, and boundary fluxes before
 testing numerically. For a reduced equation, report the actual norm, parameter
 range, and time interval of the error estimate. A formal matched series without
 a remainder remains a proposed approximation.
-
-## Source files read
-
-In `math-skills-main`, each of `research-continuum-mechanics`,
-`research-mathematical-fluid-dynamics`, `research-mathematical-biology`,
-`research-reaction-diffusion-systems`, and `analyze-perturbations`:
-`references/domain-playbook.md`, `references/method-selection.md`, and
-`references/acceptance-cases.md`.

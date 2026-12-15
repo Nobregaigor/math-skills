@@ -104,17 +104,3 @@ Return a route and lower potential, a flow and cut, or a closed-set obstruction
 with the exact graph. Preserve unreachable, finite optimum, and unbounded
 below as different outcomes. Use [certificate guidance](certificates.md) for
 the surrounding checker contract.
-
-## Source locators
-
-Conceptual inputs in the supplied `math-skills-main` snapshot:
-
-- `research-graph-theory/references/domain-playbook.md`, “Method branches and
-  hypotheses”; `references/acceptance-cases.md`, heuristic absence claim.
-- `analyze-graphs-with-networkx/SKILL.md`, graph-model and algorithm selection;
-  `references/library-playbook.md`, directed and multigraph interpretation.
-- `analyze-graphs-with-networkx/scripts/graph_report.py`, `compute`, shortest-path
-  and max-flow branches. Its helper is restricted to finite simple graphs.
-
-The worked networks and derivations here are independent examples. The source
-helper's status output is not a dependency or evidence that these cases ran.

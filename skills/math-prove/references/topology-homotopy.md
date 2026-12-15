@@ -98,8 +98,11 @@ check path-connected open pieces and path-connected intersection with a chosen
 basepoint. More general versions require their own groupoid or connectivity data.
 
 Equal homology groups alone do not prove homeomorphism or homotopy equivalence.
-For example, a point and the real line are both contractible and have the same
-homology, while their underlying cardinalities preclude homeomorphism.
+For example, a point and the real line are homotopy equivalent and have the
+same homology, while their underlying cardinalities preclude homeomorphism.
+And `S^2 v S^4` and `CP^2` have the same integral homology groups but are not
+homotopy equivalent: the square of a degree-two cohomology class is zero in
+the wedge and generates degree four in `CP^2`.
 
 ## Knot-diagram invariant with an algebraic check
 
@@ -137,12 +140,3 @@ This guide gives topological constructions and invariant computations, not a
 general classification procedure for manifolds or homotopy types. A matching
 invariant leaves the requested equivalence unresolved until an additional
 construction or theorem supplies it.
-
-## Source files read
-
-In `math-skills-main`, each of `research-general-topology` and
-`research-algebraic-topology`: `references/domain-playbook.md`,
-`references/method-selection.md`, and `references/acceptance-cases.md`.
-Also `research-knot-theory/references/domain-playbook.md`,
-`references/method-selection.md`, and `references/acceptance-cases.md`.
-The move identities above supply the explicit finite-coloring argument.

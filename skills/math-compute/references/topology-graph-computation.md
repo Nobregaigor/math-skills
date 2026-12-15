@@ -113,19 +113,3 @@ highest-dimension options, and interval conventions in its matching reference.
 Retain infinite deaths explicitly rather than losing them in an invalid numeric
 serialization. Compare ranks, Euler characteristic, or an exact small complex
 with the reported output. Record executed status separately from derivations.
-
-## Source locators
-
-Supplied `math-skills-main` conceptual inputs:
-
-- `compute-topology-with-gudhi/SKILL.md`, filtration, field, and coface scope;
-  `references/library-playbook.md`, persistence acceptance conditions.
-- `compute-topology-with-gudhi/scripts/example.py`, `rank_f2` and the independent
-  boundary-rank oracle. The source example uses a triangle, not this square.
-- `analyze-graphs-with-networkx/references/library-playbook.md`, graph-model
-  semantics; `scripts/graph_report.py`, `compute`, finite simple-graph limits.
-- `research-spectral-graph-theory/references/domain-playbook.md`, Laplacian
-  normalization and finite-operator hypotheses.
-
-The square and cycle computations above are exact mathematical derivations;
-no library execution or inference about an unknown continuous space is claimed.

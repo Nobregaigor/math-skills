@@ -100,17 +100,3 @@ Sweep-line intersections and higher-dimensional hulls require additional
 event, degeneracy, and output-size arguments; this planar procedure does not
 supply them. Use [computation](../../math-compute/methods/experiment.md) for an
 executed predicate experiment while retaining the exact input interpretation.
-
-## Source locators
-
-Conceptual inputs from supplied `math-skills-main`:
-
-- `research-computational-geometry/references/domain-playbook.md`, exact
-  predicates, degeneracies, and uncertain coordinates.
-- `research-computational-geometry/references/acceptance-cases.md`, nearly
-  collinear floating classification; `references/method-selection.md`.
-- `research-computational-geometry/scripts/planar_geometry.py`, `cross` and
-  `compute`, exact rational orientation, hull scan, and shoelace area.
-
-The rectangle example and proof obligations here are independent derivations;
-no source helper execution or broad computational-geometry coverage is claimed.

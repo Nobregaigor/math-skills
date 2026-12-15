@@ -119,12 +119,3 @@ against a transformed adjacency matrix.
 
 Use [extremal counting](combinatorics-extremal.md) for sharp edge bounds and
 [algebra computation](algebra-computation.md) for exact matrix checks.
-
-## Source locators read
-
-Original synthesis from `math-skills-main`; each directory supplied
-`references/domain-playbook.md`, `references/method-selection.md`,
-and `references/acceptance-cases.md`:
-
-- `research-graph-theory/`
-- `research-spectral-graph-theory/`

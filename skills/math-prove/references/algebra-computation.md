@@ -83,8 +83,7 @@ several primes without a size argument may leave multiple rational candidates.
 
 ## Worked invariant-ring generation
 
-Let the order-two group swap `x,y` in `k[x,y]`, where `k` has characteristic
-zero. The polynomials `s=x+y` and `p=xy` are invariant.
+Let the order-two group swap `x,y` in `k[x,y]`, for any field `k`. The polynomials `s=x+y` and `p=xy` are invariant.
 To show they generate every invariant, write its monomials in swapped pairs.
 For exponents `a>b`, a pair is
 `x^a y^b+x^b y^a=p^b(x^(a-b)+y^(a-b))`; diagonal terms are powers of `p`.
@@ -114,13 +113,3 @@ scheme and localization interpretation, and
 [groups and representations](groups-representations.md) for action conventions.
 No symbolic package is required by this guide; a selected installed tool can
 implement the exact steps, with unavailable execution reported separately.
-
-## Source locators read
-
-Original synthesis from `math-skills-main`; each directory supplied
-`references/domain-playbook.md`, `references/method-selection.md`,
-and `references/acceptance-cases.md`:
-
-- `research-computational-algebra/`
-- `research-invariant-theory/`
-- `research-linear-algebra/`

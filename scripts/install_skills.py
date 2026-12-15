@@ -87,7 +87,9 @@ def install(source: Path, destination: Path, *, dry_run: bool = False) -> list[s
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dest", required=True, type=Path, help="Harness skill directory; the complete bundle is installed here")
+    parser.add_argument(
+        "--dest", required=True, type=Path, help="Harness skill directory; the complete bundle is installed here"
+    )
     parser.add_argument("--dry-run", action="store_true", help="Validate and check collisions without writing")
     args = parser.parse_args()
     source = Path(__file__).resolve().parents[1] / "skills"

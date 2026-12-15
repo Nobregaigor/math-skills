@@ -25,20 +25,43 @@ class CoverageTests(unittest.TestCase):
         method.write_text("[Choose this method](../references/test.md)\n", encoding="utf-8")
         reference.write_text("A scoped proof procedure.\n", encoding="utf-8")
         (self.root / "docs/coverage/inputs").mkdir(parents=True)
-        inventory = {"skills": [
-            {"snapshot": "math-skills-main", "path": "research-set-theory/SKILL.md", "sha256": "a"},
-            {"snapshot": "math-skills-main", "path": "research-real-analysis/SKILL.md", "sha256": "b"}
-        ]}
+        inventory = {
+            "skills": [
+                {"snapshot": "math-skills-main", "path": "research-set-theory/SKILL.md", "sha256": "a"},
+                {"snapshot": "math-skills-main", "path": "research-real-analysis/SKILL.md", "sha256": "b"},
+            ]
+        }
         (self.root / "docs/coverage/inputs/source-inventory.json").write_text(json.dumps(inventory), encoding="utf-8")
         ledger = [{"collection": "math-skills-main", "resource": "research-set-theory/SKILL.md", "sha256": "1" * 64}]
         (self.root / "docs/coverage/domain-source-evidence.json").write_text(json.dumps(ledger), encoding="utf-8")
-        self.domains = [{"id": "sets", "title": "Sets", "entry": "math-prove",
-                         "method": "skills/math-prove/methods/test.md", "reference": "skills/math-prove/references/test.md",
-                         "scope": "One cardinal construction", "limits": "No forcing",
-                         "sources": [{"collection": "math-skills-main", "skill": "research-set-theory", "resources": ["research-set-theory/SKILL.md"]}],
-                         "evaluations": ["case-sets"]}]
-        self.cases = [{"id": "case-sets", "entry": "math-prove", "prompt": "Construct the stated map.",
-                       "references": ["skills/math-prove/references/test.md"], "assess": ["Checks both map laws"]}]
+        self.domains = [
+            {
+                "id": "sets",
+                "title": "Sets",
+                "entry": "math-prove",
+                "method": "skills/math-prove/methods/test.md",
+                "reference": "skills/math-prove/references/test.md",
+                "scope": "One cardinal construction",
+                "limits": "No forcing",
+                "sources": [
+                    {
+                        "collection": "math-skills-main",
+                        "skill": "research-set-theory",
+                        "resources": ["research-set-theory/SKILL.md"],
+                    }
+                ],
+                "evaluations": ["case-sets"],
+            }
+        ]
+        self.cases = [
+            {
+                "id": "case-sets",
+                "entry": "math-prove",
+                "prompt": "Construct the stated map.",
+                "references": ["skills/math-prove/references/test.md"],
+                "assess": ["Checks both map laws"],
+            }
+        ]
 
     def test_prepared_case_is_not_execution_evidence(self):
         validate_records(self.root, self.domains, self.cases, [])
@@ -92,7 +115,14 @@ class CoverageTests(unittest.TestCase):
             validate_records(self.root, self.domains, self.cases * 2, [])
 
     def test_recorded_result_requires_actual_artifact(self):
-        result = [{"case_id": "case-sets", "result": "pass", "verification": "deductive-review", "artifact": "evals/missing.md"}]
+        result = [
+            {
+                "case_id": "case-sets",
+                "result": "pass",
+                "verification": "deductive-review",
+                "artifact": "evals/missing.md",
+            }
+        ]
         with self.assertRaisesRegex(ValueError, "missing or escaping"):
             validate_records(self.root, self.domains, self.cases, result)
         result[0]["artifact"] = self.domains[0]["reference"]
@@ -112,9 +142,16 @@ class CoverageTests(unittest.TestCase):
     def test_passing_result_is_bound_to_case_and_run_bytes(self):
         artifact = self.root / "README.md"
         artifact.write_text("## case-sets\nA supposed answer.\n", encoding="utf-8")
-        result = [{"case_id": "case-sets", "result": "pass", "verification": "deductive-review",
-                   "assessment": "Both inverse laws checked.", "artifact": "README.md",
-                   "artifact_sha256": hashlib.sha256(artifact.read_bytes()).hexdigest()}]
+        result = [
+            {
+                "case_id": "case-sets",
+                "result": "pass",
+                "verification": "deductive-review",
+                "assessment": "Both inverse laws checked.",
+                "artifact": "README.md",
+                "artifact_sha256": hashlib.sha256(artifact.read_bytes()).hexdigest(),
+            }
+        ]
         with self.assertRaisesRegex(ValueError, "dedicated evaluation run"):
             validate_records(self.root, self.domains, self.cases, result)
         run = self.root / "evals/runs/sets.md"

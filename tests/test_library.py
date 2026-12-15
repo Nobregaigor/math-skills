@@ -7,10 +7,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from validate_skills import _markdown, validate
 from build_coverage import ENTRIES
 from install_skills import install
-
+from validate_skills import _markdown, validate
 
 ROOT = Path(__file__).resolve().parents[1] / "skills"
 
@@ -60,8 +59,7 @@ class LibraryTests(unittest.TestCase):
 
     def test_workflow_entries_can_reach_each_other_without_shared_support_hubs(self):
         entries = {(ROOT / name / "SKILL.md").resolve() for name in ENTRIES - {"math"}}
-        excluded = {(ROOT / "math-solve/references" / name).resolve()
-                    for name in ("contract.md", "provenance.md")}
+        excluded = {(ROOT / "math-solve/references" / name).resolve() for name in ("contract.md", "provenance.md")}
         for entry in entries:
             with self.subTest(entry=entry.parent.name):
                 self.assertLessEqual(entries, reachable(self.graph, entry, excluded))
@@ -80,7 +78,10 @@ class LibraryTests(unittest.TestCase):
             "math-compute/methods/experiment.md": ["math-code/references/measurement.md", "math-code/methods/debug.md"],
             "math-compute/methods/model.md": ["math-code/methods/explore.md", "math-code/methods/verify.md"],
             "math-formalize/methods/lean.md": ["math-code/methods/verify.md", "math-algorithms/methods/verify.md"],
-            "math-formalize/methods/existing-prover.md": ["math-code/methods/verify.md", "math-prove/methods/construct.md"],
+            "math-formalize/methods/existing-prover.md": [
+                "math-code/methods/verify.md",
+                "math-prove/methods/construct.md",
+            ],
             "math-code/methods/explore.md": ["math-algorithms/methods/design.md", "math-compute/methods/experiment.md"],
             "math-code/methods/verify.md": ["math-algorithms/references/certificates.md", "math-formalize/SKILL.md"],
             "math-code/methods/debug.md": ["math-solve/methods/counterexample.md"],

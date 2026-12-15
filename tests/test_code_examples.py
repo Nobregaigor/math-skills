@@ -1,7 +1,7 @@
 """Finite diagnostics for software evaluation examples, not source-level proofs."""
 
-from collections import Counter
 import unittest
+from collections import Counter
 
 
 class CodeExampleTests(unittest.TestCase):

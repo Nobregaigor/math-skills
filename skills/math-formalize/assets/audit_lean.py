@@ -20,16 +20,25 @@ from pathlib import Path
 BLOCK = [
     ("sorry", r"\b(?:sorry|admit)\b", "proof hole"),
     ("axiom", r"^\s*(?:private\s+|protected\s+)?axiom\b", "declared axiom"),
-    ("native", r"\bnative_decide\b|\bdecide\s*\+native\b|\bbv_decide\b|\bofReduceBool\b",
-     "native evaluation: trusts the compiler, not the kernel"),
+    (
+        "native",
+        r"\bnative_decide\b|\bdecide\s*\+native\b|\bbv_decide\b|\bofReduceBool\b",
+        "native evaluation: trusts the compiler, not the kernel",
+    ),
     ("kernel", r"debug\.skipKernelTC", "kernel check disabled"),
     ("unsafe", r"\bunsafe\b|@\[\s*(?:implemented_by|extern)\b", "unsafe or replaced implementation"),
 ]
 REVIEW = [
-    ("syntax", r"^\s*(?:local\s+|scoped\s+)?(?:notation|infixl?|infixr|prefix|postfix|macro|macro_rules|syntax|elab)\b",
-     "custom syntax: confirm it means what the statement reader expects"),
-    ("option", r"^\s*set_option\b(?!\s+(?:maxHeartbeats|maxRecDepth|linter\.|pp\.|autoImplicit\s+false))",
-     "set_option: confirm it does not weaken checking"),
+    (
+        "syntax",
+        r"^\s*(?:local\s+|scoped\s+)?(?:notation|infixl?|infixr|prefix|postfix|macro|macro_rules|syntax|elab)\b",
+        "custom syntax: confirm it means what the statement reader expects",
+    ),
+    (
+        "option",
+        r"^\s*set_option\b(?!\s+(?:maxHeartbeats|maxRecDepth|linter\.|pp\.|autoImplicit\s+false))",
+        "set_option: confirm it does not weaken checking",
+    ),
     ("autoimplicit", r"set_option\s+autoImplicit\s+true", "autoImplicit: a misspelled name becomes a fresh variable"),
 ]
 STATEMENT = re.compile(r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma|example)\b")
@@ -38,8 +47,11 @@ JUNK = [
     # A nonzero numeric literal denominator is safe; anything else needs a look.
     ("division", r"/(?!\s*\(?\s*0*[1-9])|⁻¹", "x / 0 = 0 and 0⁻¹ = 0: is the denominator nonzero by hypothesis?"),
     ("modulo", r"%(?!\s*\(?\s*0*[1-9])", "x % 0 = x on ℕ: is the modulus nonzero?"),
-    ("partial-function", r"\b(?:Real\.)?(?:sqrt|log|arcsin|arccos)\b|\btoNat\b|\bdiv\b|\bsInf\b|\bsSup\b|\bderiv\b",
-     "total function with a junk value outside its natural domain"),
+    (
+        "partial-function",
+        r"\b(?:Real\.)?(?:sqrt|log|arcsin|arccos)\b|\btoNat\b|\bdiv\b|\bsInf\b|\bsSup\b|\bderiv\b",
+        "total function with a junk value outside its natural domain",
+    ),
 ]
 SUBTRACTION = (r"(?<![<←→(,-])\s-(?![->])|\w-\w", "natural-number subtraction truncates at 0: is b ≤ a known?")
 
@@ -48,30 +60,43 @@ def strip_comments(text: str) -> str:
     """Blank out comments and string literals, keeping line structure."""
     out, i, depth, n = [], 0, 0, len(text)
     while i < n:
-        two = text[i:i + 2]
+        two = text[i : i + 2]
         if depth:
             if two == "/-":
-                depth += 1; out.append("  "); i += 2
+                depth += 1
+                out.append("  ")
+                i += 2
             elif two == "-/":
-                depth -= 1; out.append("  "); i += 2
+                depth -= 1
+                out.append("  ")
+                i += 2
             else:
-                out.append("\n" if text[i] == "\n" else " "); i += 1
+                out.append("\n" if text[i] == "\n" else " ")
+                i += 1
         elif two == "/-":
-            depth = 1; out.append("  "); i += 2
+            depth = 1
+            out.append("  ")
+            i += 2
         elif two == "--":
             while i < n and text[i] != "\n":
-                out.append(" "); i += 1
+                out.append(" ")
+                i += 1
         elif text[i] == '"':
-            out.append(" "); i += 1
+            out.append(" ")
+            i += 1
             while i < n and text[i] != '"':
                 if text[i] == "\\":
-                    out.append(" "); i += 1
+                    out.append(" ")
+                    i += 1
                     if i >= n:
                         break
-                out.append("\n" if text[i] == "\n" else " "); i += 1
-            out.append(" "); i += 1
+                out.append("\n" if text[i] == "\n" else " ")
+                i += 1
+            out.append(" ")
+            i += 1
         else:
-            out.append(text[i]); i += 1
+            out.append(text[i])
+            i += 1
     return "".join(out)
 
 

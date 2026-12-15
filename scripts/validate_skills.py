@@ -19,7 +19,6 @@ import stat
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 INLINE_LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*(<[^>\n]+>|[^\s)]+)(?:\s+[\"'][^\n]*[\"'])?\s*\)")
@@ -165,7 +164,9 @@ def validate(root: Path) -> list[str]:
             resources.discard(path)  # Harness metadata is discovered without a Markdown link.
         if path.name == "SKILL.md":
             if path.parent.parent != root:
-                errors.append(f"{relative}: nested SKILL.md would create an extra discoverable skill; use a plain guide")
+                errors.append(
+                    f"{relative}: nested SKILL.md would create an extra discoverable skill; use a plain guide"
+                )
             _metadata(path, lines, errors)
         if path.suffix.lower() == ".md":
             graph[path] = _markdown(path, content, root, errors)

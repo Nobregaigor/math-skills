@@ -148,9 +148,11 @@ and any checks that project policy still requires.
 Review the final statement independently of its proof. For important exports,
 compile an application at the intended exact type and inspect `#print axioms`
 in a temporary audit file or dedicated audit target. Compare dependencies with
-the project's trust policy. Apply the
-[vacuity check](../references/statement-and-trust.md#check-for-vacuity) when
-its conditions hold. For generated or custom metaprogramming, use the
+the project's trust policy. Then run every check in
+[a passing compile is not the claim](../references/statement-and-trust.md#a-passing-compile-is-not-the-claim):
+vacuity, junk values, a refuted neighbor of each headline theorem, a blind
+reading of the statements, an independent confirmation of the conclusion, and
+the bundled scan. For generated or custom metaprogramming, use the
 project's kernel-replay or independent-checking procedure when the assurance
 claim requires it; axiom output alone is not that procedure.
 

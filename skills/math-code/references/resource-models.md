@@ -74,7 +74,11 @@ a rate measured here is a valid stand-in: flag it, then use it. If nothing can
 be run, take a typical range as a stated assumption; never use a remembered
 figure without a source.
 
-Aggregate rate = per-stream rate times independent streams. When the stream
+Aggregate rate = per-stream rate times independent streams. Only the
+parallel part scales: if a fraction `f` of the single-stream time is serial
+(setup, a shared lock, a final merge), `p` streams give a speedup of at most
+`1/(f + (1-f)/p)`, which never exceeds `1/f`. Streams that share one binding
+resource, such as one disk or one memory bus, are not independent. When the stream
 count is unknown (it depends on file sizes), evaluate both ends, one stream and
 all cores; if the verdict holds at both, commit to it, conditional on that.
 
@@ -105,5 +109,7 @@ verdict flips inside it.
 | AES-GCM, per core | 1–5 GB/s with hardware AES instructions |
 | JSON parse, per core | 0.5–3 GB/s with a SIMD parser; 20–100 MB/s with Python's json module |
 | Interpreted per-item loop (Python) | 1–20 million simple operations per second |
+| Compiled per-item loop, in-cache data, per core | 0.1–1 billion simple operations per second |
+| Random access to data larger than cache | 5–20 million accesses per second per core |
 
 A primitive not listed here needs a measurement or a cited source.

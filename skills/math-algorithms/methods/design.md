@@ -20,6 +20,25 @@ laws, oracle reliability, update order, arithmetic exactness, and adversarial
 or stochastic input. The same pseudocode can solve different problems under
 different interpretations of these choices.
 
+## Turn the size regime into a budget
+
+Before comparing techniques, write the largest stated input size and the
+operation count it allows, using a measured rate or the
+[typical rates](../../math-code/references/resource-models.md#typical-rates).
+At `n = 10^5`, a quadratic method performs `10^10` basic steps, tens of
+seconds compiled and far longer interpreted, while `n log n` is under
+`2 * 10^6`. If the simplest correct method fits the budget with room to spare,
+it is the answer; a cleverer one adds proof and maintenance cost for nothing.
+If no size is stated, ask or state the assumed range.
+
+Check the language's standard library and the project's dependencies for the
+operation before designing one: sorting, heaps, binary search, hash and
+ordered maps, graph routines. Read the documented contract of the routine
+actually called (stability, worst case versus expected case, ordering of
+equal keys, mutation of the input) and cite it as the guarantee. Write a new
+implementation only when no available one meets the requirement, and say which
+requirement it misses.
+
 ## Build a clear reference first
 
 For a nontrivial optimized method, find a simple specification or exhaustive
@@ -79,6 +98,9 @@ mutation order, and returned witnesses. Continue with
 [verification](verify.md) and [analysis](analyze.md) for the guarantees requested.
 If no efficient solution is justified, preserve the correct baseline and
 state the unresolved improvement rather than claiming an unsupported bound.
+Before the construction becomes code, read
+[implementation hazards](../references/implementation-hazards.md) for the
+places where real operations differ from the pseudocode's.
 For implementing a representation in the user's language, use
 [software verification](../../math-code/methods/verify.md) to connect source
 semantics to this construction. For a proposed implementation speed or memory

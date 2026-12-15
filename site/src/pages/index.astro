@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Mosaic from '../components/Mosaic.astro';
+import Mark from '../components/Mark.astro';
+import Install from '../components/Install.astro';
+import SiteNav from '../components/SiteNav.astro';
+import RouterGraph from '../components/RouterGraph.astro';
+import WorkflowDeck from '../components/WorkflowDeck.astro';
+import { REPO, workflows, marks, asks, numbers, MOSAIC, sessionLines } from '../data';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Layout
+  title="math-skills: careful mathematical reasoning for your coding agent"
+  description="Open-source skills that help Claude Code, Codex, Cursor and Copilot prove, compute, design algorithms and check claims in Lean, marking what was proved.">
+  <header class="hero">
+    <SiteNav />
+    <div class="hero-grid">
+      <div>
+        <h1>Math your agent can <em>show its work</em> on.</h1>
+        <p class="lede">Careful mathematical reasoning for your coding agent. Ask in plain language; one router picks the workflow, and every answer says what was proved, computed, machine-checked, or left open.</p>
+        <Install />
+      </div>
+      <RouterGraph />
+    </div>
+    <div class="floor" data-turn-tiles><Mosaic cols={24} rows={3} palette={MOSAIC} seed={7} slice /></div>
+  </header>
+
+  <main id="main" class="on-paper">
+    <section id="session" aria-labelledby="session-h">
+      <div class="wrap session">
+        <div>
+          <h2 id="session-h">Watch an answer come back.</h2>
+          <p class="sub">The router picks a workflow, hands off when it needs to, and returns every claim with its mark. Nothing is quietly upgraded.<span class="qed" aria-hidden="true">∎</span></p>
+          <div class="asks" role="group" aria-label="Example requests">
+            {asks.map((a, i) => <button type="button" aria-pressed="false" data-ask={i}>{a.label}</button>)}
+          </div>
+        </div>
+        <div class="term">
+          <div class="term-bar">
+            <span class="lights" aria-hidden="true"><i style="background:var(--coral)"></i><i style="background:var(--yellow)"></i><i style="background:var(--mint)"></i></span>
+            <span class="title">
+              <span class="loader" data-loader>
+                <Mosaic cols={1} rows={1} size={16} palette={['coral', 'violet-900']} seed={1} group />
+                <Mosaic cols={1} rows={1} size={16} palette={['yellow', 'violet-900']} seed={2} group />
+                <Mosaic cols={1} rows={1} size={16} palette={['mint', 'violet-900']} seed={3} group />
+              </span>agent session
+            </span>
+          </div>
+          <p class="sr-only" aria-live="polite" data-announce></p>
+          <div class="term-body">
+            {/* every session drawn invisibly in the same cell: the box reserves the tallest, so the section never resizes */}
+            {asks.map((a) => (
+              <div class="term-sizer" aria-hidden="true">
+                {sessionLines(a).map((l) => <div class={l.cls}>{l.mark && <svg width="16" height="16"><use href={`#m-${l.mark}`} /></svg>}{l.text || ' '}</div>)}<span class="caret"></span>
+              </div>
+            ))}
+            <div data-log><div class="h"># you</div><div class="u">&gt; {asks[1].q}</div></div>
+          </div>
+          <div class="term-note">Illustrative session, not a recorded run.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band" data-turn-tiles><Mosaic cols={48} rows={1} size={44} palette={MOSAIC} seed={21} slice /></div>
+
+    <section id="evidence" aria-labelledby="evidence-h">
+      <div class="wrap">
+        <h2 id="evidence-h">Four marks. No blurring.</h2>
+        <p class="sub">The shape of the ring is the state, so it reads the same in print, in a terminal, or for anyone who can't tell the colors apart.<span class="qed" aria-hidden="true">∎</span></p>
+        <div class="states">
+          {marks.map((m) => <div class="state"><Mark state={m.state} size={56} /><h3>{m.name}</h3><p>{m.text}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section id="workflows" style="padding-top:0" aria-labelledby="workflows-h">
+      <div class="wrap">
+        <h2 id="workflows-h">One router. Seven workflows.</h2>
+        <p class="sub">22 method guides and 63 reference notes load only when needed, so your agent's context stays small. Each workflow keeps its port color from the graph. Open a tag to see how it works.</p>
+        <WorkflowDeck />
+      </div>
+    </section>
+
+    <section id="numbers" style="padding-top:0" aria-labelledby="numbers-h">
+      <div class="wrap">
+        <h2 id="numbers-h">Small library. Real numbers.</h2>
+        <p class="sub">Tap a tile to turn it. These are the counts the repository's own tests and docs back up, nothing rounded up.</p>
+        <div class="stats">
+          {numbers.map((s) => (
+            <button class="stat" type="button" data-group-owner aria-label={`${s.n} ${s.label}${s.code ? ' ' + s.code : ''}${s.tail ?? ''}. Turn the tiles.`}>
+              <Mosaic cols={3} rows={3} palette={s.pal} seed={s.seed} group slice />
+              <span class="cap"><b>{s.n}</b><span>{s.label}{s.code && <> <code>{s.code}</code></>}{s.tail}</span></span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <div class="band" data-turn-tiles><Mosaic cols={48} rows={1} size={44} palette={['violet-500', 'pink', 'yellow', 'sky']} seed={33} slice /></div>
+
+    <section id="lean" aria-labelledby="lean-h">
+      <div class="wrap">
+        <h2 id="lean-h">With Lean installed, the claims get checked.</h2>
+        <p class="sub">Lean is optional. Without it everything still works, and claims are marked as not machine-checked. Mathlib is installed only if you say yes.<span class="qed" aria-hidden="true">∎</span></p>
+        <div class="proof">
+<pre><span class="c">-- skills/math-formalize/assets/Certificate.lean</span>
+<span class="k">theorem</span> <span class="t">accepts_iff</span> (equation : Equation) (candidate : Candidate) :
+    accepts equation candidate = true ↔ Satisfies equation candidate := <span class="k">by</span>
+  simp [accepts]
+
+<span class="k">example</span> : ∃ x y : Int, 3 * x + 5 * y = 1 := <span class="k">by</span>
+  exact accepted_witness sampleEquation ⟨2, -1⟩ (<span class="k">by</span> decide)</pre>
+          <div class="goal">
+            <Mark state="checked" label="Machine-checked" />
+            <p>Compiled with Lean 4.35.0. 19 evaluation cases also carry Lean proofs checked with <code>--trust=0</code>: one covers its whole case, the rest cover part of theirs.</p>
+            <a class="btn btn-primary" href={`${REPO}/blob/main/docs/lean/README.md`} style="align-self:flex-start">Open the Lean guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="finale" aria-labelledby="finale-h">
+    <div class="finale-grid">
+      <div>
+        <h2 id="finale-h">Give your agent the habit of showing its work.</h2>
+        <p>Free and MIT licensed. One install, eight skills, every answer marked for what it really established.<span class="qed" aria-hidden="true">∎</span></p>
+        <div class="row"><a class="btn btn-primary" href="#install">Install math-skills</a><a class="btn btn-ghost" href={REPO}><svg aria-hidden="true"><use href="#i-github" /></svg>Star on GitHub</a></div>
+      </div>
+      <div class="playfield" data-turn-tiles>
+        <Mosaic id="playfield" cols={10} rows={8} palette={MOSAIC} seed={7} slice />
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-shuffle><Mosaic cols={1} rows={1} size={16} palette={['ink', 'yellow']} seed={4} group />Shuffle</button>
+          <button class="btn btn-primary" type="button" data-sort><Mosaic cols={1} rows={1} size={16} palette={['ink', 'mint']} seed={6} group />Sort by color</button>
+        </div>
+        <div class="sort-stat" data-sort-stat aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="on-paper">
+    <div class="wrap row">
+      <span>math-skills · MIT licensed</span>
+      <span class="row"><a href={REPO}>GitHub</a><a href={`${REPO}/blob/main/docs/architecture.md`}>Architecture</a><a href={`${REPO}/blob/main/evals/README.md`}>How it's tested</a></span>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/site.ts';
+  </script>
+</Layout>

@@ -1,0 +1,104 @@
+---
+// Docs shell: the violet nav band, a mosaic seam, then graph paper with a sidebar of certificate tags,
+// the rendered markdown, and an on-this-page list. Content is the repository's own markdown.
+import 'katex/dist/katex.min.css';
+import Layout from './Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import Mosaic from '../components/Mosaic.astro';
+import { MOSAIC, REPO } from '../data';
+interface Item { href: string; label: string; current?: boolean }
+interface Group { title?: string; items: Item[] }
+interface Props {
+  title: string; description: string; section: 'learn' | 'skills';
+  nav: Group[]; toc: { slug: string; text: string }[]; source: string;
+  prev?: Item; next?: Item;
+}
+const { title, description, section, nav, toc, source, prev, next } = Astro.props;
+---
+<Layout title={`${title} · math-skills`} description={description}>
+  <header class="hero docs-band">
+    <SiteNav current={section} />
+  </header>
+  <div class="band" aria-hidden="true"><Mosaic cols={48} rows={1} size={44} palette={MOSAIC} seed={section === 'learn' ? 41 : 57} slice /></div>
+  <main id="main" class="on-paper docs">
+    <div class="docs-grid">
+      <aside class="docs-side" aria-label={section === 'learn' ? 'Chapters' : 'Skills library'}>
+        <details data-side-nav>
+          <summary>{section === 'learn' ? 'Chapters' : 'Library'}</summary>
+          {nav.map((g) => (
+            <div class="side-group">
+              {g.title && <p class="side-title">{g.title}</p>}
+              <ul>{g.items.map((i) => <li><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}</ul>
+            </div>
+          ))}
+        </details>
+      </aside>
+      <article class="prose">
+        <slot />
+        {(prev || next) && (
+          <nav class="pager" aria-label="Chapters">
+            {prev ? <a class="tag pager-prev" href={prev.href}><span>Previous</span>{prev.label}</a> : <span />}
+            {next && <a class="tag pager-next" href={next.href}><span>Next</span>{next.label}</a>}
+          </nav>
+        )}
+        <p class="docs-source">Rendered from <a href={`${REPO}/blob/main/${source}`}><code>{source}</code></a>. Edit it there; this page follows.</p>
+      </article>
+      {toc.length > 1 && (
+        <nav class="docs-toc" aria-label="On this page">
+          {/* one tick per section; hovering or focusing a tick shows only that section's title */}
+          <ol class="toc-rail">{toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}><span>{h.text}</span></a></li>)}</ol>
+        </nav>
+      )}
+    </div>
+  </main>
+  <footer class="on-paper">
+    <div class="wrap row">
+      <span>math-skills · MIT licensed</span>
+      <span class="row"><a href={REPO}>GitHub</a><a href={`${import.meta.env.BASE_URL}learn/`}>Learn</a><a href={`${import.meta.env.BASE_URL}skills/`}>Skills</a></span>
+    </div>
+  </footer>
+  <script>
+    // The sidebar starts open where there is room for it, and folded on phones so the page opens on content.
+    const side = document.querySelector<HTMLDetailsElement>('[data-side-nav]');
+    if (side && matchMedia('(min-width: 801px)').matches) side.open = true;
+
+    // Section tracking: the rail tick and list entry for the section being read are marked current.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+    const heads = links.map((a) => document.getElementById(a.dataset.toc!)).filter(Boolean) as HTMLElement[];
+    const mark = (id: string) => links.forEach((a) => a.toggleAttribute('aria-current', a.dataset.toc === id));
+    if (heads.length) {
+      const spy = () => {
+        let cur = heads[0].id;
+        for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) cur = h.id;
+        mark(cur);
+      };
+      addEventListener('scroll', spy, { passive: true });
+      spy();
+    }
+
+    // Code blocks get their language and a copy button, drawn in the system's tag style.
+    document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'codeblock';
+      pre.replaceWith(wrap);
+      wrap.append(pre);
+      const lang = pre.dataset.language;
+      if (lang && lang !== 'plaintext') {
+        const tag = document.createElement('span');
+        tag.className = 'code-lang';
+        tag.textContent = lang;
+        wrap.append(tag);
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(pre.innerText); btn.textContent = 'Copied'; }
+        catch { btn.textContent = 'Select to copy'; }
+        setTimeout(() => (btn.textContent = 'Copy'), 1600);
+      });
+      wrap.append(btn);
+    });
+  </script>
+</Layout>

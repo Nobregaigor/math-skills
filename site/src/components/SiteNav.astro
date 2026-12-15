@@ -1,0 +1,20 @@
+---
+// The one nav, on the violet field, for the home page and every docs page.
+import Mosaic from './Mosaic.astro';
+import { REPO } from '../data';
+interface Props { current?: 'home' | 'learn' | 'skills' }
+const { current = 'home' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const links = [
+  { href: `${base}#workflows`, label: 'Workflows', key: 'workflows' },
+  { href: `${base}learn/`, label: 'Learn', key: 'learn' },
+  { href: `${base}skills/`, label: 'Skills', key: 'skills' },
+];
+---
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href={base}><Mosaic cols={2} rows={2} size={14} palette={['yellow', 'coral', 'mint', 'pink']} seed={11} group />math-skills</a>
+  <ul>
+    {links.map((l) => <li><a href={l.href} aria-current={l.key === current ? 'page' : undefined}>{l.label}</a></li>)}
+    <li><a class="gh" href={REPO}><svg aria-hidden="true"><use href="#i-github" /></svg><span class="gh-label">GitHub</span></a></li>
+  </ul>
+</nav>

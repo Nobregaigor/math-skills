@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import Mosaic from '../../components/Mosaic.astro';
+import { skillUrl } from '../../lib/routes.mjs';
+import { isSkillEntry, skillOf, SKILL_ORDER } from '../../lib/docs';
+import { workflows, MOSAIC, REPO } from '../../data';
+
+const all = await getCollection('skills');
+const port = (s: string) => (s === 'math' ? 'yellow' : workflows.find((w) => w.skill === s)?.port ?? 'paper');
+const count = (s: string, k: string) => all.filter((e) => e.id.startsWith(`${s}/${k}/`)).length;
+const skills = all.filter(isSkillEntry).sort((a, b) => SKILL_ORDER.indexOf(skillOf(a)) - SKILL_ORDER.indexOf(skillOf(b)))
+  .map((e, i) => ({ id: e.id, name: skillOf(e), desc: (e.data as { description?: string }).description ?? '', methods: count(skillOf(e), 'methods'), refs: count(skillOf(e), 'references'), seed: 13 + i * 7 }));
+---
+<Layout title="Skills · math-skills" description="Browse the eight math-skills entries, their method guides and reference notes, rendered from the repository.">
+  <header class="hero docs-band"><SiteNav current="skills" /></header>
+  <div class="band" aria-hidden="true"><Mosaic cols={48} rows={1} size={44} palette={MOSAIC} seed={57} slice /></div>
+  <main id="main" class="on-paper">
+    <section aria-labelledby="skills-h">
+      <div class="wrap">
+        <h1 id="skills-h" class="docs-h1">The skills library.</h1>
+        <p class="sub">One router, seven workflows, and the method guides and reference notes they load on demand. Every page below is the repository's own markdown, rendered here.</p>
+        <ul class="tags library">
+          {skills.map((s) => (
+            <li>
+              <a class:list={['tag', { router: s.name === 'math' }]} href={skillUrl(s.id)} data-group-owner>
+                <Mosaic class="badge" cols={2} rows={2} size={12} palette={s.name === 'math' ? ['violet-700', 'paper'] : [port(s.name), 'ink']} seed={s.name === 'math' ? 5 : s.seed} group />
+                <h2 class="tag-h">{s.name}</h2>
+                <span class="blurb">{s.desc}</span>
+                <span class="tag-foot"><code>{s.methods} methods · {s.refs} references</code></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="on-paper">
+    <div class="wrap row"><span>math-skills · MIT licensed</span><span class="row"><a href={REPO}>GitHub</a></span></div>
+  </footer>
+  <script>import '../../scripts/site.ts';</script>
+</Layout>

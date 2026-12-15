@@ -1,0 +1,34 @@
+---
+// The router wired to seven workflows, drawn as certificate tags. Geometry is computed at build time.
+import { workflows, asks } from '../data';
+const cx = 260, cy = 235, RX = 200, RY = 190;
+const nodes = workflows.map((w, i) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / workflows.length;
+  const x = cx + RX * Math.cos(a), y = cy + RY * Math.sin(a);
+  const bw = w.name.length * 9.8 + 62;
+  return { ...w, x, y, bw, wire: `M${cx} ${cy}C${cx} ${(cy + y) / 2},${x} ${(cy + y) / 2},${x} ${y}` };
+});
+---
+<div class="graph">
+  <svg class="map" viewBox="0 0 520 470" role="img" aria-labelledby="map-title">
+    <title id="map-title">The math router wired to seven workflows. The selected request's route is highlighted.</title>
+    {nodes.map((n) => <path class="wire" id={`w-${n.id}`} d={n.wire} />)}
+    {nodes.map((n) => (
+      <g class="node" data-node={n.id}>
+        <rect class="body" x={n.x - n.bw / 2} y={n.y - 20} width={n.bw} height="40" rx="8" />
+        <circle class="hole" cx={n.x - n.bw / 2 + 13} cy={n.y} r="4" />
+        <rect class="port" x={n.x + n.bw / 2 - 21} y={n.y - 6} width="12" height="12" rx="2.5" style={`fill:var(--${n.port})`} />
+        <text x={n.x - n.bw / 2 + 26} y={n.y + 5}>{n.name}</text>
+      </g>
+    ))}
+    <circle class="pulse" r="7" />
+    <g class="hub"><rect x={cx - 58} y={cy - 30} width="116" height="60" rx="14" /><text x={cx} y={cy + 7} text-anchor="middle">/math</text></g>
+  </svg>
+  <ul class="graph-list" aria-hidden="true">
+    <li class="hub">/math<svg class="stub" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h18M14 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+    {workflows.map((w) => <li data-node={w.id}><i style={`background:var(--${w.port})`}></i>{w.name}</li>)}
+  </ul>
+  <div class="asks" role="group" aria-label="Example requests">
+    {asks.map((a, i) => <button type="button" aria-pressed="false" data-ask={i} title={a.q}>{a.label}</button>)}
+  </div>
+</div>

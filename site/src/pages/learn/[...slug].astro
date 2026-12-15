@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { learnUrl } from '../../lib/routes.mjs';
+import { titleOf, summaryOf } from '../../lib/docs';
+
+export async function getStaticPaths() {
+  // README is the overview; numbered chapters follow in file order.
+  const all = (await getCollection('learn')).sort((a, b) => (a.id === 'README' ? -1 : b.id === 'README' ? 1 : a.id.localeCompare(b.id)));
+  return all.map((entry, i) => ({ params: { slug: entry.id === 'README' ? undefined : entry.id }, props: { entry, all, i } }));
+}
+const { entry, all, i } = Astro.props;
+const { Content, headings } = await render(entry);
+const label = (e: typeof entry) => (e.id === 'README' ? 'Overview' : titleOf(e.body, e.id));
+const item = (e: typeof entry) => ({ href: learnUrl(e.id), label: label(e) });
+---
+<DocsLayout
+  section="learn"
+  title={titleOf(entry.body, 'Lean guide')}
+  description={summaryOf(entry.body)}
+  source={`docs/lean/${entry.id}.md`}
+  nav={[{ items: all.map((e) => ({ ...item(e), current: e.id === entry.id })) }]}
+  toc={headings.filter((h) => h.depth === 2)}
+  prev={i > 0 ? item(all[i - 1]) : undefined}
+  next={i < all.length - 1 ? item(all[i + 1]) : undefined}>
+  <Content />
+</DocsLayout>

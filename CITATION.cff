@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use math-skills in research, a product, or a publication, please cite it as below."
+title: "math-skills: careful mathematical reasoning for coding agents"
+abstract: >-
+  An open-source skill library that gives AI coding agents a dependable way to
+  work through mathematics. One router sends a plain-language request to one of
+  seven workflows (solve, prove, algorithms, compute, formalize, code, explain),
+  and every answer marks each claim as proved, computed, machine-checked in
+  Lean 4, or open.
+type: software
+authors:
+  - given-names: Igor A. P.
+    family-names: Nobrega
+    # orcid: https://orcid.org/0000-0000-0000-0000
+repository-code: "https://github.com/Nobregaigor/math-skills"
+url: "https://nobregaigor.github.io/math-skills/"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-15"
+keywords:
+  - mathematics
+  - proofs
+  - algorithms
+  - Lean 4
+  - formal verification
+  - AI coding agents
+  - agent skills

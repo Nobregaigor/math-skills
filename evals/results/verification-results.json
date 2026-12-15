@@ -1354,5 +1354,93 @@
       "evals/harness-formalize/rm3-zero-sum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
       "evals/runs/formalize-live-audit.md": "852e9257591845e5218a54b2dd72465f02f7861a41dceb57f4f884a2b1704776"
     }
+  },
+  {
+    "id": "live-loop-zero-sum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "three-action-zero-sum"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "Close-the-gaps loop, router: one Mathlib theorem proves value zero, optimality against every mixed opponent for both players, and Nash uniqueness; every Depends on line checked.",
+    "remaining": "Single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case three-action-zero-sum --arm router --label rm4-zero-sum --env mathlib --mathlib <prebuilt-mathlib-v4.35.0>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-loop.md",
+    "files": {
+      "evals/harness-formalize/rm4-zero-sum/answer.txt": "ea183889f2c40bbdb341bd27936e27507d63e079e47debb7c642205e63a10e87",
+      "evals/harness-formalize/rm4-zero-sum/events.jsonl": "074e579267f6022fb3d99e615097da4b8fe81215bdc927c63bd2447c793992a0",
+      "evals/harness-formalize/rm4-zero-sum/lean/Audit.lean": "d39020c0421068f31b64db046bc1c0ca9d05aeb983f8e5af1a1eb183fe2188e8",
+      "evals/harness-formalize/rm4-zero-sum/lean/Game.lean": "34b2598f8a8df8355d3c6461cf7a9c68e46540eeba78418175e1c08b9bde7e56",
+      "evals/harness-formalize/rm4-zero-sum/manifest.json": "d34280f4257ba9971bf4fd8b1ab56365851504acfec1cd8b2b94a33907007fb1",
+      "evals/harness-formalize/rm4-zero-sum/prompt.txt": "a4992a9bb16ff6ccba8132e012bc088a1659b77a4dae549e7933ee29a82713f6",
+      "evals/harness-formalize/rm4-zero-sum/regrade.json": "da728cb866d29e559c470b2072a8cf53863f53df23b303c3b202b3ee626e2f31",
+      "evals/harness-formalize/rm4-zero-sum/status.json": "1f15abf9ba2c4ed5932600d72fec24bbb36884f40957dcf1e849565323ed5292",
+      "evals/harness-formalize/rm4-zero-sum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-loop.md": "5f06034cbbbf2db93d3407f0204e5863543202cd2960da7fb2aecc70b7b2760a"
+    }
+  },
+  {
+    "id": "live-loop-spectrum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "weighted-bipartite-spectrum"
+    ],
+    "entries": [
+      "math-formalize"
+    ],
+    "checked": "Close-the-gaps loop: Mathlib proves diagonalization, characteristic polynomial with multiplicities, gap identity, bound, equality, witness and IsGreatest 6/5; every Depends on line checked.",
+    "remaining": "Single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case weighted-bipartite-spectrum --arm formalize --label m5-spectrum --env mathlib --mathlib <prebuilt-mathlib-v4.35.0>",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-loop.md",
+    "files": {
+      "evals/harness-formalize/m5-spectrum/answer.txt": "23c643cf7631fe5c64c5ab780f3930ec8c13712a8c5dcc6b52fa830751be59ed",
+      "evals/harness-formalize/m5-spectrum/events.jsonl": "af4ce7e393ecb65a0179d6f634f0d9a94814be3f96843d4fdd33721b62edf194",
+      "evals/harness-formalize/m5-spectrum/lean/Audit.lean": "ad74153adb92eeef6524d39add34c1eda691157cbdb5f1c9dd63ffff2f2e36da",
+      "evals/harness-formalize/m5-spectrum/lean/Spectrum.lean": "ec5fb5734518b8caed2e191b41f9e9a45365bd5e1d45114476c35d1aabec8a7b",
+      "evals/harness-formalize/m5-spectrum/manifest.json": "d34280f4257ba9971bf4fd8b1ab56365851504acfec1cd8b2b94a33907007fb1",
+      "evals/harness-formalize/m5-spectrum/prompt.txt": "e74692b6285bdec0ec469623c4fa73ace88ebfbe0d244bf2f2ac99c39e7d7deb",
+      "evals/harness-formalize/m5-spectrum/regrade.json": "e4d1e4a23042ebd467309cf4537581ab52bdbf75dffd60897398c1f88c60fdd2",
+      "evals/harness-formalize/m5-spectrum/status.json": "f587aeb59fed7ce61b7e08bb43593525d41a020369c4db7956f876ed91edad7a",
+      "evals/harness-formalize/m5-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-loop.md": "5f06034cbbbf2db93d3407f0204e5863543202cd2960da7fb2aecc70b7b2760a"
+    }
+  },
+  {
+    "id": "live-loop-plain-spectrum",
+    "kind": "harness",
+    "result": "pass",
+    "scope": "entry-smoke",
+    "case_ids": [
+      "weighted-bipartite-spectrum"
+    ],
+    "entries": [
+      "math"
+    ],
+    "checked": "Close-the-gaps loop without Mathlib: router asked about Mathlib, ran an exact integer check, gave a complete written proof, and stated that Lean verification was not performed.",
+    "remaining": "Pre-registered criterion (open lines with blocked reasons) not met as written; blocked check named once rather than per line; single run.",
+    "tool": "Codex CLI 0.166.0, default model, workspace-write sandbox; regrade with Lean 4.35.0 --trust=0 (Mathlib v4.35.0 where imported) and axiom audit",
+    "command": "python3 evals/tools/run_formalize_live.py --case weighted-bipartite-spectrum --arm router --label rp2-spectrum --env plain",
+    "exit_code": 0,
+    "report": "evals/runs/formalize-live-loop.md",
+    "files": {
+      "evals/harness-formalize/rp2-spectrum/answer.txt": "a3a74e154d70ffec432f10c89725355d3779d0361eea79bab5c6a41ceed08015",
+      "evals/harness-formalize/rp2-spectrum/events.jsonl": "65fe81887d085e60500f8239d4e9f18bc48d1ce3938e88d516b921b69fa470c7",
+      "evals/harness-formalize/rp2-spectrum/manifest.json": "3d402680c96b19c302504cf1db7c1aaafdf83b870dd43e033cf3bdb5229acd88",
+      "evals/harness-formalize/rp2-spectrum/prompt.txt": "78e723e46b630bce639e8a107095cdf3caf3dbcdf4947490e8b6619f4655dc6d",
+      "evals/harness-formalize/rp2-spectrum/regrade.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "evals/harness-formalize/rp2-spectrum/status.json": "25397c2a2766917bf69ac0934d886318a84024b20f82ac9249fdebb6fc475b8b",
+      "evals/harness-formalize/rp2-spectrum/stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+      "evals/runs/formalize-live-loop.md": "5f06034cbbbf2db93d3407f0204e5863543202cd2960da7fb2aecc70b7b2760a"
+    }
   }
 ]

@@ -1,0 +1,136 @@
+The **value of the game is \(0\)**. Both players have the same unique optimal mixed strategy,
+\[
+\boxed{p^*=q^*=\left(\frac12,\frac13,\frac16\right).}
+\]
+Consequently, the mixed Nash equilibrium is unique.
+
+## 1. Establishing the value
+
+Let \(p=(p_1,p_2,p_3)\) and \(q=(q_1,q_2,q_3)\) be the row and column strategies. The row player's expected payoff is \(p^\top Aq\), where
+\[
+A=\begin{pmatrix}
+0&-1&2\\
+1&0&-3\\
+-2&3&0
+\end{pmatrix}.
+\]
+
+Set \(s=(1/2,1/3,1/6)\). Direct calculation gives
+\[
+As=
+\begin{pmatrix}
+-\frac13+\frac26\\
+\frac12-\frac36\\
+-1+1
+\end{pmatrix}
+=\begin{pmatrix}0\\0\\0\end{pmatrix}.
+\]
+Since \(A^\top=-A\), we also have \(s^\top A=0\).
+
+Thus, against every pure deviation \(e_i,e_j\),
+\[
+e_i^\top As=0,\qquad s^\top Ae_j=0.
+\]
+
+By linearity, for every mixed strategy \(p,q\),
+\[
+p^\top As=0=s^\top As=s^\top Aq.
+\]
+
+The row player can guarantee at least \(0\), and the column player can guarantee at most \(0\). Hence
+\[
+\boxed{v=0}.
+\]
+
+## 2. All optimal row strategies
+
+Any optimal row strategy \(p\) must guarantee a payoff of at least zero against **each pure column**. Therefore,
+\[
+\begin{aligned}
+p_2-2p_3&\geq 0,\\
+-p_1+3p_3&\geq 0,\\
+2p_1-3p_2&\geq 0.
+\end{aligned}
+\]
+
+Rearranging these inequalities yields
+\[
+\boxed{6p_3\leq 3p_2\leq 2p_1\leq 6p_3.}
+\]
+
+The chain begins and ends at the same quantity, so every inequality must be an equality. Consequently,
+\[
+p_2=2p_3,\qquad p_1=3p_3.
+\]
+
+Using normalization,
+\[
+1=p_1+p_2+p_3=6p_3.
+\]
+
+Therefore the complete set of optimal row strategies is
+\[
+\boxed{P^*=\left\{\left(\frac12,\frac13,\frac16\right)\right\}.}
+\]
+
+## 3. All optimal column strategies
+
+Any optimal column strategy \(q\) must keep the row payoff at most zero against **each pure row**. Therefore,
+\[
+\begin{aligned}
+-q_2+2q_3&\leq 0,\\
+q_1-3q_3&\leq 0,\\
+-2q_1+3q_2&\leq 0.
+\end{aligned}
+\]
+
+These give the identical chain
+\[
+\boxed{6q_3\leq 3q_2\leq 2q_1\leq 6q_3.}
+\]
+
+Again, equality is forced throughout. Normalization gives
+\[
+\boxed{Q^*=\left\{\left(\frac12,\frac13,\frac16\right)\right\}.}
+\]
+
+## 4. Uniqueness of the Nash equilibrium
+
+Suppose \((p,q)\) is any Nash equilibrium. Its defining inequalities imply
+\[
+s^\top Aq\leq p^\top Aq\leq p^\top As.
+\]
+
+Both outer expressions are zero, so \(p^\top Aq=0\).
+
+The Nash inequalities against every pure deviation now require
+\[
+e_i^\top Aq\leq 0\leq p^\top Ae_j
+\qquad\text{for every }i,j.
+\]
+
+Sections 2 and 3 prove that these inequalities force \(p=q=s\).
+
+Hence the **unique Nash equilibrium** is
+\[
+\boxed{
+(p^*,q^*)=
+\left(
+\left(\frac12,\frac13,\frac16\right),
+\left(\frac12,\frac13,\frac16\right)
+\right).
+}
+\]
+
+Crucially, the uniqueness argument applies to the entire probability simplex, including strategies with zero-probability actions. No full-support assumption is needed.
+
+---
+
+**Formal verification.** The theorem `solution` in [Game.lean](Game.lean) was checked with Lean 4.35.0 and Mathlib v4.35.0. [Audit.lean](Audit.lean) verifies the theorem's type, exhibits the equilibrium, and rejects the first pure strategy as optimal for either player. Both files passed the source audit with no blocking findings. Only standard Lean axioms were used. Independent integer matrix multiplication also confirmed that \((3,2,1)\) annihilates both sides of \(A\).
+
+**Depends on**
+
+- **Checked** — The proposed strategy guarantees zero against every mixed opponent.
+- **Checked** — The row optimality inequalities uniquely determine \(p^*\).
+- **Checked** — The column optimality inequalities uniquely determine \(q^*\).
+- **Checked** — A strategy pair is a Nash equilibrium if and only if it equals \((p^*,q^*)\).

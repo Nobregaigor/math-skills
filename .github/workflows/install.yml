@@ -1,0 +1,41 @@
+name: Install check
+
+# Installs this checkout with every documented method (Claude Code, Codex,
+# Copilot CLI, skills CLI, install_skills.py). Weekly run catches CLI changes.
+# Never pull_request_target: this workflow runs untrusted PR code.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: install-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # ponytail: latest CLIs on purpose, the point is to catch harness changes.
+      - run: npm install -g @anthropic-ai/claude-code @openai/codex
+      - name: Install this checkout
+        run: scripts/check_installs.sh
+      # The exact README commands, from GitHub: catches drift on what users actually get.
+      - name: Install from GitHub
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: SRC=Nobregaigor/math-skills scripts/check_installs.sh
